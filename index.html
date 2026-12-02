@@ -1649,11 +1649,11 @@ var MEAL_WEEKS = {
     "Lean ground turkey or chicken",
     "Cooking oil"
   ]},
-  B:{n:2, cal:1470, protein:146, meals:[
+  B:{n:2, cal:1450, protein:154, meals:[
     {k:"b", m:"Breakfast", at:480, t:"2 eggs + ½ cup egg whites scrambled with veggies, 1 slice light toast", cal:290, p:28},
     {k:"s1", m:"Morning snack", at:630, t:"1 ready-to-drink protein shake", n:"No cooking: keep a few in the office fridge or your bag. Fairlife Core Power or Premier Protein both work.", cal:160, p:30},
     {k:"l", m:"Lunch", at:750, t:"4–5 oz chicken or turkey in a low-carb wrap with veggies and mustard or light mayo", cal:410, p:38},
-    {k:"s2", m:"Afternoon snack", at:930, t:"3–4 oz deli turkey roll-ups with cucumber, or a meat stick + fruit", cal:170, p:18},
+    {k:"s2", m:"Afternoon snack", at:930, t:"Tuna in water (1 can, 5 oz albacore or chunk light) with cucumber slices and lemon, mustard, or light mayo", n:"Albacore once a week, chunk light the other days.", cal:150, p:26},
     {k:"d", m:"Dinner", at:1110, t:"5 oz shrimp (or 4 oz salmon), veggies, ½ cup rice or sweet potato", cal:440, p:32}
   ], grocery:[
     "Eggs and a carton of egg whites",
@@ -1663,8 +1663,8 @@ var MEAL_WEEKS = {
     "Chicken or turkey for wraps",
     "Low-carb wraps",
     "Mustard or light mayo",
-    "Deli turkey or meat sticks",
-    "Cucumber and fruit",
+    "Canned tuna in water (albacore or chunk light)",
+    "Cucumbers and a lemon",
     "Shrimp or salmon",
     "Rice or sweet potatoes",
     "Veggies for dinner"
@@ -1691,7 +1691,10 @@ var MEAL_WEEKS = {
 };
 function mealPlan(ver){
   ver = weekLetter(ver || weekVer());
-  return MEAL_WEEKS[ver] || MEAL_WEEKS.A;
+  var plan = MEAL_WEEKS[ver] || MEAL_WEEKS.A;
+  var cal = 0, protein = 0;
+  (plan.meals || []).forEach(function(m){ cal += Math.round(+m.cal || 0); protein += Math.round(+m.p || 0); });
+  return {n:plan.n, cal:cal, protein:protein, meals:plan.meals, grocery:plan.grocery};
 }
 function foodList(){ return mealPlan().meals; }
 function clock(mins){ var h = Math.floor(mins/60), m = mins%60; return ((h+11)%12+1) + ":" + String(m).padStart(2,"0") + " " + (h<12?"AM":"PM"); }
@@ -1708,7 +1711,7 @@ function dayDate(base){ var k = {mon:0,tue:1,wed:2,thu:3,fri:4,sat:5,sun:6}; if(
 function dayDateLabel(base){ var d = dayDate(base); return DOW3[d.getDay()] + ", " + md(d); }
 function weekRange(){ var a = dayDate("mon"), b = dayDate("fri"); return md(a) + " – " + md(b); }
 function workoutTag(d){ var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat")) + " or Sun " + md(dayDate("sun")) : dayDateLabel(d.gymBase || d.base); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 1, 2026 9:26 PM ET";
+var BUILD = "Dec 2, 2026 7:11 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 function doneThisWeek(key){
   var log = load("mw_done", []); var ws = weekStart().getTime(); var we = ws + 7*864e5;
@@ -3670,7 +3673,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.29 Tap to log meals";
+var APPVER = "6.30 Tuna snack in Week 2";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
