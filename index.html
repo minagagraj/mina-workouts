@@ -27,6 +27,27 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 body{min-height:100vh}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 24px)}
+.app.has-tabs{padding-bottom:calc(env(safe-area-inset-bottom) + 88px)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:rgba(255,247,241,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:4px 10px calc(env(safe-area-inset-bottom) + 6px);box-shadow:0 -8px 20px rgba(120,60,30,.06)}
+.tabbar button{flex:1;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 4px 2px;border-radius:14px;font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--muted)}
+.tabbar button .ticon{font-size:20px;line-height:1.1}
+.tabbar button.on{color:var(--accent);background:var(--accent-soft)}
+.msum{display:flex;gap:8px;margin:8px 0 14px}
+.mpill{flex:1;background:var(--card);border-radius:16px;padding:12px 8px;box-shadow:var(--shadow);text-align:center}
+.mpill b{display:block;font-size:22px;font-weight:800;letter-spacing:-.4px}
+.mpill span{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.3px;text-transform:uppercase}
+.mcard{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px}
+.mcard .mw{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--accent)}
+.mcard .mn{font-size:16px;font-weight:700;margin:3px 0 6px;line-height:1.35}
+.mcard .md{display:flex;gap:8px;flex-wrap:wrap}
+.mcard .md span{font-size:12px;font-weight:700;color:var(--muted);background:var(--bg);border-radius:99px;padding:3px 8px}
+.groc{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin:6px 0 16px;padding:0 16px}
+.groc summary{cursor:pointer;font-weight:800;font-size:15px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+.groc summary::-webkit-details-marker{display:none}
+.groc summary:after{content:"›";font-size:22px;color:#cdb5ab;transform:rotate(90deg);transition:transform .15s}
+.groc[open] summary:after{transform:rotate(-90deg)}
+.groc ul{margin:0;padding:0 0 14px 18px}
+.groc li{margin:5px 0;font-size:14px;font-weight:600;line-height:1.35}
 h1{font-size:30px;line-height:1.1;margin:6px 0 4px;letter-spacing:-.5px}
 h2{font-size:22px;margin:0;letter-spacing:-.3px}
 .sub{color:var(--muted);font-size:15px;margin:0}
@@ -1599,18 +1620,76 @@ function weekDay(base, ver){
 function verLabel(v){ return isQ(v) ? "15-min" : "Week " + v; }
 
 var GOALS = [
-  {k:"protein", t:"Hit your protein (aim ~0.7–1 g per lb of goal weight)"},
+  {k:"protein", t:"Hit your protein (aim ~130+ g · about 1,500 cal)"},
   {k:"walk", t:"Walk 30–45 min or ~3 miles"}
 ];
 
-// meal times (breakfast 7:00 AM, office 9:30 AM). "at" = minutes after midnight
-var FOOD = [
-  {k:"b", m:"Breakfast", at:420, t:"Greek yogurt with berries", n:"Make the yogurt cup the night before so it’s grab-and-go."},
-  {k:"s1", m:"Snack", at:630, t:"Ready-to-drink protein shake (about 30 g protein)", n:"No cooking: keep a few in the office fridge or your bag. Fairlife Core Power or Premier Protein both work."},
-  {k:"l", m:"Lunch", at:750, t:"Rotisserie chicken with a bagged salad kit"},
-  {k:"s2", m:"Snack", at:930, t:"Cottage cheese cup with pineapple", n:"Single-serve cups, no prep. About twice the protein of string cheese."},
-  {k:"d", m:"Dinner", at:1110, t:"Sheet-pan chicken or salmon with frozen veggies and potatoes (425°F, 25 min)"}
-];
+// 3-week rotating meal plan, tied to workout Weeks A/B/C. Keys b/s1/l/s2/d stay stable for mw_food_* checkmarks.
+// Engine rule: meal-plan copy and recommendations follow the updated food preferences.
+var MEAL_WEEKS = {
+  A:{n:1, cal:1520, protein:142, meals:[
+    {k:"b", m:"Breakfast", at:420, t:"2 turkey sausage patties, 2 eggs, ½ cup berries", cal:340, p:26},
+    {k:"s1", m:"Morning snack", at:630, t:"1 ready-to-drink protein shake", n:"No cooking: keep a few in the office fridge or your bag. Fairlife Core Power or Premier Protein both work.", cal:160, p:30},
+    {k:"l", m:"Lunch", at:750, t:"5 oz grilled or rotisserie chicken breast, big salad or steamed veggies, ½ cup cooked rice, 2 tbsp light dressing", cal:430, p:40},
+    {k:"s2", m:"Afternoon snack", at:930, t:"2 hard-boiled eggs + an apple or ½ cup berries", cal:210, p:12},
+    {k:"d", m:"Dinner", at:1110, t:"5 oz lean ground turkey or chicken, veggies cooked in 1 tsp oil, ½ cup rice or potato", cal:380, p:34}
+  ], grocery:[
+    "Turkey sausage patties",
+    "Eggs (enough for breakfast and snacks)",
+    "Berries and apples",
+    "Ready-to-drink protein shakes (Fairlife Core Power or Premier Protein)",
+    "Chicken breast or a rotisserie chicken",
+    "Salad greens or steamable veggies",
+    "Rice, plus a potato or two",
+    "Light dressing",
+    "Lean ground turkey or chicken",
+    "Cooking oil"
+  ]},
+  B:{n:2, cal:1470, protein:146, meals:[
+    {k:"b", m:"Breakfast", at:420, t:"2 eggs + ½ cup egg whites scrambled with veggies, 1 slice light toast", cal:290, p:28},
+    {k:"s1", m:"Morning snack", at:630, t:"1 ready-to-drink protein shake", n:"No cooking: keep a few in the office fridge or your bag. Fairlife Core Power or Premier Protein both work.", cal:160, p:30},
+    {k:"l", m:"Lunch", at:750, t:"4–5 oz chicken or turkey in a low-carb wrap with veggies and mustard or light mayo", cal:410, p:38},
+    {k:"s2", m:"Afternoon snack", at:930, t:"3–4 oz deli turkey roll-ups with cucumber, or a meat stick + fruit", cal:170, p:18},
+    {k:"d", m:"Dinner", at:1110, t:"5 oz shrimp (or 4 oz salmon), veggies, ½ cup rice or sweet potato", cal:440, p:32}
+  ], grocery:[
+    "Eggs and a carton of egg whites",
+    "Light toast or sandwich thins",
+    "Breakfast veggies (peppers, spinach, or similar)",
+    "Ready-to-drink protein shakes (Fairlife Core Power or Premier Protein)",
+    "Chicken or turkey for wraps",
+    "Low-carb wraps",
+    "Mustard or light mayo",
+    "Deli turkey or meat sticks",
+    "Cucumber and fruit",
+    "Shrimp or salmon",
+    "Rice or sweet potatoes",
+    "Veggies for dinner"
+  ]},
+  C:{n:3, cal:1510, protein:150, meals:[
+    {k:"b", m:"Breakfast", at:420, t:"½ cup oats cooked with 1 scoop protein powder + berries, or flavored Oikos Pro yogurt + berries", cal:320, p:28},
+    {k:"s1", m:"Morning snack", at:630, t:"1 ready-to-drink protein shake", n:"No cooking: keep a few in the office fridge or your bag. Fairlife Core Power or Premier Protein both work.", cal:160, p:30},
+    {k:"l", m:"Lunch", at:750, t:"5 oz lean beef or chicken bowl with ½ cup rice, peppers, onions, and salsa", cal:440, p:38},
+    {k:"s2", m:"Afternoon snack", at:930, t:"Flavored tuna or chicken packet with cucumber slices, or 1 cup microwave edamame", cal:170, p:18},
+    {k:"d", m:"Dinner", at:1110, t:"5 oz grilled chicken or lean steak, veggies cooked in 1 tsp oil, ½ cup roasted potatoes", cal:420, p:36}
+  ], grocery:[
+    "Oats and a tub of protein powder",
+    "Berries",
+    "Flavored Oikos Pro yogurt",
+    "Ready-to-drink protein shakes (Fairlife Core Power or Premier Protein)",
+    "Lean beef or chicken, plus chicken or lean steak for dinner",
+    "Rice, peppers, onions, and salsa",
+    "Flavored tuna or chicken packets",
+    "Cucumber",
+    "Microwave edamame",
+    "Potatoes and dinner veggies",
+    "Cooking oil"
+  ]}
+};
+function mealPlan(ver){
+  ver = weekLetter(ver || weekVer());
+  return MEAL_WEEKS[ver] || MEAL_WEEKS.A;
+}
+function foodList(){ return mealPlan().meals; }
 function clock(mins){ var h = Math.floor(mins/60), m = mins%60; return ((h+11)%12+1) + ":" + String(m).padStart(2,"0") + " " + (h<12?"AM":"PM"); }
 
 // ---- storage (safe) ----
@@ -1625,7 +1704,7 @@ function dayDate(base){ var k = {mon:0,tue:1,wed:2,thu:3,fri:4,sat:5,sun:6}; if(
 function dayDateLabel(base){ var d = dayDate(base); return DOW3[d.getDay()] + ", " + md(d); }
 function weekRange(){ var a = dayDate("mon"), b = dayDate("fri"); return md(a) + " – " + md(b); }
 function workoutTag(d){ var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat")) + " or Sun " + md(dayDate("sun")) : dayDateLabel(d.gymBase || d.base); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 1, 2026 10:16 AM ET";
+var BUILD = "Dec 1, 2026 9:19 PM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 function doneThisWeek(key){
   var log = load("mw_done", []); var ws = weekStart().getTime(); var we = ws + 7*864e5;
@@ -1727,13 +1806,15 @@ function render(){
   if(!plBootChecked){
     plBootChecked = true;
     var st = load("mw_play", null);
-    if(st && st.started && st.key && !q.play && !q.day && !("food" in q) && q.step === undefined && !q.done){
+    if(st && st.started && st.key && !q.play && !q.day && !("food" in q) && !("meals" in q) && !("settings" in q) && q.step === undefined && !q.done){
       if(Date.now() - (st.startedAt || 0) < 4*3600*1000) return go("#day=" + st.key + "&play=1");
       plClearPlay();
     }
   }
   if(!q.play) PL = null;
+  app.classList.remove("has-tabs");
   if("food" in q) return renderFoodLog();
+  if("meals" in q) return renderMeals();
   if("settings" in q) return renderSettings();
   var di = ALLDAYS.findIndex(function(d){ return d.key === q.day; });
   if(di < 0){ hideRest(); return renderHome(); }
@@ -1822,16 +1903,18 @@ function bindGoals(){
 function nextMeal(f){
   // next meal that isn't checked off yet; stays "up next" until 30 min after its time
   var d = new Date(), now = d.getHours()*60 + d.getMinutes();
-  var m = FOOD.filter(function(x){ return !f[x.k] && x.at + 30 >= now; })[0];
+  var m = foodList().filter(function(x){ return !f[x.k] && x.at + 30 >= now; })[0];
   return m ? m.k : null;
 }
 function foodHtml(){
-  var f = load("mw_food_" + ymd(), {});
-  var n = FOOD.filter(function(x){ return f[x.k]; }).length;
+  var list = foodList(), f = load("mw_food_" + ymd(), {});
+  var n = list.filter(function(x){ return f[x.k]; }).length;
   var nx = nextMeal(f);
-  return '<div class="goals food"><div class="h"><b>Today’s food</b><span>'+n+'/'+FOOD.length+' meals</span></div>' +
-    FOOD.map(function(x){ return '<button class="goal'+(f[x.k]?' on':'')+(x.k===nx?' next':'')+'" data-food="'+x.k+'"><span class="box">'+(f[x.k]?'✓':'')+'</span><span class="gt"><span class="meal">'+x.m+' · '+clock(x.at)+(x.k===nx?' <span class="upnext">UP NEXT</span>':'')+'</span>'+esc(x.t)+(x.n?'<span class="mnote">'+esc(x.n)+'</span>':'')+'</span></button>'; }).join("") +
-    '<div class="foodnote small">🛒 Sunday prep: Buy a rotisserie chicken, cottage cheese cups, and a pack of protein shakes.</div>' +
+  var plan = mealPlan();
+  return '<div class="goals food"><div class="h"><b>Today’s food</b><span>'+n+'/'+list.length+' meals</span></div>' +
+    list.map(function(x){ return '<button class="goal'+(f[x.k]?' on':'')+(x.k===nx?' next':'')+'" data-food="'+x.k+'"><span class="box">'+(f[x.k]?'✓':'')+'</span><span class="gt"><span class="meal">'+x.m+' · '+clock(x.at)+(x.k===nx?' <span class="upnext">UP NEXT</span>':'')+'</span>'+esc(x.t)+(x.n?'<span class="mnote">'+esc(x.n)+'</span>':'')+'</span></button>'; }).join("") +
+    '<div class="foodnote small">🛒 This is Week '+plan.n+' of the meal plan (workout Week '+weekVer()+'). Open Meals for the grocery list.</div>' +
+    '<button class="loglink" data-gomeals="1">🍽️ This week’s meal plan <span>›</span></button>' +
     '<button class="loglink" data-gofood="1">📊 Log what you ate <span>›</span></button></div>';
 }
 function bindFood(){
@@ -1843,6 +1926,63 @@ function bindFood(){
     };
   });
   app.querySelectorAll("[data-gofood]").forEach(function(b){ b.onclick = function(){ go("#food"); }; });
+  app.querySelectorAll("[data-gomeals]").forEach(function(b){ b.onclick = function(){ go("#meals"); }; });
+}
+
+function tabBarHtml(active){
+  var tabs = [
+    {id:"home", label:"Workout", icon:"💪"},
+    {id:"meals", label:"Meals", icon:"🍽️"},
+    {id:"food", label:"Log", icon:"📋"}
+  ];
+  return '<nav class="tabbar" role="tablist" aria-label="Main">'+tabs.map(function(tab){
+    return '<button type="button" class="'+(active===tab.id?'on':'')+'" data-tab="'+tab.id+'" aria-current="'+(active===tab.id?'page':'false')+'"><span class="ticon" aria-hidden="true">'+tab.icon+'</span><span>'+tab.label+'</span></button>';
+  }).join("")+'</nav>';
+}
+function bindTabBar(){
+  app.querySelectorAll(".tabbar [data-tab]").forEach(function(b){
+    b.onclick = function(){
+      var id = b.dataset.tab;
+      if(id === "home") go("#");
+      else if(id === "meals") go("#meals");
+      else go("#food");
+    };
+  });
+}
+function renderMeals(){
+  var q = parseHash();
+  var cur = weekVer();
+  var sel = "ABC"[["1","2","3"].indexOf(q.week)] || ({A:"A",B:"B",C:"C"}[q.week] || cur);
+  var plan = mealPlan(sel);
+  var pills = ["A","B","C"].map(function(v){
+    var w = mealPlan(v);
+    return '<button class="vchip'+(sel===v?' on':'')+'" data-mweek="'+w.n+'">Week '+w.n+(v===cur?' <small>this week</small>':'')+'</button>';
+  }).join("");
+  var meals = plan.meals.map(function(x){
+    return '<div class="mcard"><div class="mw">'+esc(x.m)+' · '+clock(x.at)+'</div><div class="mn">'+esc(x.t)+'</div>' +
+      (x.n ? '<div class="sub" style="font-size:13px;margin:0 0 6px">'+esc(x.n)+'</div>' : '') +
+      '<div class="md"><span>~'+x.cal+' cal</span><span>'+x.p+' g protein</span></div></div>';
+  }).join("");
+  var groc = '<details class="groc"><summary>Grocery list for Week '+plan.n+'</summary><ul>' +
+    plan.grocery.map(function(item){ return '<li>'+esc(item)+'</li>'; }).join("") + '</ul></details>';
+  var html = '<div class="hhead"><div><p class="brand">'+APPNAME+'</p><div class="wkhead">Matches workout Week '+sel+(sel===cur?' · this week':'')+'</div></div></div>' +
+    '<h1 style="margin-top:4px">Meals</h1>' +
+    '<p class="sub">A 3-week rotation that lines up with your A/B/C workouts. About 1,500 calories and 135–150 g protein a day.</p>' +
+    '<div class="vers" role="tablist" aria-label="Meal plan week">'+pills+'</div>' +
+    '<div class="msum"><div class="mpill"><b>'+plan.cal.toLocaleString()+'</b><span>calories / day</span></div><div class="mpill"><b>'+plan.protein+' g</b><span>protein / day</span></div></div>' +
+    meals + groc +
+    '<p class="sub" style="margin:0 4px 8px">These are the daily meals for the whole week. Log what you actually ate in the Log tab — your diary stays separate.</p>' +
+    tabBarHtml("meals");
+  app.classList.add("has-tabs");
+  app.innerHTML = html;
+  app.querySelectorAll("[data-mweek]").forEach(function(b){
+    b.onclick = function(){
+      var n = b.dataset.mweek;
+      if(String(mealPlan(cur).n) === n) go("#meals");
+      else go("#meals&week="+n);
+    };
+  });
+  bindTabBar();
 }
 
 // ---- HOME ----
@@ -2060,7 +2200,9 @@ function renderHome(){
     (t<0 ? '<p class="sub" style="margin:4px 4px 10px">Weekend = a 20–30 min walk (stroller counts), or rest 🌿</p>' : '') +
     (t<0 && new Date().getDay() === 0 ? (function(){ var n = new Date(); n.setDate(n.getDate() + 1); return '<p class="sub nextwk" style="margin:0 4px 10px">Tomorrow starts <b>Week '+weekVer(n)+'</b> (Mon '+md(n)+').</p>'; })() : '') +
     streakHtml() + chalCardHtml() + trackCardHtml() + goalsHtml() + bodyCardHtml() + foodHtml() +
-    '<div class="footer">Pick a day up top · gym in the morning, a 20–30 min walk in the afternoon (stroller counts) · weekends are a walk or rest<br><span class="appver">App version: '+esc(APPVER)+' · '+esc(BUILD)+'</span></div>';
+    '<div class="footer">Pick a day up top · gym in the morning, a 20–30 min walk in the afternoon (stroller counts) · weekends are a walk or rest<br><span class="appver">App version: '+esc(APPVER)+' · '+esc(BUILD)+'</span></div>' +
+    tabBarHtml("home");
+  app.classList.add("has-tabs");
   app.innerHTML = html;
   bindTodayCard(homeSel);
   bindFood();
@@ -2069,6 +2211,7 @@ function renderHome(){
   document.getElementById("bodyw").onclick = openBodyWeight;
   var sg = document.getElementById("settings"); if(sg) sg.onclick = function(){ go("#settings"); };
   bindChal(renderHome);
+  bindTabBar();
 }
 
 // ---- OVERVIEW ----
@@ -2393,7 +2536,7 @@ function bindPump(d){
 
 // =================== FOOD LOG ===================
 var QUICK = [
-  {name:"Greek yogurt (1 cup)", p:20, k:150, i:"🥣"},
+  {name:"Oikos Pro yogurt (5.3 oz)", p:20, k:130, i:"🥣"},
   {name:"2 hard-boiled eggs", p:12, k:140, i:"🥚"},
   {name:"Rotisserie chicken (4 oz)", p:30, k:190, i:"🍗"},
   {name:"String cheese", p:7, k:80, i:"🧀"},
@@ -2404,10 +2547,11 @@ var QUICK = [
   {name:"Bagged salad kit", p:3, k:150, i:"🥗"},
   {name:"Potatoes (1 cup)", p:3, k:130, i:"🥔"}
 ];
-// Default calorie goal 1600: ~116 lb active woman, BMR ~1,200 (Mifflin, est. 5'3", early 30s) x ~1.55 activity = ~1,850/day;
-// a gentle ~15% deficit keeps muscle while getting leaner. (Breastfeeding: add ~300-400.) She can turn it off (kOff).
-var KCAL_DEFAULT = 1600;
-function fset(){ var s = load("mw_food_settings", {}) || {}; return {p: +s.p > 0 ? +s.p : 100, k: +s.k > 0 ? +s.k : (s.kOff ? null : KCAL_DEFAULT)}; }
+// Default targets follow the meal plan (~1,500 cal, 130+ g protein). Saved mw_food_settings are never overwritten.
+// (Breastfeeding: add ~300-400 cal.) Calories can be turned off (kOff).
+var KCAL_DEFAULT = 1500;
+var PROT_DEFAULT = 135;
+function fset(){ var s = load("mw_food_settings", {}) || {}; return {p: +s.p > 0 ? +s.p : PROT_DEFAULT, k: +s.k > 0 ? +s.k : (s.kOff ? null : KCAL_DEFAULT)}; }
 function kcalBar(t, s, cls){
   if(!s.k) return '';
   var over = t.k > s.k;
@@ -2480,7 +2624,7 @@ function renderFoodLog(){
     '<div class="pbar"><i style="width:'+pct+'%"></i></div><div class="fsub">'+(left > 0 ? Math.ceil(left)+' g to go' : 'Protein goal reached! 🎉')+'</div>' +
     '<div class="kline"><span class="k2">Calories</span><b>'+Math.round(t.k)+'</b>'+(s.k ? ' / '+s.k+' kcal' : ' kcal')+'</div>' +
     (s.k ? kcalBar(t, s) + '<div class="fsub">'+(t.k <= s.k ? Math.round(s.k - t.k)+' kcal left' : Math.round(t.k - s.k)+' kcal over, no stress, tomorrow is new')+'</div>' : '') + '</div>';
-  html += '<button class="fsearchbar" id="fsearch"><span>🔎</span> Search foods <small>Greek yogurt, Chobani, chicken…</small></button>';
+  html += '<button class="fsearchbar" id="fsearch"><span>🔎</span> Search foods <small>Oikos Pro, chicken, eggs…</small></button>';
   html += '<div class="btns2"><button class="cta" id="plate">📸 Snap / describe my plate</button><div class="two"><button class="cta ghost small" id="scan">📷 Scan barcode</button><button class="cta ghost small" id="typecode">⌨️ Type barcode</button></div></div>';
   if(recent.length){
     html += '<div class="section"><div class="h"><b>Recent</b><button class="linkbtn" id="editRecent">'+(foodEdit ? 'Done' : 'Edit')+'</button></div><div class="qgrid">' +
@@ -2513,12 +2657,14 @@ function renderFoodLog(){
   html += '<div class="section" style="padding-bottom:16px"><div class="h"><b>My goals</b><span id="savedMsg"></span></div>' +
     '<div class="two"><label class="field"><span>Protein goal (g)</span><input id="setP" type="number" inputmode="numeric" min="1" value="'+s.p+'"></label>' +
     '<label class="field"><span>Calorie goal (kcal)</span><input id="setK" type="number" inputmode="numeric" min="0" placeholder="Off" value="'+(s.k || '')+'"></label></div>' +
-    '<p class="sub" style="font-size:13px;margin:-4px 0 12px">Suggested '+KCAL_DEFAULT+' kcal: a gentle deficit to get leaner while keeping muscle. Breastfeeding? Add about 300–400. Leave blank to turn calories off.</p>' +
+    '<p class="sub" style="font-size:13px;margin:-4px 0 12px">Suggested '+KCAL_DEFAULT+' kcal and '+PROT_DEFAULT+' g protein, in line with the meal plan (~1,500 cal · 130+ g). Breastfeeding? Add about 300–400. Leave blank to turn calories off. Saving here only stores your own goals — it never resets past logs.</p>' +
     '<button class="cta ghost small" id="saveSet">Save goals</button></div>' + aiSettingsHtml();
-  html += '<div class="footer">Food info from Open Food Facts · numbers are estimates</div>';
+  html += '<div class="footer">Food info from Open Food Facts · numbers are estimates</div>' + tabBarHtml("food");
+  app.classList.add("has-tabs");
   app.innerHTML = html;
 
   $m("home").onclick = function(){ go("#"); };
+  bindTabBar();
   $m("scan").onclick = startScan;
   $m("plate").onclick = function(){ openPlate(); };
   $m("fsearch").onclick = function(){ openFoodSearch(""); };
@@ -2538,7 +2684,7 @@ function renderFoodLog(){
   }; });
   $m("saveSet").onclick = function(){
     var p = num($m("setP").value), k = num($m("setK").value);
-    save("mw_food_settings", {p: p && p > 0 ? Math.round(p) : 100, k: k && k > 0 ? Math.round(k) : null, kOff: !(k && k > 0)});
+    save("mw_food_settings", {p: p && p > 0 ? Math.round(p) : PROT_DEFAULT, k: k && k > 0 ? Math.round(k) : null, kOff: !(k && k > 0)});
     renderFoodLog(); var m = $m("savedMsg"); if(m){ m.innerHTML = '<span class="saved">Saved ✓</span>'; }
   };
 }
@@ -3129,7 +3275,7 @@ function runOnline(q, boxId, attr, onRows){
 function openFoodSearch(q0){
   var rows = [];
   openModal(mhead("Search foods") +
-    '<label class="field"><span>Food name or brand</span><input id="fsQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="e.g. Greek yogurt, Chobani vanilla, rotisserie chicken" value="'+esc(q0 || '')+'"></label>' +
+    '<label class="field"><span>Food name or brand</span><input id="fsQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="e.g. Oikos Pro, chicken, eggs, rotisserie chicken" value="'+esc(q0 || '')+'"></label>' +
     '<div id="fsLocal"></div><div id="fsOnline"></div>' +
     '<button class="cta ghost small" id="fsCustom" style="width:100%;margin-top:6px">＋ Not here? Add custom food</button>');
   var draw = function(){
@@ -3178,9 +3324,7 @@ function decodeStill(file){
 var UNITS = {container:"cup/container", bar:"bar", bottle:"bottle", scoop:"scoop", palm:"🤚 palm", cup:"🤲 cupped hand", fist:"✊ fist", thumb:"👍 thumb", slice:"slice", piece:"piece", egg:"egg", serving:"serving", glass:"glass", handful:"handful"};
 var FOODDB = [
   // yogurts & dairy (per single-serve cup ≈ 5.3 oz / 150–170 g unless noted)
-  {n:"Greek yogurt, plain nonfat (5.3 oz cup)", u:"container", k:90, p:16, w:["greek yogurt","plain greek yogurt","nonfat greek yogurt","greek yoghurt","yogurt"]},
   {n:"Greek yogurt, vanilla (5.3 oz cup)", u:"container", k:120, p:12, w:["vanilla greek yogurt","vanilla yogurt","greek yogurt vanilla"]},
-  {n:"Greek yogurt, plain nonfat (1 cup, 227 g)", u:"serving", k:130, p:23, w:["cup greek yogurt","greek yogurt cup","big greek yogurt"]},
   {n:"Chobani Greek, plain nonfat (5.3 oz)", u:"container", k:80, p:14, w:["chobani plain","chobani nonfat","chobani"]},
   {n:"Chobani Greek, vanilla (5.3 oz)", u:"container", k:110, p:12, w:["chobani vanilla","chobani"]},
   {n:"Chobani fruit on the bottom (5.3 oz)", u:"container", k:120, p:11, w:["chobani strawberry","chobani blueberry","chobani peach","chobani fruit","chobani"]},
@@ -3191,7 +3335,6 @@ var FOODDB = [
   {n:"Fage Total 0% plain (5.3 oz)", u:"container", k:80, p:15, w:["fage","fage total","fage 0"]},
   {n:"Fage Total 2% plain (5.3 oz)", u:"container", k:100, p:15, w:["fage 2","fage"]},
   {n:"Regular flavored yogurt (6 oz)", u:"container", k:150, p:6, w:["yogurt","yoplait","activia","dannon","strawberry yogurt","flavored yogurt"]},
-  {n:"Cottage cheese, low-fat (½ cup)", u:"serving", k:90, p:12, w:["cottage cheese","good culture","low fat cottage cheese"]},
   {n:"String cheese", u:"piece", k:80, p:7, w:["string cheese","cheese stick","mozzarella stick","babybel"]},
   {n:"Milk, 2% (1 cup)", u:"glass", k:120, p:8, w:["milk","2% milk","fairlife milk"]},
   {n:"Almond milk, unsweetened (1 cup)", u:"glass", k:35, p:1, w:["almond milk","oat milk"]},
@@ -3331,7 +3474,7 @@ function renderPlateItems(){
   var t = plateTotals(), tot = $m("plTot");
   if(tot) tot.innerHTML = '<b>≈ '+Math.round(t.k)+' kcal · '+Math.round(t.p)+' g protein</b><small>Rough estimate'+(plate.ai ? ' from AI, check the portions' : '')+'</small>';
 }
-var PLATE_STARTERS = ["Greek yogurt, plain nonfat (5.3 oz cup)","Chicken breast","White rice","Cooked veggies","Salad greens","Eggs","Salmon","Potatoes","Oil / butter","Dressing / mayo / creamy sauce","Protein bar","Fruit"];
+var PLATE_STARTERS = ["Oikos Pro yogurt","Chicken breast","White rice","Cooked veggies","Salad greens","Eggs","Salmon","Potatoes","Oil / butter","Dressing / mayo / creamy sauce","Protein bar","Fruit"];
 function renderPlateSearch(q, boxId, onId){
   var box = $m(boxId || "plRes"); if(!box) return;
   q = String(q || "").trim();
@@ -3385,7 +3528,7 @@ function loadPlatePhoto(file){
 function aiBtnHtml(){ return '<div class="mstack" id="plAIbox" style="margin-bottom:12px"><button class="cta" id="plAI">✨ Recognize food from photo</button><p class="sub" id="plAIMsg" style="font-size:13px;text-align:center;margin:0">Snap a photo and it fills in the foods automatically.</p></div>'; }
 function aiCardHtml(){
   return '<details class="aicard" id="plAIcard"><summary>✨ Turn on photo recognition <small>free · 2-min setup</small></summary>' +
-    '<p>With this on, a photo of a yogurt cup or a plate is recognized automatically (brand, product and portion) and filled in for you.</p>' +
+    '<p>With this on, a photo of a shake, a packet, or a plate is recognized automatically (brand, product and portion) and filled in for you.</p>' +
     '<ol><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with your Google account.</li>' +
     '<li>Tap <b>Create API key</b>, then <b>Copy</b>.</li><li>Paste it below and tap <b>Turn on</b>.</li></ol>' +
     '<div class="aikey"><input id="plKey" type="password" autocomplete="off" placeholder="Paste key (starts with AIza…)"><button class="cta small" id="plKeySave">Turn on</button></div>' +
@@ -3452,7 +3595,7 @@ function runAiEstimate(){
   if(!plate.aiImg && !desc){ msg.textContent = "Add a photo or a description first."; return; }
   msg.textContent = "Estimating… (a few seconds)"; btn.disabled = true;
   var prompt = "You identify food for a calorie and protein log. Look at the photo (if given) and this note from the user: \"" + desc.replace(/"/g, "'") + "\". " +
-    "If it is a packaged product (e.g. a yogurt cup, bar, shake), read the brand and product name from the packaging and use that product's label nutrition for the whole container unless the photo shows otherwise. " +
+    "If it is a packaged product (e.g. a shake, bar, or yogurt cup), read the brand and product name from the packaging and use that product's label nutrition for the whole container unless the photo shows otherwise. " +
     "If it is a plate or meal, list each food separately with a realistic portion (include cooking oil/sauces that are visible or typical). Be honest when unsure. " +
     'Return only JSON: {"items":[{"name":string,"brand":string,"portion":string,"kcal":number,"protein_g":number}],"confidence":"low"|"medium"|"high","note":string}';
   var parts = [{text: prompt}];
@@ -3473,7 +3616,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.27 December refresh";
+var APPVER = "6.28 Meal plan";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
