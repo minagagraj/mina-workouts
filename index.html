@@ -36,11 +36,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .mpill{flex:1;background:var(--card);border-radius:16px;padding:12px 8px;box-shadow:var(--shadow);text-align:center}
 .mpill b{display:block;font-size:22px;font-weight:800;letter-spacing:-.4px}
 .mpill span{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.3px;text-transform:uppercase}
-.mcard{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px}
+.mcard{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px;width:100%;text-align:left;border:2px solid transparent;display:block}
 .mcard .mw{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--accent)}
 .mcard .mn{font-size:16px;font-weight:700;margin:3px 0 6px;line-height:1.35}
-.mcard .md{display:flex;gap:8px;flex-wrap:wrap}
+.mcard .md{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .mcard .md span{font-size:12px;font-weight:700;color:var(--muted);background:var(--bg);border-radius:99px;padding:3px 8px}
+.mcard .mlog{margin-left:auto;font-size:13px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:6px 11px;letter-spacing:.2px}
+.mcard.logged{border-color:#8fd4a8;background:#f4fbf6}
+.mcard.logged .mlog{color:#fff;background:var(--good)}
+.mcard:active{transform:scale(.99)}
 .groc{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin:6px 0 16px;padding:0 16px}
 .groc summary{cursor:pointer;font-weight:800;font-size:15px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
 .groc summary::-webkit-details-marker{display:none}
@@ -339,7 +343,7 @@ body.noscroll{overflow:hidden}
 @keyframes rot{to{transform:rotate(360deg)}}
 .notice{background:var(--accent-soft);color:#8a3a26;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4;margin-bottom:12px}
 /* toast */
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translate(-50%,160%);z-index:40;background:#2b1d18;color:#fff;border-radius:16px;padding:12px 14px 12px 16px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .25s ease,opacity .2s,visibility .25s;width:max-content;max-width:calc(100% - 28px);opacity:0;visibility:hidden;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 78px);transform:translate(-50%,160%);z-index:80;background:#2b1d18;color:#fff;border-radius:16px;padding:12px 14px 12px 16px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .25s ease,opacity .2s,visibility .25s;width:max-content;max-width:calc(100% - 28px);opacity:0;visibility:hidden;pointer-events:none}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}
 .toast button{color:var(--accent2);font-weight:800;padding:6px 8px;font-size:15px}
 
@@ -1628,7 +1632,7 @@ var GOALS = [
 // Engine rule: meal-plan copy and recommendations follow the updated food preferences.
 var MEAL_WEEKS = {
   A:{n:1, cal:1520, protein:142, meals:[
-    {k:"b", m:"Breakfast", at:420, t:"2 turkey sausage patties, 2 eggs, ½ cup berries", cal:340, p:26},
+    {k:"b", m:"Breakfast", at:480, t:"2 turkey sausage patties, 2 eggs, ½ cup berries", cal:340, p:26},
     {k:"s1", m:"Morning snack", at:630, t:"1 ready-to-drink protein shake", n:"No cooking: keep a few in the office fridge or your bag. Fairlife Core Power or Premier Protein both work.", cal:160, p:30},
     {k:"l", m:"Lunch", at:750, t:"5 oz grilled or rotisserie chicken breast, big salad or steamed veggies, ½ cup cooked rice, 2 tbsp light dressing", cal:430, p:40},
     {k:"s2", m:"Afternoon snack", at:930, t:"2 hard-boiled eggs + an apple or ½ cup berries", cal:210, p:12},
@@ -1646,7 +1650,7 @@ var MEAL_WEEKS = {
     "Cooking oil"
   ]},
   B:{n:2, cal:1470, protein:146, meals:[
-    {k:"b", m:"Breakfast", at:420, t:"2 eggs + ½ cup egg whites scrambled with veggies, 1 slice light toast", cal:290, p:28},
+    {k:"b", m:"Breakfast", at:480, t:"2 eggs + ½ cup egg whites scrambled with veggies, 1 slice light toast", cal:290, p:28},
     {k:"s1", m:"Morning snack", at:630, t:"1 ready-to-drink protein shake", n:"No cooking: keep a few in the office fridge or your bag. Fairlife Core Power or Premier Protein both work.", cal:160, p:30},
     {k:"l", m:"Lunch", at:750, t:"4–5 oz chicken or turkey in a low-carb wrap with veggies and mustard or light mayo", cal:410, p:38},
     {k:"s2", m:"Afternoon snack", at:930, t:"3–4 oz deli turkey roll-ups with cucumber, or a meat stick + fruit", cal:170, p:18},
@@ -1666,7 +1670,7 @@ var MEAL_WEEKS = {
     "Veggies for dinner"
   ]},
   C:{n:3, cal:1510, protein:150, meals:[
-    {k:"b", m:"Breakfast", at:420, t:"½ cup oats cooked with 1 scoop protein powder + berries, or flavored Oikos Pro yogurt + berries", cal:320, p:28},
+    {k:"b", m:"Breakfast", at:480, t:"½ cup oats cooked with 1 scoop protein powder + berries, or flavored Oikos Pro yogurt + berries", cal:320, p:28},
     {k:"s1", m:"Morning snack", at:630, t:"1 ready-to-drink protein shake", n:"No cooking: keep a few in the office fridge or your bag. Fairlife Core Power or Premier Protein both work.", cal:160, p:30},
     {k:"l", m:"Lunch", at:750, t:"5 oz lean beef or chicken bowl with ½ cup rice, peppers, onions, and salsa", cal:440, p:38},
     {k:"s2", m:"Afternoon snack", at:930, t:"Flavored tuna or chicken packet with cucumber slices, or 1 cup microwave edamame", cal:170, p:18},
@@ -1704,7 +1708,7 @@ function dayDate(base){ var k = {mon:0,tue:1,wed:2,thu:3,fri:4,sat:5,sun:6}; if(
 function dayDateLabel(base){ var d = dayDate(base); return DOW3[d.getDay()] + ", " + md(d); }
 function weekRange(){ var a = dayDate("mon"), b = dayDate("fri"); return md(a) + " – " + md(b); }
 function workoutTag(d){ var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat")) + " or Sun " + md(dayDate("sun")) : dayDateLabel(d.gymBase || d.base); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 1, 2026 9:19 PM ET";
+var BUILD = "Dec 1, 2026 9:26 PM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 function doneThisWeek(key){
   var log = load("mw_done", []); var ws = weekStart().getTime(); var we = ws + 7*864e5;
@@ -1907,7 +1911,8 @@ function nextMeal(f){
   return m ? m.k : null;
 }
 function foodHtml(){
-  var list = foodList(), f = load("mw_food_" + ymd(), {});
+  var list = foodList(), f = load("mw_food_" + ymd(), {}) || {};
+  list.forEach(function(x){ if(findMealLog(weekVer(), x.k)) f[x.k] = true; });
   var n = list.filter(function(x){ return f[x.k]; }).length;
   var nx = nextMeal(f);
   var plan = mealPlan();
@@ -1920,7 +1925,12 @@ function foodHtml(){
 function bindFood(){
   app.querySelectorAll("[data-food]").forEach(function(b){
     b.onclick = function(){
-      var key = "mw_food_" + ymd(); var f = load(key, {}); f[b.dataset.food] = !f[b.dataset.food]; save(key, f);
+      var slot = b.dataset.food;
+      var meal = foodList().filter(function(x){ return x.k === slot; })[0];
+      if(meal) toggleMealLog(weekVer(), meal);
+      else {
+        var key = "mw_food_" + ymd(); var f = load(key, {}) || {}; f[slot] = !f[slot]; save(key, f);
+      }
       var card = b.closest(".food"); var tmp = document.createElement("div"); tmp.innerHTML = foodHtml();
       card.replaceWith(tmp.firstChild); bindFood();
     };
@@ -1949,6 +1959,34 @@ function bindTabBar(){
     };
   });
 }
+function mealTag(ver, slot){ return weekLetter(ver || weekVer()) + "|" + slot; }
+function findMealLog(ver, slot){
+  var tag = mealTag(ver, slot), l = getLog();
+  for(var i = l.length - 1; i >= 0; i--){ if(l[i].meal === tag) return l[i]; }
+  return null;
+}
+function setMealChecked(slot, on){
+  var key = "mw_food_" + ymd(), f = load(key, {}) || {};
+  f[slot] = !!on;
+  save(key, f);
+}
+function syncChecklistFromLog(slot){
+  setMealChecked(slot, !!findMealLog(weekVer(), slot));
+}
+function toggleMealLog(ver, meal){
+  var existing = findMealLog(ver, meal.k);
+  if(existing){
+    removeEntry(existing.id);
+    syncChecklistFromLog(meal.k);
+    toast("Removed from today’s log");
+    return existing;
+  }
+  var e = addEntry(meal.t, meal.p, meal.cal, "meal", {meal: mealTag(ver, meal.k)});
+  if(weekLetter(ver) === weekVer()) setMealChecked(meal.k, true);
+  toast("Logged · +" + meal.cal + " cal, " + meal.p + " g protein");
+  return e;
+}
+
 function renderMeals(){
   var q = parseHash();
   var cur = weekVer();
@@ -1959,19 +1997,21 @@ function renderMeals(){
     return '<button class="vchip'+(sel===v?' on':'')+'" data-mweek="'+w.n+'">Week '+w.n+(v===cur?' <small>this week</small>':'')+'</button>';
   }).join("");
   var meals = plan.meals.map(function(x){
-    return '<div class="mcard"><div class="mw">'+esc(x.m)+' · '+clock(x.at)+'</div><div class="mn">'+esc(x.t)+'</div>' +
+    var logged = !!findMealLog(sel, x.k);
+    return '<button type="button" class="mcard'+(logged?' logged':'')+'" data-mslot="'+x.k+'" aria-pressed="'+(logged?'true':'false')+'">' +
+      '<div class="mw">'+esc(x.m)+' · '+clock(x.at)+'</div><div class="mn">'+esc(x.t)+'</div>' +
       (x.n ? '<div class="sub" style="font-size:13px;margin:0 0 6px">'+esc(x.n)+'</div>' : '') +
-      '<div class="md"><span>~'+x.cal+' cal</span><span>'+x.p+' g protein</span></div></div>';
+      '<div class="md"><span>~'+x.cal+' cal</span><span>'+x.p+' g protein</span><span class="mlog">'+(logged?'Logged ✓':'+ Log')+'</span></div></button>';
   }).join("");
   var groc = '<details class="groc"><summary>Grocery list for Week '+plan.n+'</summary><ul>' +
     plan.grocery.map(function(item){ return '<li>'+esc(item)+'</li>'; }).join("") + '</ul></details>';
   var html = '<div class="hhead"><div><p class="brand">'+APPNAME+'</p><div class="wkhead">Matches workout Week '+sel+(sel===cur?' · this week':'')+'</div></div></div>' +
     '<h1 style="margin-top:4px">Meals</h1>' +
-    '<p class="sub">A 3-week rotation that lines up with your A/B/C workouts. About 1,500 calories and 135–150 g protein a day.</p>' +
+    '<p class="sub">A 3-week rotation that lines up with your A/B/C workouts. About 1,500 calories and 135–150 g protein a day. Tap a meal to log it.</p>' +
     '<div class="vers" role="tablist" aria-label="Meal plan week">'+pills+'</div>' +
     '<div class="msum"><div class="mpill"><b>'+plan.cal.toLocaleString()+'</b><span>calories / day</span></div><div class="mpill"><b>'+plan.protein+' g</b><span>protein / day</span></div></div>' +
     meals + groc +
-    '<p class="sub" style="margin:0 4px 8px">These are the daily meals for the whole week. Log what you actually ate in the Log tab — your diary stays separate.</p>' +
+    '<p class="sub" style="margin:0 4px 8px">Tap a meal to add it to today’s food log. Tap again to undo.</p>' +
     tabBarHtml("meals");
   app.classList.add("has-tabs");
   app.innerHTML = html;
@@ -1980,6 +2020,14 @@ function renderMeals(){
       var n = b.dataset.mweek;
       if(String(mealPlan(cur).n) === n) go("#meals");
       else go("#meals&week="+n);
+    };
+  });
+  app.querySelectorAll("[data-mslot]").forEach(function(b){
+    b.onclick = function(){
+      var meal = plan.meals.filter(function(x){ return x.k === b.dataset.mslot; })[0];
+      if(!meal) return;
+      toggleMealLog(sel, meal);
+      renderMeals();
     };
   });
   bindTabBar();
@@ -2565,8 +2613,8 @@ function r1(x){ x = +x; return isFinite(x) ? Math.round(x*10)/10 : 0; }
 function num(x){ if(x === null || x === undefined || x === "") return null; x = parseFloat(x); return isFinite(x) ? x : null; }
 function addEntry(name, p, k, src, extra){
   var l = getLog();
-  var e = {id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), t: Date.now(), name: String(name).slice(0,80), p: Math.max(0, r1(p)), k: Math.max(0, Math.round(+k || 0)), src: src || "quick"};
-  if(extra){ if(extra.est) e.est = 1; if(extra.img) e.img = extra.img; }
+  var e = {id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), t: Date.now(), name: String(name).slice(0,160), p: Math.max(0, r1(p)), k: Math.max(0, Math.round(+k || 0)), src: src || "quick"};
+  if(extra){ if(extra.est) e.est = 1; if(extra.img) e.img = extra.img; if(extra.meal) e.meal = String(extra.meal); }
   l.push(e);
   if(e.img){ try{ localStorage.setItem(logKey(), JSON.stringify(l)); mem[logKey()] = l; return e; }catch(err){ delete e.img; } } // phone storage full: keep entry, drop photo
   save(logKey(), l); return e;
@@ -2679,8 +2727,14 @@ function renderFoodLog(){
   }; });
   var er = $m("editRecent"); if(er) er.onclick = function(){ foodEdit = !foodEdit; renderFoodLog(); };
   app.querySelectorAll("[data-del]").forEach(function(b){ b.onclick = function(){
-    var e = removeEntry(b.dataset.del); renderFoodLog();
-    if(e) toast("Removed " + (e.name.length > 22 ? e.name.slice(0,21) + "…" : e.name), "Undo", function(){ var l = getLog(); l.push(e); save(logKey(), l); renderFoodLog(); });
+    var e = removeEntry(b.dataset.del);
+    if(e && e.meal){ var slot = String(e.meal).split("|")[1]; if(slot) syncChecklistFromLog(slot); }
+    renderFoodLog();
+    if(e) toast("Removed " + (e.name.length > 22 ? e.name.slice(0,21) + "…" : e.name), "Undo", function(){
+      var l = getLog(); l.push(e); save(logKey(), l);
+      if(e.meal){ var slot = String(e.meal).split("|")[1]; if(slot) syncChecklistFromLog(slot); }
+      renderFoodLog();
+    });
   }; });
   $m("saveSet").onclick = function(){
     var p = num($m("setP").value), k = num($m("setK").value);
@@ -3616,7 +3670,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.28 Meal plan";
+var APPVER = "6.29 Tap to log meals";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
