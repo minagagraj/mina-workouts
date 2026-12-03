@@ -1693,7 +1693,8 @@ var MEAL_WEEKS = {
 var DAY_MEAL_OVERRIDES = {
   "2026-12-03": {
     l: {t:"Homemade turkey chili (1½ cups, light toppings)", cal:390, p:32},
-    s2: {t:"Tuna in water (1 can, 5 oz) with mustard and 10–12 baby carrots (or 1 medium carrot)", cal:165, p:26, n:""}
+    s2: {t:"Tuna in water (1 can, 5 oz) with mustard and 10–12 baby carrots (or 1 medium carrot)", cal:165, p:26, n:""},
+    d: {t:"Kirkland lightly breaded chicken fillet (1 fillet) over a big salad with 2 tbsp light dressing", cal:310, p:24}
   }
 };
 function mealTotals(meals){
@@ -1742,7 +1743,7 @@ function dayDate(base){ var k = {mon:0,tue:1,wed:2,thu:3,fri:4,sat:5,sun:6}; if(
 function dayDateLabel(base){ var d = dayDate(base); return DOW3[d.getDay()] + ", " + md(d); }
 function weekRange(){ var a = dayDate("mon"), b = dayDate("fri"); return md(a) + " – " + md(b); }
 function workoutTag(d){ var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat")) + " or Sun " + md(dayDate("sun")) : dayDateLabel(d.gymBase || d.base); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 3, 2026 7:26 AM ET";
+var BUILD = "Dec 3, 2026 5:48 PM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 function doneThisWeek(key){
   var log = load("mw_done", []); var ws = weekStart().getTime(); var we = ws + 7*864e5;
@@ -3704,7 +3705,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.31 Today's meals · Dec 3";
+var APPVER = "6.32 Today's dinner · Dec 3";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
