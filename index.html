@@ -1689,12 +1689,43 @@ var MEAL_WEEKS = {
     "Cooking oil"
   ]}
 };
-function mealPlan(ver){
-  ver = weekLetter(ver || weekVer());
-  var plan = MEAL_WEEKS[ver] || MEAL_WEEKS.A;
+// Date-specific meal swaps (YYYY-MM-DD). Applied only to that date's active A/B/C week, then the regular plan returns the next day.
+var DAY_MEAL_OVERRIDES = {
+  "2026-12-03": {
+    l: {t:"Homemade turkey chili (1½ cups, light toppings)", cal:390, p:32},
+    s2: {t:"Tuna in water (1 can, 5 oz) with mustard and 10–12 baby carrots (or 1 medium carrot)", cal:165, p:26, n:""}
+  }
+};
+function mealTotals(meals){
   var cal = 0, protein = 0;
-  (plan.meals || []).forEach(function(m){ cal += Math.round(+m.cal || 0); protein += Math.round(+m.p || 0); });
-  return {n:plan.n, cal:cal, protein:protein, meals:plan.meals, grocery:plan.grocery};
+  (meals || []).forEach(function(m){ cal += Math.round(+m.cal || 0); protein += Math.round(+m.p || 0); });
+  return {cal:cal, protein:protein};
+}
+function applyDayMealOverrides(plan, ver, date){
+  var day = ymd(date), ov = DAY_MEAL_OVERRIDES[day];
+  if(!ov) return plan;
+  if(weekLetter(ver) !== weekVer(date || new Date())) return plan;
+  var meals = (plan.meals || []).map(function(m){
+    var o = ov[m.k];
+    if(!o) return m;
+    var copy = {};
+    for(var k in m) if(Object.prototype.hasOwnProperty.call(m, k)) copy[k] = m[k];
+    if(o.t != null) copy.t = o.t;
+    if(o.m != null) copy.m = o.m;
+    if(o.cal != null) copy.cal = o.cal;
+    if(o.p != null) copy.p = o.p;
+    if(o.n !== undefined){ if(o.n) copy.n = o.n; else delete copy.n; }
+    return copy;
+  });
+  var tot = mealTotals(meals);
+  return {n:plan.n, cal:tot.cal, protein:tot.protein, meals:meals, grocery:plan.grocery};
+}
+function mealPlan(ver, date){
+  ver = weekLetter(ver || weekVer(date));
+  var plan = MEAL_WEEKS[ver] || MEAL_WEEKS.A;
+  var tot = mealTotals(plan.meals);
+  var base = {n:plan.n, cal:tot.cal, protein:tot.protein, meals:plan.meals, grocery:plan.grocery};
+  return applyDayMealOverrides(base, ver, date);
 }
 function foodList(){ return mealPlan().meals; }
 function clock(mins){ var h = Math.floor(mins/60), m = mins%60; return ((h+11)%12+1) + ":" + String(m).padStart(2,"0") + " " + (h<12?"AM":"PM"); }
@@ -1711,7 +1742,7 @@ function dayDate(base){ var k = {mon:0,tue:1,wed:2,thu:3,fri:4,sat:5,sun:6}; if(
 function dayDateLabel(base){ var d = dayDate(base); return DOW3[d.getDay()] + ", " + md(d); }
 function weekRange(){ var a = dayDate("mon"), b = dayDate("fri"); return md(a) + " – " + md(b); }
 function workoutTag(d){ var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat")) + " or Sun " + md(dayDate("sun")) : dayDateLabel(d.gymBase || d.base); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 2, 2026 7:11 AM ET";
+var BUILD = "Dec 3, 2026 7:26 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 function doneThisWeek(key){
   var log = load("mw_done", []); var ws = weekStart().getTime(); var we = ws + 7*864e5;
@@ -3673,7 +3704,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.30 Tuna snack in Week 2";
+var APPVER = "6.31 Today's meals · Dec 3";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
