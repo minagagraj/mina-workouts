@@ -1628,7 +1628,7 @@ var GOALS = [
   {k:"walk", t:"Walk 30–45 min or ~3 miles"}
 ];
 
-// 3-week rotating meal plan, tied to workout Weeks A/B/C. Keys b/s1/l/s2/d stay stable for mw_food_* checkmarks.
+// 3-week rotating meal plan, tied to workout Weeks A/B/C. Keys b/s1/l/s2/d stay stable for mw_food_* checkmarks. Date-only extras (e.g. s3) are added for that day and never rename existing keys.
 // Engine rule: meal-plan copy and recommendations follow the updated food preferences.
 var MEAL_WEEKS = {
   A:{n:1, cal:1520, protein:142, meals:[
@@ -1695,6 +1695,11 @@ var DAY_MEAL_OVERRIDES = {
     l: {t:"Homemade turkey chili (1½ cups, light toppings)", cal:390, p:32},
     s2: {t:"Tuna in water (1 can, 5 oz) with mustard and 10–12 baby carrots (or 1 medium carrot)", cal:165, p:26, n:""},
     d: {t:"Kirkland lightly breaded chicken fillet (1 fillet) over a big salad with 2 tbsp light dressing", cal:310, p:24}
+  },
+  "2026-12-04": {
+    b: {t:"Oatmeal with chocolate collagen: ½ cup Bob's Red Mill GF old fashioned oats cooked in water + 1 scoop (4 tbsp) Vital Proteins chocolate collagen + handful of berries", cal:310, p:24},
+    s2: {t:"Chocolate protein pudding cup (150 g)", cal:130, p:17, n:""},
+    s3: {k:"s3", m:"Extra snack", at:1020, t:"Legendary Jalapeño Cheddar protein chips, 1 bag", cal:160, p:20}
   }
 };
 function mealTotals(meals){
@@ -1706,18 +1711,31 @@ function applyDayMealOverrides(plan, ver, date){
   var day = ymd(date), ov = DAY_MEAL_OVERRIDES[day];
   if(!ov) return plan;
   if(weekLetter(ver) !== weekVer(date || new Date())) return plan;
+  var seen = {};
   var meals = (plan.meals || []).map(function(m){
+    seen[m.k] = true;
     var o = ov[m.k];
     if(!o) return m;
     var copy = {};
     for(var k in m) if(Object.prototype.hasOwnProperty.call(m, k)) copy[k] = m[k];
     if(o.t != null) copy.t = o.t;
     if(o.m != null) copy.m = o.m;
+    if(o.at != null) copy.at = o.at;
     if(o.cal != null) copy.cal = o.cal;
     if(o.p != null) copy.p = o.p;
     if(o.n !== undefined){ if(o.n) copy.n = o.n; else delete copy.n; }
     return copy;
   });
+  var slotOrder = ["b","s1","l","s2","s3","d"];
+  Object.keys(ov).forEach(function(k){ if(slotOrder.indexOf(k) < 0) slotOrder.push(k); });
+  slotOrder.forEach(function(k){
+    if(seen[k] || !ov[k]) return;
+    var o = ov[k];
+    var copy = {k:k, m:o.m || "Snack", at:o.at != null ? o.at : 1020, t:o.t || "", cal:o.cal || 0, p:o.p || 0};
+    if(o.n) copy.n = o.n;
+    meals.push(copy);
+  });
+  meals.sort(function(a,b){ return (a.at||0) - (b.at||0); });
   var tot = mealTotals(meals);
   return {n:plan.n, cal:tot.cal, protein:tot.protein, meals:meals, grocery:plan.grocery};
 }
@@ -1743,7 +1761,7 @@ function dayDate(base){ var k = {mon:0,tue:1,wed:2,thu:3,fri:4,sat:5,sun:6}; if(
 function dayDateLabel(base){ var d = dayDate(base); return DOW3[d.getDay()] + ", " + md(d); }
 function weekRange(){ var a = dayDate("mon"), b = dayDate("fri"); return md(a) + " – " + md(b); }
 function workoutTag(d){ var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat")) + " or Sun " + md(dayDate("sun")) : dayDateLabel(d.gymBase || d.base); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 3, 2026 5:48 PM ET";
+var BUILD = "Dec 4, 2026 7:16 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 function doneThisWeek(key){
   var log = load("mw_done", []); var ws = weekStart().getTime(); var we = ws + 7*864e5;
@@ -2648,7 +2666,7 @@ function r1(x){ x = +x; return isFinite(x) ? Math.round(x*10)/10 : 0; }
 function num(x){ if(x === null || x === undefined || x === "") return null; x = parseFloat(x); return isFinite(x) ? x : null; }
 function addEntry(name, p, k, src, extra){
   var l = getLog();
-  var e = {id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), t: Date.now(), name: String(name).slice(0,160), p: Math.max(0, r1(p)), k: Math.max(0, Math.round(+k || 0)), src: src || "quick"};
+  var e = {id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), t: Date.now(), name: String(name).slice(0,220), p: Math.max(0, r1(p)), k: Math.max(0, Math.round(+k || 0)), src: src || "quick"};
   if(extra){ if(extra.est) e.est = 1; if(extra.img) e.img = extra.img; if(extra.meal) e.meal = String(extra.meal); }
   l.push(e);
   if(e.img){ try{ localStorage.setItem(logKey(), JSON.stringify(l)); mem[logKey()] = l; return e; }catch(err){ delete e.img; } } // phone storage full: keep entry, drop photo
@@ -3705,7 +3723,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.32 Today's dinner · Dec 3";
+var APPVER = "6.33 Today's meals · Dec 4";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
