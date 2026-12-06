@@ -368,11 +368,13 @@ body.noscroll{overflow:hidden}
 .demo .dposter{position:absolute;inset:0;background:center/cover no-repeat;transition:opacity .4s}
 .demo.fit .dposter{background-size:contain}
 .demo .dposter.ph{display:grid;place-items:center;font-size:64px;background:#f6ece6}
-.demo .igstage{position:absolute;inset:0;overflow:hidden;background:#000;opacity:0;transition:opacity .4s;z-index:1}
-.demo.iglive .igstage{opacity:1}
+.demo .igstage{position:absolute;inset:0;overflow:hidden;background:#000;z-index:1}
 .demo .igstage iframe{width:100%;height:100%;border:0;background:#000;display:block}
-.demo .dtop,.demo .dctl,.demo .dshade{z-index:2}
-.demo.iglive .dnote{display:none}
+.demo .dtop,.demo .dshade{z-index:2}
+.demo.ighas .dnote{display:none}
+.demo.ighas .dctl{left:12px;right:12px;bottom:12px;z-index:3;justify-content:center}
+a.iwatch{display:block;background:var(--accent);color:#0E0E0E;border-radius:99px;padding:11px 16px;font-size:14px;font-weight:800;text-decoration:none;text-align:center;letter-spacing:.02em}
+.peekdemo .demo.ighas{aspect-ratio:auto;height:min(62vh,560px);min-height:420px}
 .demo .dvid{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .5s}
 .demo.live .dvid{opacity:1}
 .demo .dvid iframe{position:absolute;top:50%;left:50%;width:calc(var(--dh) * 1.3 * 16 / 9);height:calc(var(--dh) * 1.3);transform:translate(-50%,-42%);border:0}
@@ -806,9 +808,6 @@ h1,h2,.ftitle{font-weight:800;letter-spacing:.01em;line-height:1.05}
 .xf{position:relative;overflow:hidden;background:#111}
 .xf img.xfi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .xf .xe{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;opacity:.45}
-.xf img.xf2{animation:xfade 3.4s ease-in-out infinite}
-@keyframes xfade{0%,12%{opacity:0}42%,58%{opacity:1}88%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.xf img.xf2{animation:none;opacity:0}}
 .demo .dstage{position:absolute;inset:0}
 .demo.fit .dstage img.xfi{object-fit:contain}
 .demo .dnote{position:absolute;left:12px;bottom:54px;right:12px;font-size:11px;font-weight:700;color:#E1E1E1;text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}
@@ -2460,7 +2459,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 5, 2026 11:36 PM ET";
+var BUILD = "Dec 6, 2026 6:41 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -2522,12 +2521,10 @@ function demoAsset(ex){
   return {urls: urls, close: !!a.c, cr: a.cr || ""};
 }
 function demoImgs(ex, eager){
-  var a = demoAsset(ex), h = "";
-  if(!a) return "";
-  a.urls.forEach(function(u, i){
-    h += '<img class="xfi'+(i === 1 ? ' xf2' : '')+'" src="'+u+'" alt="" '+(eager && i === 0 ? '' : 'loading="lazy" ')+'decoding="async" draggable="false" onerror="this.style.display=\'none\'">';
-  });
-  return h;
+  var a = demoAsset(ex);
+  if(!a || !a.urls.length) return "";
+  var u = a.urls[0];
+  return '<img class="xfi" src="'+u+'" alt="" '+(eager ? '' : 'loading="lazy" ')+'decoding="async" draggable="false" onerror="this.style.display=\'none\'">';
 }
 function picHtml(ex, cls){
   var e = EX[ex];
@@ -2548,10 +2545,14 @@ function demoCreditLine(ex){
   for(var i = 0; i < DEMO_CREDITS.length; i++) if(DEMO_CREDITS[i].id === a.cr) return "Photo: " + DEMO_CREDITS[i].author + " · " + DEMO_CREDITS[i].license;
   return "";
 }
-// In-workout default: Instagram captioned embed when mapped (tap to play). Local photo loop otherwise. No YouTube.
+// In-workout / peek default: Instagram captioned embed when mapped (tap to play, normal speed). Static photo otherwise. No YouTube, no 2-frame flip.
 function igHeroSrc(ex){
   var d = igDemoForEx(ex);
   return d ? igEmbedSrc(d.url) : "";
+}
+function igWatchUrl(ex){
+  var d = igDemoForEx(ex);
+  return (d && d.url) ? d.url : "";
 }
 function unloadIgHero(){
   var f = document.getElementById("ighero");
@@ -2577,28 +2578,25 @@ function loadIgHero(){
 function demoHtml(ex, top, opts){
   opts = opts || {};
   var e = EX[ex], a = demoAsset(ex), fit = !!load("mw_demo_fit", 0);
-  var igSrc = opts.hero ? igHeroSrc(ex) : "";
-  var useIg = !!igSrc;
+  var igSrc = igHeroSrc(ex), watch = igWatchUrl(ex), useIg = !!igSrc;
   var note = (!useIg && a) ? ((a.close ? "Similar variation shown" : "") + (demoCreditLine(ex) ? (a.close ? " · " : "") + demoCreditLine(ex) : "")) : "";
-  var h = '<div class="demo xfd'+(fit ? ' fit' : '')+(a || useIg ? '' : ' nocard')+'" id="demo">' +
-    (a ? '<div class="dstage xf">'+demoImgs(ex, true)+'</div>' : demoCardHtml(ex));
+  var h = '<div class="demo xfd'+(fit ? ' fit' : '')+(useIg ? ' ighas' : '')+(a || useIg ? '' : ' nocard')+'" id="demo">' +
+    (a ? '<div class="dstage xf">'+demoImgs(ex, true)+'</div>' : (!useIg ? demoCardHtml(ex) : ''));
   if(useIg){
     var live = appVisible();
-    h += '<div class="igstage"><iframe id="ighero" title="'+esc(e.name)+' demo" data-ig="'+igSrc+'"'+(live ? ' src="'+igSrc+'"' : '')+' allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    h += '<div class="igstage"><iframe id="ighero" title="'+esc(e.name)+' demo" data-ig="'+igSrc+'"'+(live ? ' src="'+igSrc+'"' : '')+' allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
   }
   h += '<div class="dshade"></div><div class="dtop">'+top+'</div>' + (note ? '<div class="dnote">'+esc(note)+'</div>' : '') + '<div class="dctl">' +
     ((a && !useIg) ? '<button class="dchip" id="dfit">'+(fit ? '⤢ Fill' : '⤡ Fit')+'</button>' : '') +
-    ((!useIg) ? igChipHtml(ex, ' id="dig"') : '') + '</div></div>';
+    (watch ? '<a class="iwatch" id="iwatch" href="'+watch+'" target="_blank" rel="noopener noreferrer">Watch on Instagram</a>' : (!useIg ? igChipHtml(ex, ' id="dig"') : '')) +
+    '</div></div>';
   return h;
 }
 function bindDemo(){
   var d = document.getElementById("demo");
   var f = document.getElementById("ighero");
   if(f){
-    f.addEventListener("load", function(){
-      var src = f.getAttribute("src") || "";
-      if(src && src.indexOf("about:blank") < 0) setTimeout(function(){ d && d.classList.add("iglive"); }, 400);
-    });
+    if(d) d.classList.add("ighas");
     if(appVisible()) loadIgHero();
     else unloadIgHero();
   }
@@ -4725,7 +4723,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.41 Instagram demos";
+var APPVER = "6.42 Normal-speed Instagram";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
