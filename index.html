@@ -1761,7 +1761,7 @@ function dayDate(base){ var k = {mon:0,tue:1,wed:2,thu:3,fri:4,sat:5,sun:6}; if(
 function dayDateLabel(base){ var d = dayDate(base); return DOW3[d.getDay()] + ", " + md(d); }
 function weekRange(){ var a = dayDate("mon"), b = dayDate("fri"); return md(a) + " – " + md(b); }
 function workoutTag(d){ var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat")) + " or Sun " + md(dayDate("sun")) : dayDateLabel(d.gymBase || d.base); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 4, 2026 7:16 AM ET";
+var BUILD = "Dec 5, 2026 9:42 PM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 function doneThisWeek(key){
   var log = load("mw_done", []); var ws = weekStart().getTime(); var we = ws + 7*864e5;
@@ -1801,7 +1801,7 @@ function demoHtml(ex, top){
   var frame = IMG["v_" + ex], pic = e.pic && IMG[e.pic];
   var poster = (id && online) ? (frame || pic) : (pic || frame);
   var h = '<div class="demo'+(fit ? ' fit' : '')+'" id="demo">' + (poster ? '<div class="dbg" style="background-image:url('+poster+')"></div><div class="dposter" style="background-image:url('+poster+')" role="img" aria-label="'+esc(e.name)+'"></div>' : '<div class="dposter ph"><div class="e">'+e.icon+'</div></div>');
-  if(id && online) h += '<div class="dvid"><iframe id="dframe" title="'+esc(e.name)+' demo" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+(DEMO_START[ex] ? '&start='+DEMO_START[ex] : '')+'&playsinline=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0&disablekb=1&cc_load_policy=0" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin" frameborder="0"></iframe></div>';
+  if(id && online) h += '<div class="dvid"><iframe id="dframe" title="'+esc(e.name)+' demo" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+(DEMO_START[ex] ? '&start='+DEMO_START[ex] : '')+'&playsinline=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0&disablekb=1&cc_load_policy=0" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin" frameborder="0"></iframe></div>';
   else if(id) h += '<div class="doff">📶 Offline · showing a still. The demo plays when you’re back online.</div>';
   h += '<div class="dshade"></div><div class="dtop">'+top+'</div><div class="dctl">' +
     (id && online ? '<button class="dchip" id="dfit">'+(fit ? '⤢ Fill' : '⤡ Fit')+'</button>' : '') +
@@ -1855,17 +1855,21 @@ window.addEventListener("hashchange", render);
 
 var plBootChecked = false;
 function render(){
-  stopHold(); hideRest(); closeModal();
   if(PL && PL.started) plPersist(true);
+  if(parseHash().step !== undefined && ALLDAYS[state.day] && (rest || hold || (state.sets && Object.keys(state.sets).length))) stepPersist(true);
+  stopHold(); hideRest(); closeModal();
   stopPlayer(); window.scrollTo(0,0);
   document.querySelectorAll(".confetti").forEach(function(c){ c.remove(); });
   var q = parseHash();
   if(!plBootChecked){
     plBootChecked = true;
     var st = load("mw_play", null);
-    if(st && st.started && st.key && !q.play && !q.day && !("food" in q) && !("meals" in q) && !("settings" in q) && q.step === undefined && !q.done){
-      if(Date.now() - (st.startedAt || 0) < 4*3600*1000) return go("#day=" + st.key + "&play=1");
-      plClearPlay();
+    var stepSt = load(STEP_STORE, null);
+    if(!q.play && !q.day && !("food" in q) && !("meals" in q) && !("settings" in q) && q.step === undefined && !q.done){
+      if(st && st.started && st.key && Date.now() - (st.startedAt || 0) < 4*3600*1000) return go("#day=" + st.key + "&play=1");
+      if(st) plClearPlay();
+      if(stepSt && stepSt.key && Date.now() - (stepSt.at || stepSt.startedAt || 0) < 4*3600*1000) return go("#day=" + stepSt.key + "&step=" + (stepSt.step || 0));
+      if(stepSt) stepClear();
     }
   }
   if(!q.play) PL = null;
@@ -1881,7 +1885,9 @@ function render(){
   if(q.play){ return renderPlayer(); }
   if(q.step !== undefined){
     var s = Math.max(0, Math.min(buildSteps(ALLDAYS[di]).length-1, parseInt(q.step,10)||0));
-    state.step = s; return renderStep();
+    state.step = s;
+    applyStepStore();
+    return renderStep();
   }
   hideRest(); renderOverview();
 }
@@ -2330,12 +2336,11 @@ function renderSettings(){
     '<p class="brand" style="margin:8px 0 0">'+APPNAME+'</p>' +
     '<h1 style="margin-top:4px">Make it yours</h1>' +
     '<div class="togrow"><div><b>Sound cues</b><span>Beeps and voice coaching. Off keeps your music playing.</span></div><button class="switch'+(on?' on':'')+'" id="tgSoundSet" aria-pressed="'+(on?'true':'false')+'" aria-label="Sound cues"><i></i></button></div>' +
-    '<div class="soundwarn">Sound cues can pause Spotify or Apple Music on iPhone. Leave this off so your music keeps playing.</div>' + (on ? '' : '<p class="sub">Timers still flash the screen, show a big countdown, and vibrate when your phone allows it — no sound is created until you turn this on.</p>') +
+    '<div class="soundwarn">Short beeps are meant to play alongside your music, not stop it. Cues stay off until you turn them on.</div>' + (on ? '' : '<p class="sub">Timers still flash the screen, show a big countdown, and vibrate when your phone allows it — no sound is created until you turn this on.</p>') +
     '<div class="footer" style="margin-top:28px"><span class="appver">App version: '+esc(APPVER)+' · '+esc(BUILD)+'</span></div>';
   app.innerHTML = html;
   document.getElementById("home").onclick = function(){ go("#"); };
   document.getElementById("tgSoundSet").onclick = function(){
-    if(!soundOn() && !confirm("Sound cues can pause Spotify or Apple Music on iPhone. Turn them on anyway?")) return;
     setSound(!soundOn());
     if(soundOn()) primeAudio();
     renderSettings();
@@ -2456,7 +2461,7 @@ function renderStep(){
   html += '<div class="nav"><button class="back" id="back">‹ Back</button><button class="next'+(allDone?' ready':'')+'" id="next">'+(isLast?'Finish ✓':'Next ›')+'</button></div>';
   app.innerHTML = html;
 
-  document.getElementById("close").onclick = function(){ if(confirm("End this workout? Progress won’t be saved.")){ hideRest(); go("#day="+d.key); } };
+  document.getElementById("close").onclick = function(){ if(confirm("End this workout?")){ hideRest(true); stopHold(); stepClear(); go("#day="+d.key); } };
   document.getElementById("back").onclick = function(){ hideRest(); if(state.step===0) go("#day="+d.key); else go("#day="+d.key+"&step="+(state.step-1)); };
   document.getElementById("next").onclick = function(){ hideRest(); if(isLast) go("#day="+d.key+"&done=1"); else go("#day="+d.key+"&step="+(state.step+1)); };
   app.querySelectorAll("[data-set]").forEach(function(btn){
@@ -2467,8 +2472,11 @@ function renderStep(){
   if(sw) sw.onclick = function(){ openSwap(d.key, st.bi, st.idx, renderStep); };
   if(st.type==="ex" && showWeight(st.p)) bindWeight(st.p);
   var hb = document.getElementById("holdbtn");
-  if(hb) hb.onclick = function(){ unlockAudio(); if(hold) { stopHold(); resetHoldBtn(hb); } else startHold(hb); };
+  if(hb) hb.onclick = function(){ unlockAudio(); if(hold) { stopHold(); resetHoldBtn(hb); stepPersist(true); } else startHold(hb); };
   bindDemo();
+  if(!appVisible()) pauseBackgroundMedia();
+  restoreRestHoldFromStore();
+  stepPersist(true);
 }
 
 function toggleSet(i){
@@ -2482,7 +2490,7 @@ function toggleSet(i){
     var lbl = finishedAll ? "Rest · then next exercise" : "Rest · set " + (state.sets[state.step]+1) + " next";
     if(st.block.finisher) lbl = finishedAll ? "Rest · then next move" : "Rest";
     startRest(st.block.rest, lbl);
-  } else hideRest();
+  } else { hideRest(true); stepPersist(true); }
 }
 function updateDots(p){
   var done = state.sets[state.step] || 0;
@@ -2492,59 +2500,167 @@ function updateDots(p){
 
 // ---- hold timer ----
 function resetHoldBtn(hb){ hb.classList.remove("run"); var s = +hb.dataset.secs; hb.textContent = s>=60 ? "⏱ Restart "+(s/60)+"-min timer" : "⏱ Start "+s+"-sec hold"; }
-function startHold(hb){
-  hideRest();
-  var secs = +hb.dataset.secs; var end = Date.now() + secs*1000;
+function holdTick(){
+  if(!hold) return;
+  var hb = document.getElementById("holdbtn");
+  var left = (hold.end - Date.now())/1000;
+  if(left <= 0){
+    var away = !appVisible();
+    stopHold();
+    if(hb){ hb.classList.remove("run"); hb.textContent = "✓ Done! Tap to go again"; }
+    if(!away) alertEnd();
+    var st = buildSteps(ALLDAYS[state.day])[state.step];
+    if(st && st.type==="ex" && !st.p.walkMins){ var cur = state.sets[state.step]||0; if(cur < st.p.sets) toggleSet(cur); }
+    else stepPersist(true);
+    return;
+  }
+  if(hb) hb.textContent = "⏸ " + fmt(left) + " — tap to stop";
+}
+function startHold(hb, endAt){
+  hideRest(true);
+  var secs = +hb.dataset.secs;
+  var end = endAt || (Date.now() + secs*1000);
   hb.classList.add("run");
-  var tick = function(){
-    var left = (end - Date.now())/1000;
-    if(left <= 0){
-      stopHold(); hb.classList.remove("run"); hb.textContent = "✓ Done! Tap to go again"; alertEnd();
-      var st = buildSteps(ALLDAYS[state.day])[state.step];
-      if(st.type==="ex" && !st.p.walkMins){ var cur = state.sets[state.step]||0; if(cur < st.p.sets) toggleSet(cur); }
-      return;
-    }
-    hb.textContent = "⏸ " + fmt(left) + " — tap to stop";
-  };
-  hold = setInterval(tick, 250); tick();
+  stopHold();
+  hold = {end:end, secs:secs, startedAt:Date.now()};
+  hold.iv = setInterval(holdTick, 250); holdTick();
+  stepPersist(true);
 }
-function stopHold(){ if(hold){ clearInterval(hold); hold = null; } }
+function stopHold(){ if(hold){ if(hold.iv) clearInterval(hold.iv); hold = null; } }
 
-// ---- rest timer ----
+// ---- rest timer (wall-clock end time is saved so leaving the app does not reset it) ----
 var sheet = document.getElementById("sheet");
-function startRest(secs, label){
-  if(rest) clearInterval(rest.iv);
-  rest = {end: Date.now()+secs*1000, total: secs};
-  document.getElementById("sheetLabel").textContent = label || "Rest";
-  sheet.classList.add("show");
-  var tick = function(){
-    var left = (rest.end - Date.now())/1000;
-    document.getElementById("sheetTime").textContent = fmt(left);
-    document.getElementById("sheetBar").style.width = Math.max(0, Math.min(100, left/rest.total*100)) + "%";
-    var whole = Math.ceil(left);
-    if(whole >= 1 && whole <= 3 && rest.total >= 6 && whole !== rest._cd){ rest._cd = whole; pulseCue("tick", whole, "Get ready"); }
-    if(left <= 0){ alertEnd(); document.getElementById("sheetLabel").textContent = "Rest over — let’s go! 💪"; clearInterval(rest.iv); setTimeout(hideRest, 1800); }
-  };
-  rest.iv = setInterval(tick, 250); tick();
+function restTick(){
+  if(!rest) return;
+  var left = (rest.end - Date.now())/1000;
+  document.getElementById("sheetTime").textContent = fmt(left);
+  document.getElementById("sheetBar").style.width = Math.max(0, Math.min(100, left/rest.total*100)) + "%";
+  var whole = Math.ceil(left);
+  if(whole >= 1 && whole <= 3 && rest.total >= 6 && whole !== rest._cd){ rest._cd = whole; if(appVisible()) pulseCue("tick", whole, "Get ready"); }
+  if(left <= 0){
+    var away = !appVisible();
+    if(!away) alertEnd();
+    document.getElementById("sheetLabel").textContent = "Rest over — let’s go! 💪";
+    if(rest.iv) clearInterval(rest.iv);
+    rest.iv = null;
+    setTimeout(function(){ hideRest(true); }, away ? 0 : 1800);
+  }
 }
-function hideRest(){ if(rest){ clearInterval(rest.iv); rest = null; } sheet.classList.remove("show"); }
-document.getElementById("skipRest").onclick = hideRest;
-document.getElementById("plus15").onclick = function(){ if(rest){ rest.end += 15000; rest.total += 15; } };
+function startRest(secs, label, endAt){
+  if(rest && rest.iv) clearInterval(rest.iv);
+  var end = endAt || (Date.now() + secs*1000);
+  rest = {end:end, total: secs, label: label || "Rest", startedAt: Date.now()};
+  document.getElementById("sheetLabel").textContent = rest.label;
+  sheet.classList.add("show");
+  rest.iv = setInterval(restTick, 250); restTick();
+  stepPersist(true);
+}
+function hideRest(clearStore){
+  if(rest){ if(rest.iv) clearInterval(rest.iv); rest = null; }
+  sheet.classList.remove("show");
+  if(clearStore) stepPersist(true);
+}
+document.getElementById("skipRest").onclick = function(){ hideRest(true); };
+document.getElementById("plus15").onclick = function(){ if(rest){ rest.end += 15000; rest.total += 15; stepPersist(true); restTick(); } };
 
 // ---- sound cues (OFF by default so iOS music keeps playing) + visual / vibrate ----
 var actx = null;
+var STEP_STORE = "mw_step";
+function appVisible(){ return document.visibilityState !== "hidden"; }
+function setAmbientAudio(){
+  try{ if(navigator.audioSession) navigator.audioSession.type = "ambient"; }catch(e){}
+}
 function soundOn(){ return !!load("mw_sound", 0); }
 function setSound(on){
   save("mw_sound", on ? 1 : 0);
-  if(!on){
-    try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
-    try{ if(actx && actx.close) actx.close(); }catch(e){}
-    actx = null;
-  }
+  if(!on) hushAudio(true);
 }
 function unlockAudio(){
-  if(!soundOn()) return;
-  try{ if(!actx){ var C = window.AudioContext || window.webkitAudioContext; if(C) actx = new C(); } if(actx && actx.state === "suspended") actx.resume(); }catch(e){}
+  setAmbientAudio();
+  if(!soundOn() || !appVisible()) return;
+  try{
+    if(!actx){ var C = window.AudioContext || window.webkitAudioContext; if(C) actx = new C(); }
+    if(actx && actx.state === "suspended") actx.resume();
+  }catch(e){}
+}
+function suspendAudioSoon(){
+  clearTimeout(suspendAudioSoon._t);
+  suspendAudioSoon._t = setTimeout(function(){
+    try{ if(actx && actx.state === "running") actx.suspend(); }catch(e){}
+  }, 900);
+}
+function pauseBackgroundMedia(){
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  try{ if(actx && actx.state === "running") actx.suspend(); }catch(e){}
+  var f = document.getElementById("dframe");
+  if(f){
+    try{ if(f.contentWindow) f.contentWindow.postMessage(JSON.stringify({event:"command", func:"pauseVideo", args:[]}), "*"); }catch(e){}
+    var src = f.getAttribute("src") || "";
+    if(src && src.indexOf("about:blank") < 0){ f.setAttribute("data-yt", src); f.setAttribute("src", "about:blank"); }
+  }
+}
+function resumeVisibleDemos(){
+  if(!appVisible()) return;
+  var f = document.getElementById("dframe");
+  var yt = f && f.getAttribute("data-yt");
+  if(f && yt){
+    var cur = f.getAttribute("src") || "";
+    if(!cur || cur.indexOf("about:blank") >= 0) f.setAttribute("src", yt);
+  }
+}
+function hushAudio(closeCtx){
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  try{
+    if(closeCtx && actx){ if(actx.close) actx.close(); actx = null; }
+    else if(actx && actx.state === "running") actx.suspend();
+  }catch(e){ actx = null; }
+}
+function stepClear(){ try{ localStorage.removeItem(STEP_STORE); }catch(e){} try{ if(typeof mem !== "undefined") delete mem[STEP_STORE]; }catch(e){} }
+function stepPersist(force){
+  var q = parseHash();
+  if(q.step === undefined || q.play || !ALLDAYS[state.day]) return;
+  var now = Date.now();
+  if(!force && stepPersist._t && now - stepPersist._t < 800) return;
+  stepPersist._t = now;
+  save(STEP_STORE, {
+    v:1,
+    key: ALLDAYS[state.day].key,
+    step: state.step,
+    sets: state.sets || {},
+    restEnd: rest && rest.end ? rest.end : 0,
+    restTotal: rest && rest.total ? rest.total : 0,
+    restLabel: rest && rest.label ? rest.label : "",
+    holdEnd: hold && hold.end ? hold.end : 0,
+    holdSecs: hold && hold.secs ? hold.secs : 0,
+    startedAt: (rest && rest.startedAt) || (hold && hold.startedAt) || now,
+    at: now
+  });
+}
+function applyStepStore(){
+  var st = load(STEP_STORE, null), d = ALLDAYS[state.day];
+  if(!st || !d || st.key !== d.key) return;
+  if(Date.now() - (st.at || st.startedAt || 0) > 4*3600*1000){ stepClear(); return; }
+  if(st.sets && typeof st.sets === "object") state.sets = st.sets;
+}
+function restoreRestHoldFromStore(){
+  var st = load(STEP_STORE, null), d = ALLDAYS[state.day];
+  if(!st || !d || st.key !== d.key) return;
+  if(rest && rest.iv) return;
+  if(st.restEnd && st.restEnd > Date.now() + 200){
+    startRest(st.restTotal || Math.ceil((st.restEnd - Date.now())/1000), st.restLabel || "Rest", st.restEnd);
+  } else if(st.restEnd && st.restEnd <= Date.now()){
+    hideRest(true);
+  }
+  var hb = document.getElementById("holdbtn");
+  if(hb && st.holdEnd && st.holdEnd > Date.now() + 200 && !hold){
+    startHold(hb, st.holdEnd);
+  }
+}
+function catchUpManualTimers(){
+  if(parseHash().step === undefined) return;
+  if(rest) restTick();
+  else if(hold) holdTick();
+  else restoreRestHoldFromStore();
 }
 function showBigCount(n, label){
   var el = document.getElementById("goBig");
@@ -2566,7 +2682,9 @@ function pulseCue(kind, num, label){
 }
 function alertEnd(){
   pulseCue("end", "GO", "Time!");
-  if(!soundOn() || !actx) return;
+  if(!soundOn() || !appVisible()) return;
+  unlockAudio();
+  if(!actx) return;
   try{
     [0, 0.25, 0.5].forEach(function(t, i){
       var o = actx.createOscillator(), g = actx.createGain();
@@ -2574,16 +2692,32 @@ function alertEnd(){
       var s = actx.currentTime + t; g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(0.3, s+0.02); g.gain.exponentialRampToValueAtTime(0.0001, s+0.2);
       o.start(s); o.stop(s+0.22);
     });
+    suspendAudioSoon();
   }catch(e){}
 }
 var wake = null;
 function requestWake(){ try{ if(navigator.wakeLock && !wake) navigator.wakeLock.request("screen").then(function(w){ wake = w; w.addEventListener("release", function(){ wake = null; }); }).catch(function(){}); }catch(e){} }
-document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="visible" && (parseHash().step !== undefined || parseHash().play)) requestWake(); });
+function releaseWake(){ try{ if(wake){ var w = wake; wake = null; w.release(); } }catch(e){ wake = null; } }
+function inWorkoutView(){ var q = parseHash(); return q.step !== undefined || !!q.play; }
+function onAppHidden(){
+  if(PL && PL.started) plPersist(true);
+  stepPersist(true);
+  releaseWake();
+  pauseBackgroundMedia();
+}
+function onAppVisible(){
+  setAmbientAudio();
+  if(inWorkoutView()) requestWake();
+  if(PL && PL.started) plOnForeground(true);
+  else catchUpManualTimers();
+  resumeVisibleDemos();
+}
 
 // ---- FINISH ----
 function renderFinish(){
   var d = ALLDAYS[state.day]; markDone(d.base);
-  try{ if(wake){ wake.release(); wake = null; } }catch(e){}
+  stepClear();
+  releaseWake();
   var sess = load("mw_last_session", null);
   if(!sess || sess.key !== d.key || sess.date !== ymd() || Date.now() - (sess.at || 0) > 6*3600e3) sess = null;
   var strip = DAYS.map(function(x){ return '<span class="'+(doneThisWeek(x.key)?'on':'')+'">'+(doneThisWeek(x.key)?'✓':x.short)+'</span>'; }).join("");
@@ -3723,7 +3857,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.33 Today's meals · Dec 4";
+var APPVER = "6.34 Leave and come back";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -4014,22 +4148,25 @@ function planMinutes(d){ return Math.round(tlSecs(buildTimeline(d).filter(liftSe
 function beepsOn(){ return soundOn(); }
 function voiceOn(){ return soundOn(); }
 function tone(freq, dur, vol, delay){
-  if(!soundOn()) return;
+  if(!soundOn() || !appVisible()) return;
+  unlockAudio();
+  if(!actx) return;
   try{
-    if(!actx) return;
     if(actx.state === "suspended") actx.resume();
     var o = actx.createOscillator(), g = actx.createGain(), s = actx.currentTime + (delay || 0);
     o.type = "sine"; o.frequency.value = freq; o.connect(g); g.connect(actx.destination);
     g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(vol || 0.35, s + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
     o.start(s); o.stop(s + dur + 0.02);
+    suspendAudioSoon();
   }catch(e){}
 }
-function beepTick(){ if(soundOn()) tone(880, 0.13, 0.32); }
-function beepGo(){ pulseCue("go", "GO", "Go"); if(soundOn()) tone(1175, 0.35, 0.4); }
+function beepTick(){ if(soundOn() && appVisible()) tone(880, 0.13, 0.32); }
+function beepGo(){ if(!appVisible()) return; pulseCue("go", "GO", "Go"); if(soundOn()) tone(1175, 0.35, 0.4); }
 function primeAudio(){
-  if(!soundOn()) return;
+  if(!soundOn() || !appVisible()) return;
   unlockAudio();
   try{ if(actx){ var b = actx.createBuffer(1, 1, 22050), s = actx.createBufferSource(); s.buffer = b; s.connect(actx.destination); s.start(0); } }catch(e){}
+  suspendAudioSoon();
 }
 var voiceObj = null;
 function pickVoice(){
@@ -4043,7 +4180,7 @@ function pickVoice(){
   }catch(e){ return null; }
 }
 function say(t, force){
-  if(!soundOn()) return;
+  if(!soundOn() || (!appVisible() && !force)) return;
   try{
     var ss = window.speechSynthesis; if(!ss || !window.SpeechSynthesisUtterance) return;
     ss.cancel();
@@ -4102,7 +4239,7 @@ function plNeedsInput(s){
   var today = lifts(s.p.ex).filter(function(x){ return x.d === ymd(); })[0];
   return !today;
 }
-function plCatchUp(){
+function plCatchUp(quiet){
   if(!PL || !PL.started || PL.paused) return false;
   var now = Date.now(), moved = false, guard = 0;
   while(guard++ < PL.S.length + 3){
@@ -4122,11 +4259,11 @@ function plCatchUp(){
       PL.left = 0; PL.paused = true; PL.holdForInput = true; moved = true; break;
     }
     plMarkWork(true);
-    if(PL.i >= PL.S.length - 1){ plPersist(true); beepGo(); plFinish(false); return true; }
+    if(PL.i >= PL.S.length - 1){ plPersist(true); if(!quiet) beepGo(); plFinish(false); return true; }
     plSetSeg(PL.i + 1, true, true);
     moved = true;
   }
-  if(moved && PL && PL.S[PL.i]) plCue(PL.S[PL.i]);
+  if(moved && PL && PL.S[PL.i] && !quiet) plCue(PL.S[PL.i]);
   plPersist(true);
   return moved;
 }
@@ -4134,7 +4271,7 @@ function renderPlayer(){
   var d = ALLDAYS[state.day];
   if(!PL || PL.key !== d.key) PL = plRestore(d) || plNew(d);
   if(!PL.started) return renderPlayReady();
-  if(!PL.paused) plCatchUp();
+  if(!PL.paused) plCatchUp(true);
   if(!PL) return;
   PL.demoKey = null; app.innerHTML = '<div id="pdemo"></div><div id="pbody"></div>';
   plSegRender(); plUpdate(true);
@@ -4142,12 +4279,11 @@ function renderPlayer(){
 }
 function togglesHtml(){
   return '<div class="ptoggles"><button class="ptog'+(soundOn() ? '' : ' off')+'" id="tgSound">'+(soundOn() ? '🔔 Sound cues on' : '🔇 Sound cues off')+'</button></div>' +
-    (soundOn() ? '<p class="sub small" style="text-align:center;margin:0 0 8px">Sound cues can pause Spotify or Apple Music on iPhone.</p>' : '');
+    (soundOn() ? '<p class="sub small" style="text-align:center;margin:0 0 8px">Short beeps play alongside your music. Nothing plays while you\'re in another app.</p>' : '');
 }
 function bindToggles(){
   var b = document.getElementById("tgSound");
   if(b) b.onclick = function(){
-    if(!soundOn() && !confirm("Sound cues can pause Spotify or Apple Music on iPhone. Turn them on anyway?")) return;
     setSound(!soundOn());
     if(soundOn()){ primeAudio(); beepTick(); }
     var wrap = b.parentNode && b.parentNode.parentNode;
@@ -4198,9 +4334,19 @@ function renderPlayReady(){
   bindSwapButtons(app, d.key);
   bindTreadmill(function(){ if(PL && !PL.started) renderPlayReady(); else if(!(PL && PL.started)) renderOverview(); });
   document.getElementById("pback").onclick = function(){ PL = null; go("#day=" + d.key); };
-  document.getElementById("pmanual").onclick = function(){ PL = null; state.sets = {}; requestWake(); go("#day=" + d.key + "&step=0"); };
+  document.getElementById("pmanual").onclick = function(){
+    PL = null; plClearPlay();
+    var saved = load(STEP_STORE, null);
+    if(saved && saved.key === d.key && Date.now() - (saved.at || saved.startedAt || 0) < 4*3600*1000){
+      state.sets = saved.sets || {};
+      requestWake();
+      return go("#day=" + d.key + "&step=" + (saved.step || 0));
+    }
+    state.sets = {}; requestWake(); go("#day=" + d.key + "&step=0");
+  };
   bindToggles();
   document.getElementById("pgo").onclick = function(){
+    stepClear();
     primeAudio(); say("Let's go! " + d.title + ". Get ready."); requestWake();
     PL.started = true; PL.paused = false; PL.startedAt = Date.now();
     plSetSeg(0, false, true);
@@ -4470,28 +4616,22 @@ function plFinish(partial){
   var setsDone = PL.S.filter(function(s){ return s.k === "work" && s.g && s.g.k !== "spin"; }).filter(function(s, i, a){ /* counted via PL.moves */ return true; }).length;
   var sess = {date:ymd(), day:d.base, key:d.key, title:d.title, secs:Math.round(PL.active/1000), moves:PL.moves, of:works, sets:PL.moves, ex:Object.keys(PL.exDone).length, partial:!!partial, at:Date.now(), chal:PL.chal || null};
   var l = load("mw_sessions", []); if(!Array.isArray(l)) l = []; l.push(sess); save("mw_sessions", l.slice(-150)); save("mw_last_session", sess);
-  stopPlayer(); PL = null; plClearPlay();
+  stopPlayer(); PL = null; plClearPlay(); stepClear();
   say(partial ? "Nice work. That counts." : "You did it! What a workout.");
   go("#day=" + d.key + "&done=1");
 }
 function plOnBackground(){ if(PL && PL.started) plPersist(true); }
-function plOnForeground(){
+function plOnForeground(quiet){
   if(!PL || !PL.started) return;
   requestWake();
   if(!PL.paused){
-    var moved = plCatchUp();
+    var moved = plCatchUp(quiet !== false);
     if(!PL) return;
     if(moved) plSegRender();
     plUpdate(true);
     if(!PL.paused) plRun();
   } else { plUpdate(true); }
 }
-document.addEventListener("visibilitychange", function(){
-  if(document.visibilityState === "hidden") plOnBackground();
-  else plOnForeground();
-});
-window.addEventListener("pageshow", plOnForeground);
-window.addEventListener("focus", plOnForeground);
 
 // =================== WEEKLY CHALLENGE + STREAK ===================
 // one challenge a week, rotating. The goal to beat = last week's result (or her last try), never a guilt trip.
@@ -4679,8 +4819,14 @@ function checkUpdate(){
     }
   }).catch(function(){});
 }
+setAmbientAudio();
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "hidden") onAppHidden();
+  else { onAppVisible(); checkUpdate(); }
+});
+window.addEventListener("pageshow", function(){ onAppVisible(); });
+window.addEventListener("pagehide", function(){ onAppHidden(); });
 setTimeout(checkUpdate, 1500);
-document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") checkUpdate(); });
 render();
 </script>
 </body>
