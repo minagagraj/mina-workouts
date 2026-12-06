@@ -822,6 +822,9 @@ h1,h2,.ftitle{font-weight:800;letter-spacing:.01em;line-height:1.05}
 
 .row .igchip{font-size:0;padding:0 12px;min-width:40px}.row .igchip:after{content:"IG";font-size:12px;font-weight:800;letter-spacing:.04em}
 .row>div:not(.thumb):not(.ph){min-width:0}
+.inspired{margin:10px 4px 2px;font-size:13px;font-weight:700;color:var(--muted);line-height:1.4}
+.inspired a{color:var(--accent);text-decoration:none}
+
 </style>
 </head>
 <body>
@@ -1556,9 +1559,27 @@ function gymWeekExercises(day){
   });
   return used;
 }
+function addSwaps(ex, alts){
+  SWAPS[ex] = (SWAPS[ex] || []).concat(alts.filter(function(x){ return EX[x] && (SWAPS[ex] || []).indexOf(x) < 0; }));
+}
+addSwaps("standingHipThrust", ["dbHipThrust"]);
+addSwaps("bss", ["splitSquatMachine","smithSplitSquat"]);
+addSwaps("slRdl", ["smithRdl","deadliftMachine"]);
+function machineDbSwapOk(ex){
+  if(!ex || !EX[ex] || EX[ex].carry || isCableLike(ex) || isAbMachine(ex) || gymForbidden(ex)) return false;
+  var e = EX[ex], n = (ex + " " + (e.name || "")).toLowerCase();
+  if(e.band || e.ball || /(^|\s)banded?\b/.test(n) || /good morning/.test(n) || /kettlebell/.test(n)) return false;
+  if(ex === "hipThrust" || ex === "bss" || ex === "slRdl" || ex === "reverseLunge" || ex === "stepUp" || ex === "splitSquat" || ex === "dbHipThrust" || ex === "dbRdl" || ex === "goblet") return true;
+  if(e.mech || e.smith || /machine|smith|dumbbell/.test(n)) return true;
+  return false;
+}
 function swapList(ex, home, day){
   var raw = home ? (HOME_SWAPS[ex] || []).concat((SWAPS[ex] || []).filter(function(x){ return homeOk(x) && (HOME_SWAPS[ex] || []).indexOf(x) < 0; })) : (SWAPS[ex] || []);
   raw = raw.filter(function(x){ return EX[x] && !EX[x].carry && !isCableLike(x) && !isAbMachine(x) && (home ? homeOk(x) : !gymForbidden(x)); });
+  if(day && day.machineDbSwaps){
+    var md = raw.filter(machineDbSwapOk);
+    if(md.length) raw = md;
+  }
   var seen = {};
   raw = raw.filter(function(x){ if(x === ex || seen[x] || seen[moveBase(x)]) return false; seen[x] = 1; seen[moveBase(x)] = 1; return true; });
   if(day){
@@ -1640,15 +1661,16 @@ var DAYS = [
    {label:"Block 5", rest:60, items:[P("dipMachine",4,{reps:10, note:"Sit tall, elbows tucked. Press the handles down until your arms are straight, come up slowly."})]},
    {label:"Finisher", rest:20, finisher:true, items:[P("machineShoulder",4,{reps:10})]}
   ]},
- {key:"wed", short:"Wed", day:"Wednesday", title:"Glute Hypertrophy", mins:"40–45 min", focus:"Hamstrings · Glutes",
+ {key:"wed", short:"Wed", day:"Wednesday", title:"Glute Hypertrophy", mins:"40 min", focus:"Glutes · Hamstrings",
+  asWritten:1, machineDbSwaps:1,
+  inspired:{handle:"stephaniesanzo", url:"https://www.instagram.com/reel/DeJkb3UP1Et/"},
   warmup:{text:"3 moves, about 3 minutes: glute bridge, hip hinge, then bodyweight squats.", mins:3},
   blocks:[
-   {label:"Block 1", rest:75, items:[P("hipThrustMachine",4,{reps:10, challenge:1, amrapSecs:45, challengeTarget:12, note:"December variation: back on the pad, belt or pad across your hips, feet flat. Drive through your heels, squeeze your glutes 1–2 sec at the top of every rep. Last set is your Challenge set: 45 seconds, beat 12 clean reps. If it's taken, swap to the standing hip thrust machine."})]},
-   {label:"Block 2", rest:75, items:[P("smithRdl",4,{reps:8, tag:"3-sec lowering", note:"December: add 5–10 lb from November. Bar against your thighs, soft knees, push your hips back. Lower in 3 seconds, then stand tall and squeeze your glutes."})]},
-   {label:"Block 3", rest:60, items:[P("lyingLegCurl",4,{reps:12})]},
-   {label:"Block 4", rest:60, items:[P("hipExtMachine",3,{reps:12, each:"side", tag:"1-sec squeeze at the top", note:"Pad behind your working thigh. Drive the leg back by squeezing your glute, pause 1 second, then return with control. Don't arch your lower back. Switch sides halfway. If this machine is taken, swap to the glute kickback machine."})]},
-   {label:"Block 5", rest:60, items:[P("backExt",4,{reps:12, note:"December: hold a plate at your chest. Squeeze glutes at the top. Stop in a straight line, don't arch past neutral."})]},
-   {label:"Finisher", rest:20, finisher:true, items:[P("kickMachine",4,{reps:12, each:"side", note:"Chest on the pad, push back and up, squeeze at the top."})]}
+   {label:"Block 1", rest:90, items:[P("standingHipThrust",3,{reps:10, scheme:[20,15,10], schemeAsc:1, note:"3 sets of 20, 15, then 10, adding weight each set. Feet flat on the platform, pad across your hips. Drive your hips forward to stand tall and squeeze your glutes at the top."})]},
+   {label:"Block 2", rest:90, items:[P("hipThrustMachine",3,{reps:10, challenge:1, amrapSecs:45, challengeTarget:10, note:"Back on the pad, belt or pad across your hips, feet flat. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 10 clean reps. If this machine is taken, swap to a barbell hip thrust."})]},
+   {label:"Block 3", rest:90, items:[P("bss",3,{reps:12, each:"leg", note:"Rack-supported: hold the rack or a post for balance, dumbbells in your hands or at your sides. Rear foot on a bench, lean slightly forward to load the glute. Do all 12 reps on one leg, then switch."})]},
+   {label:"Block 4", rest:90, items:[P("abduction",3,{reps:15, note:"Sit tall, pads on the outside of your knees. Push your knees out, pause, then return with control. Don't use momentum."})]},
+   {label:"Block 5", rest:90, items:[P("slRdl",3,{reps:20, each:"leg", note:"Bench-supported: hold a bench or rack for balance, a dumbbell in the working-side hand (or both). Soft standing knee, hinge forward, hips square. Feel the hamstring stretch, then stand tall and squeeze your glute. Do all 20 reps on one leg, then switch."})]}
   ]},
  {key:"thu", short:"Thu", day:"Thursday", title:"Upper + Core", mins:"40–45 min", focus:"Arms · Back · Core",
   warmup:{text:"3 moves, about 3 minutes: shoulder blade squeezes, arm circles, then incline push-ups.", mins:3},
@@ -1724,27 +1746,28 @@ var VARIANTS = {
  },
  wed:{
   B:[
-   {label:"Block 1", rest:90, items:[P("deadliftMachine",4,{reps:8, tag:"RDL-style, 3-sec lowering", note:"December: add 5–10 lb from November. Soft knees, push your hips back, feel the hamstring stretch, then stand tall and squeeze your glutes. Lower in 3 seconds. If the machine is taken, swap to a Smith machine RDL."})]},
-   {label:"Block 2", rest:75, items:[P("adductor",4,{reps:15, note:"Pads on the insides of your knees. Squeeze your thighs together, pause, then return with control."})]},
-   {label:"Block 3", rest:60, items:[P("lyingLegCurl",4,{reps:12, challenge:1, amrapSecs:45, challengeTarget:12, note:"Last set is your Challenge set: 45 seconds, beat 12 clean reps."})]},
-   {label:"Block 4", rest:60, items:[P("hipExtMachine",3,{reps:12, each:"side", tag:"1-sec squeeze at the top", note:"Pad behind your working thigh. Drive the leg back by squeezing your glute, pause 1 second, then return with control. Don't arch your lower back. Switch sides halfway. If this machine is taken, swap to the glute kickback machine."})]},
-   {label:"Block 5", rest:60, items:[P("backExt",4,{reps:12, note:"Squeeze glutes at the top. Stop in a straight line, don't arch past neutral."})]},
-   {label:"Finisher", rest:20, finisher:true, items:[P("kickMachine",4,{reps:12, each:"side", note:"Chest on the pad, push back and up, squeeze at the top."})]}
+   {label:"Block 1", rest:90, items:[P("standingHipThrust",3,{reps:10, scheme:[20,15,10], schemeAsc:1, note:"3 sets of 20, 15, then 10, adding weight each set. Feet flat on the platform, pad across your hips. Drive your hips forward to stand tall and squeeze your glutes at the top."})]},
+   {label:"Block 2", rest:90, items:[P("hipThrustMachine",3,{reps:10, tag:"3s down", challenge:1, amrapSecs:45, challengeTarget:10, note:"Heavier than Week A if last week's reps felt clean. 3-sec lowering. Back on the pad, belt or pad across your hips, feet flat. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 10 clean reps. If this machine is taken, swap to a barbell hip thrust."})]},
+   {label:"Block 3", rest:90, items:[P("bss",3,{reps:12, each:"leg", tag:"1-sec pause at the bottom", note:"Rack-supported: hold the rack or a post for balance, dumbbells in your hands or at your sides. Rear foot on a bench, lean slightly forward, pause 1 second at the bottom. Do all 12 reps on one leg, then switch."})]},
+   {label:"Block 4", rest:90, items:[P("abduction",3,{reps:15, tag:"1–2s pause", note:"Sit tall, pads on the outside of your knees. Push your knees out, pause 1–2 seconds, then return with control."})]},
+   {label:"Block 5", rest:90, items:[P("slRdl",3,{reps:15, each:"leg", tag:"3s down", note:"Bench-supported, a little heavier than Week A. Hold a bench or rack for balance, a dumbbell in the working-side hand. Soft standing knee, hinge in 3 seconds, hips square, then stand tall. Do all 15 reps on one leg, then switch."})]}
   ],
   C:[
-   {label:"Block 1", rest:90, items:[P("smithRdl",4,{reps:8, tag:"3-sec lowering", note:"December: add 5–10 lb from November. Bar against your thighs, soft knees, push your hips back. Lower in 3 seconds, then stand tall and squeeze your glutes."})]},
-   {label:"Block 2", rest:75, items:[P("standingHipThrust",4,{reps:10, challenge:1, amrapSecs:45, challengeTarget:10, note:"Feet flat, pad across your hips. Drive your hips forward to stand tall. Squeeze your glutes 1–2 sec at the top. Last set is your Challenge set: 45 seconds, beat 10 clean reps."})]},
-   {label:"Block 3", rest:60, items:[P("lyingLegCurl",4,{reps:12})]},
-   {label:"Block 4", rest:60, items:[P("hipExtMachine",3,{reps:12, each:"side", tag:"1-sec squeeze at the top", note:"Pad behind your working thigh. Drive the leg back by squeezing your glute, pause 1 second, then return with control. Don't arch your lower back. Switch sides halfway. If this machine is taken, swap to the glute kickback machine."})]},
-   {label:"Block 5", rest:60, items:[P("backExt",4,{reps:12, note:"Squeeze glutes at the top. Stop in a straight line, don't arch past neutral."})]},
-   {label:"Finisher", rest:20, finisher:true, items:[P("kickMachine",4,{reps:12, each:"side", note:"Chest on the pad, push back and up, squeeze at the top."})]}
+   {label:"Block 1", rest:90, items:[P("standingHipThrust",3,{reps:10, scheme:[20,15,10], schemeAsc:1, note:"3 sets of 20, 15, then 10, adding weight each set. Try to beat last week's load on the set of 10. Feet flat on the platform, pad across your hips. Drive your hips forward to stand tall and squeeze your glutes at the top."})]},
+   {label:"Block 2", rest:90, items:[P("hipThrustMachine",3,{reps:12, challenge:1, amrapSecs:45, challengeTarget:12, note:"12 reps this week. Back on the pad, belt or pad across your hips, feet flat. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 12 clean reps. If this machine is taken, swap to a barbell hip thrust."})]},
+   {label:"Block 3", rest:90, items:[P("bss",3,{reps:12, each:"leg", note:"Rack-supported: hold the rack or a post for balance, dumbbells in your hands or at your sides. Rear foot on a bench, lean slightly forward to load the glute. Do all 12 reps on one leg, then switch."})]},
+   {label:"Block 4", rest:90, items:[P("abduction",3,{reps:15, tag:"2-sec pause", note:"Sit tall, pads on the outside of your knees. Push your knees out, pause 2 seconds, then return with control."})]},
+   {label:"Block 5", rest:90, items:[P("slRdl",3,{reps:12, each:"leg", tag:"3s down · 1-sec squeeze", note:"Bench-supported, heavier than Weeks A and B. Hold a bench or rack for balance, a dumbbell in the working-side hand. Hinge in 3 seconds, hips square, squeeze 1 second at the top. Do all 12 reps on one leg, then switch."})]}
   ],
-  Q:[{label:"Round 1", rest:30, items:[P("hipThrustMachine",3,{reps:12}), P("smithRdl",3,{reps:8, tag:"3-sec lowering"})]},
-     {label:"Round 2", rest:20, items:[P("lyingLegCurl",3,{reps:12}), P("hipExtMachine",3,{reps:12, each:"side"})]}],
-  QB:[{label:"Round 1", rest:30, items:[P("deadliftMachine",3,{reps:8, tag:"RDL-style"}), P("adductor",3,{reps:15})]},
-      {label:"Round 2", rest:20, items:[P("lyingLegCurl",3,{reps:12}), P("hipExtMachine",3,{reps:12, each:"side"})]}],
-  QC:[{label:"Round 1", rest:30, items:[P("smithRdl",3,{reps:8, tag:"3-sec lowering"}), P("standingHipThrust",3,{reps:10})]},
-      {label:"Round 2", rest:20, items:[P("lyingLegCurl",3,{reps:12}), P("hipExtMachine",3,{reps:12, each:"side"})]}]
+  Q:[{label:"Block 1", rest:15, items:[P("standingHipThrust",3,{reps:15})]},
+     {label:"Block 2", rest:15, items:[P("hipThrustMachine",3,{reps:10})]},
+     {label:"Block 3", rest:15, items:[P("abduction",3,{reps:15})]}],
+  QB:[{label:"Block 1", rest:15, items:[P("standingHipThrust",3,{reps:15})]},
+      {label:"Block 2", rest:15, items:[P("hipThrustMachine",3,{reps:10})]},
+      {label:"Block 3", rest:15, items:[P("bss",3,{reps:10, each:"leg"})]}],
+  QC:[{label:"Block 1", rest:15, items:[P("standingHipThrust",3,{reps:12})]},
+      {label:"Block 2", rest:15, items:[P("hipThrustMachine",3,{reps:12})]},
+      {label:"Block 3", rest:15, items:[P("abduction",3,{reps:15})]}]
  },
  thu:{
   B:[
@@ -1800,7 +1823,7 @@ function isQ(v){ return !!v && String(v).charAt(0) === "Q"; }
 var SESSION_TITLES = {
   mon:{A:"Quad & Glute Power", B:"Heavy Quads", C:"Quad Sculpt"},
   tue:{A:"Push & Pull", B:"Upper Fire", C:"Press & Pull"},
-  wed:{A:"Hinge & Kick", B:"Hinge & Curl", C:"Hinge & Drive"},
+  wed:{A:"Glute Focus", B:"Glute Drive", C:"Glute Pump"},
   thu:{A:"Arms & Core", B:"Row & Press", C:"Upper Sculpt"},
   fri:{A:"Full Send Friday", B:"Total Body Charge", C:"Strong All Over"},
   sat:{A:"Saturday Glute Burn"},
@@ -1825,6 +1848,7 @@ DAYS.forEach(function(d){
     var bl = VARIANTS[d.key] && VARIANTS[d.key][v]; if(!bl) return;
     ALLDAYS.push({key:d.key + "_" + v.toLowerCase(), base:d.key, ver:v, short:d.short, day:d.day,
       title: sessionTitle(d.key, v) || (isQ(v) ? d.title + " · 15 min" : d.title), mins: isQ(v) ? "15 min" : d.mins, focus:d.focus,
+      asWritten:d.asWritten, machineDbSwaps:d.machineDbSwaps, inspired:d.inspired,
       warmup: isQ(v) ? {text:"2 minutes: three short activation moves, then go.", mins:2} : d.warmup, blocks:bl});
   });
 });
@@ -2038,7 +2062,7 @@ function pickChallenge(d){
 // Gym rule kept across monthly plan refreshes: opener 4 sets, every later gym exercise 3 sets.
 // Home, 15-min, and Saturday bonus are left alone. Challenge stays inside the slot's set count.
 function applyGymSetRule(d){
-  if(!d || d._gymSets || d.home || isQ(d.ver) || d.bonus) return;
+  if(!d || d._gymSets || d.home || isQ(d.ver) || d.bonus || d.asWritten) return;
   d._gymSets = 1;
   var first = true;
   d.blocks.forEach(function(b){
@@ -2060,7 +2084,7 @@ function applyGymSetRule(d){
 function applySessionSpice(d){
   if(!d || d._spiced) return;
   d._spiced = 1;
-  if(isQ(d.ver)) return;
+  if(isQ(d.ver) || d.asWritten) return;
   var main = d.blocks[0] && d.blocks[0].items[0];
   if(main && !main.scheme && !main.hold && !main.walkMins && main.sets >= 4 && main.reps){
     var r = +main.reps;
@@ -2100,7 +2124,7 @@ var FEEL = {
   dbBentRow:"mid-back, not the arms", dbShoulderPress:"shoulders, don't arch your low back", dbFrontOh:"shoulders, ribs down",
   bandDbHipThrust:"glutes, not low back", bandQuadKick:"glute, not low back", bandSideKick:"glute medius, don't lean",
   bandLateral:"side shoulders", bandUprightRow:"shoulders, not the neck", bandFrontRaise:"front shoulders, no swing",
-  goblet:"quads and glutes, chest up", splitSquat:"front-leg quads and glute", reverseLunge:"front-leg glute and quad",
+  goblet:"quads and glutes, chest up", splitSquat:"front-leg quads and glute", reverseLunge:"front-leg glute and quad", bss:"front-leg glute and quad, stay rack-supported", slRdl:"hamstrings and glutes, hips square, not low back",
   slGluteBridge:"working glute, hips level", donkeyKick:"glute, not low back", bridge:"glutes, not low back",
   dbBench:"chest, shoulder blades back", dbOverheadExt:"triceps, elbows stay in", dbCurl:"biceps, no swinging", hammerCurl:"biceps and forearms, no swing",
   inclinePushup:"chest, body in a straight line", pushup:"chest, body tight", benchDip:"triceps, stop if shoulders pinch",
@@ -2132,7 +2156,7 @@ function sessionLifts(d){
   return out;
 }
 function applyFeelIt(d){
-  if(!d || d._felt || isQ(d.ver) || d.bonus) return;
+  if(!d || d._felt || isQ(d.ver) || d.bonus || d.asWritten) return;
   d._felt = 1;
   var lifts = sessionLifts(d);
   if(!lifts.length) return;
@@ -2356,7 +2380,7 @@ function dayDate(base){ var k = {mon:0,tue:1,wed:2,thu:3,fri:4,sat:5,sun:6}; if(
 function dayDateLabel(base){ var d = dayDate(base); return DOW3[d.getDay()] + ", " + md(d); }
 function weekRange(){ var a = dayDate("mon"), b = dayDate("fri"); return md(a) + " – " + md(b); }
 function workoutTag(d){ var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat")) + " or Sun " + md(dayDate("sun")) : dayDateLabel(d.gymBase || d.base); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 5, 2026 10:45 PM ET";
+var BUILD = "Dec 5, 2026 10:56 PM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 function doneThisWeek(key){
   var log = load("mw_done", []); var ws = weekStart().getTime(); var we = ws + 7*864e5;
@@ -3011,7 +3035,8 @@ function renderOverview(){
      (function(){ var poster = firstSessionPoster(sessionMoves(d)); return '<div class="hero'+(poster?' has-photo':'')+'"'+(poster?' style="background-image:url('+poster+')"':'')+'>'; })() + '<div class="k">'+workoutTag(d)+(doneThisWeek(d.base)?' · ✓ Done this week':'')+'</div><h1>'+d.title+'</h1><div class="tmeta">'+planMinutes(d)+' min · '+esc(d.focus||'')+'</div>' +
     '<div class="pills"><span class="pill">⏱ ~'+planMinutes(d)+' min</span><span class="pill">'+nEx+' exercises</span><span class="pill">'+d.focus+'</span></div></div>' +
     (d.bonus ? '<div class="tip bonus">⭐ Optional bonus day. It doesn’t change your Mon–Fri plan or weekly count.</div>' : verSwitchHtml(d)) +
-    (d.home ? '<div class="tip">🏡 Afternoon burn circuit: 40s on / 15s off, a Burnout on the last round, a short Finisher, then a 4-round spin. Last round: 0–1 reps in the tank.</div>' : '<div class="tip">💡 Finish every set of a machine, then move on. Last set: go until you have 0–1 reps left in the tank.</div>');
+    (d.home ? '<div class="tip">🏡 Afternoon burn circuit: 40s on / 15s off, a Burnout on the last round, a short Finisher, then a 4-round spin. Last round: 0–1 reps in the tank.</div>' : '<div class="tip">💡 Finish every set of a machine, then move on. Last set: go until you have 0–1 reps left in the tank.</div>') +
+    (d.inspired ? '<p class="inspired">Workout inspired by <a href="'+esc(d.inspired.url)+'" target="_blank" rel="noopener">@'+esc(d.inspired.handle)+'</a></p>' : '');
   var w = d.warmup;
   var wg = circuitPlan(d)[0];
   html += '<div class="section"><div class="h"><b>Warm-up</b><span>'+Math.round(wg.list.reduce(function(a, x){ return a + x.s; }, 0)/30)/2+' min · timed</span></div>';
@@ -3038,7 +3063,7 @@ function renderOverview(){
       }
       var lw = showWeight(p) ? lastLift(p.ex) : null;
       var secs = g.pumpSecs ? g.pumpSecs : ((g.k === "finisher") ? workSecs(p, 1, g.q) : setSecs(p));
-      var what = g.pumpSecs ? (g.pumpSecs + 's pump') : (p.hold ? p.hold + ' sec hold' + (p.each ? ' / ' + p.each : '') : 'aim ' + p.reps + ' reps' + (p.each ? ' / ' + p.each : ''));
+      var what = g.pumpSecs ? (g.pumpSecs + 's pump') : (p.hold ? p.hold + ' sec hold' + (p.each ? ' / ' + p.each : '') : (d.asWritten && p.scheme && p.scheme.length ? schemeLabel(p) : 'aim ' + p.reps + ' reps') + (p.each ? ' / ' + p.each : ''));
       var badges = (g.burnout ? ' <span class="badge-burn">Burnout</span>' : '') + (g.pumpSecs ? ' <span class="badge-fin">Finisher</span>' : '');
       var bits = (g.pumpSecs ? (g.pumpSecs + 's pump') : (g.rounds + ' sets · ' + secs + 's · ' + what));
       if(p.tag) bits += ' · ' + p.tag;
@@ -4520,7 +4545,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.37 Ad-free demos";
+var APPVER = "6.38 Stephanie Sanzo glute day";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -4571,6 +4596,7 @@ function setReps(p, round){
 function schemeLabel(p){
   if(!(p.scheme && p.scheme.length)) return (p.reps != null ? p.reps : "");
   var s = p.scheme.join("–");
+  if(p.schemeAsc) return s + ", add weight each set";
   if(p.topSet) return s + " · top set " + p.topSet + " + back-off";
   return s + " pyramid";
 }
@@ -4597,8 +4623,9 @@ function liftGroup(m, opts){
   opts = opts || {};
   var q = opts.q, home = opts.home, isMain = !!opts.isMain, isFin = !!opts.isFin, lastFin = !!opts.lastFin;
   var pump = !q && lastFin && m.p.pumpSecs;
-  var rounds = q ? Math.min(3, m.p.sets || 3) : pump ? 1 : home ? (isMain ? m.p.sets : (m.p.sets || 3)) : (isMain ? 4 : 3);
-  var rest = q ? 15 : isMain ? (m.b.rest || (home ? 60 : 90)) : pump ? 0 : 45;
+  var asWritten = !!opts.asWritten;
+  var rounds = q ? Math.min(3, m.p.sets || 3) : pump ? 1 : home ? (isMain ? m.p.sets : (m.p.sets || 3)) : asWritten ? (m.p.sets || 3) : (isMain ? 4 : 3);
+  var rest = q ? 15 : asWritten ? (m.b.rest || 90) : isMain ? (m.b.rest || (home ? 60 : 90)) : pump ? 0 : 45;
   var g = {k: isMain ? "strength" : isFin ? "finisher" : "sets", title: isMain ? "Main lift" : isFin ? "Finisher" : exName(m.p), items:[m], rounds:rounds, rest:rest, fin:isFin?1:0, q:q?1:0, home:home?1:0};
   if(pump) g.pumpSecs = m.p.pumpSecs;
   return decorateGroup(g, m);
@@ -4632,7 +4659,7 @@ function circuitPlan(d){
     var rest = opener ? items.slice(1) : items.slice();
     var fins = rest.filter(function(m){ return m.b.finisher || m.p.pumpSecs; });
     var mids = rest.filter(function(m){ return fins.indexOf(m) < 0; });
-    if(opener) G.push(liftGroup(opener, {home:home, isMain:1}));
+    if(opener) G.push(liftGroup(opener, {home:home, isMain:1, asWritten:!!d.asWritten}));
     if(home){
       if(mids.length){
         var isolated = mids.filter(function(m){ return m.p.ex === "dbRdl" || m.p.noCircuit; });
@@ -4647,8 +4674,8 @@ function circuitPlan(d){
       fins.forEach(function(m){ G.push(liftGroup(m, {home:1, isFin:1, lastFin:1})); });
     } else {
       // Gym: never pair or alternate. Machines aren't next to each other — finish every set of one move, then walk to the next.
-      mids.forEach(function(m){ G.push(liftGroup(m, {home:0})); });
-      fins.forEach(function(m, fi){ G.push(liftGroup(m, {home:0, isFin:1, lastFin: fi === fins.length - 1})); });
+      mids.forEach(function(m){ G.push(liftGroup(m, {home:0, asWritten:!!d.asWritten})); });
+      fins.forEach(function(m, fi){ G.push(liftGroup(m, {home:0, isFin:1, lastFin: fi === fins.length - 1, asWritten:!!d.asWritten})); });
     }
   }
   if(d.spin) G.push({k:"spin", title:"Spin finisher", rounds:d.spin.rounds, on:d.spin.on, off:d.spin.off, rest:d.spin.off, items:[{p:{ex:"spinBike", sets:d.spin.rounds, spin:1}}]});
