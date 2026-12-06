@@ -825,6 +825,12 @@ h1,h2,.ftitle{font-weight:800;letter-spacing:.01em;line-height:1.05}
 .inspired{margin:10px 4px 2px;font-size:13px;font-weight:700;color:var(--muted);line-height:1.4}
 .inspired a{color:var(--accent);text-decoration:none}
 
+.wkrow{display:flex;align-items:center;gap:6px;margin:4px 0 0;min-width:0}
+.wkrow .wkhead{margin:0;flex:1;min-width:0;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wkarrow{flex:0 0 32px;width:32px;height:32px;border-radius:10px;background:#1A1A1A;border:1px solid #2A2A2A;color:#FAFAFA;display:grid;place-items:center;font-size:22px;line-height:1;padding:0 0 2px;box-shadow:none}
+.wkarrow:disabled{opacity:.3}
+.wkback{display:inline-flex;align-items:center;margin:0 0 10px;background:#1A1A1A;border:1px solid #2A2A2A;color:var(--accent);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:.02em}
+
 </style>
 </head>
 <body>
@@ -2376,16 +2382,40 @@ function ymd(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.ge
 // ---- dates: this week's real calendar dates (phone's local time; weeks run Mon–Sun) ----
 var MON3 = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DOW3 = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 function md(d){ return MON3[d.getMonth()] + " " + d.getDate(); }
-function dayDate(base){ var k = {mon:0,tue:1,wed:2,thu:3,fri:4,sat:5,sun:6}; if(k[base] === undefined && base){ var m = /^(mon|tue|wed|thu|fri|sat|sun)/.exec(base); base = m ? m[1] : base; } var i = k[base]; var d = weekStart(new Date()); d.setDate(d.getDate() + (i || 0)); return d; }
-function dayDateLabel(base){ var d = dayDate(base); return DOW3[d.getDay()] + ", " + md(d); }
-function weekRange(){ var a = dayDate("mon"), b = dayDate("fri"); return md(a) + " – " + md(b); }
-function workoutTag(d){ var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat")) + " or Sun " + md(dayDate("sun")) : dayDateLabel(d.gymBase || d.base); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 5, 2026 10:56 PM ET";
+function dayDate(base, start){ var k = {mon:0,tue:1,wed:2,thu:3,fri:4,sat:5,sun:6}; if(k[base] === undefined && base){ var m = /^(mon|tue|wed|thu|fri|sat|sun)/.exec(base); base = m ? m[1] : base; } var i = k[base]; var d = weekStart(start || new Date()); d.setDate(d.getDate() + (i || 0)); return d; }
+function dayDateLabel(base, start){ var d = dayDate(base, start); return DOW3[d.getDay()] + ", " + md(d); }
+function weekRange(start){
+  var a = dayDate("mon", start), b = dayDate("fri", start);
+  if(a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()) return MON3[a.getMonth()] + " " + a.getDate() + " – " + b.getDate();
+  return md(a) + " – " + md(b);
+}
+function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
+var BUILD = "Dec 5, 2026 11:10 PM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
-function doneThisWeek(key){
-  var log = load("mw_done", []); var ws = weekStart().getTime(); var we = ws + 7*864e5;
+var browseOff = 0;
+var BROWSE_MIN = -52, BROWSE_MAX = 12;
+function clampBrowse(n){ n = +n; if(!isFinite(n)) return 0; return Math.max(BROWSE_MIN, Math.min(BROWSE_MAX, n)); }
+function syncBrowse(){
+  var q = parseHash();
+  if("wk" in q){ var n = parseInt(q.wk, 10); browseOff = isFinite(n) ? clampBrowse(n) : 0; }
+  else if(!q.day && !q.play && q.step === undefined && !q.done && !("food" in q) && !("meals" in q) && !("settings" in q) && !("credits" in q)){
+    // A bare home hash means this week. Keep browseOff when opening Settings, Log, or a workout.
+    browseOff = 0;
+  }
+}
+function viewMonday(){ var d = weekStart(new Date()); d.setDate(d.getDate() + browseOff * 7); return d; }
+function viewVer(){ return weekVer(viewMonday()); }
+function isThisWeek(){ return browseOff === 0; }
+function homeHash(){ return browseOff ? "#wk=" + browseOff : "#"; }
+function mealsHash(){ return browseOff ? "#meals&wk=" + browseOff : "#meals"; }
+function withWk(hash){ if(!browseOff) return hash; return hash + (hash.indexOf("?") >= 0 || hash.indexOf("&") >= 0 || hash.indexOf("=") >= 0 ? "&" : "") + "wk=" + browseOff; }
+function setBrowseOff(n){ browseOff = clampBrowse(n); }
+function doneInWeek(key, start){
+  var log = load("mw_done", []); var ws = weekStart(start || new Date()).getTime(); var we = ws + 7*864e5;
   return log.some(function(r){ if(r.day !== key) return false; var p = r.date.split("-"); var t = new Date(+p[0], +p[1]-1, +p[2]).getTime(); return t >= ws && t < we; });
 }
+function doneThisWeek(key){ return doneInWeek(key, new Date()); }
+
 function markDone(key){ var log = load("mw_done", []); var today = ymd(); if(!log.some(function(r){return r.day===key && r.date===today;})) log.push({day:key, date:today}); save("mw_done", log.slice(-200)); }
 function todayIdx(){ var g = new Date().getDay(); return (g>=1 && g<=5) ? g-1 : -1; }
 
@@ -2513,11 +2543,12 @@ function render(){
   stopPlayer(); window.scrollTo(0,0);
   document.querySelectorAll(".confetti").forEach(function(c){ c.remove(); });
   var q = parseHash();
+  syncBrowse();
   if(!plBootChecked){
     plBootChecked = true;
     var st = load("mw_play", null);
     var stepSt = load(STEP_STORE, null);
-    if(!q.play && !q.day && !("food" in q) && !("meals" in q) && !("settings" in q) && !("credits" in q) && q.step === undefined && !q.done){
+    if(!q.play && !q.day && !("food" in q) && !("meals" in q) && !("settings" in q) && !("credits" in q) && !("wk" in q) && q.step === undefined && !q.done){
       if(st && st.started && st.key && Date.now() - (st.startedAt || 0) < 4*3600*1000) return go("#day=" + st.key + "&play=1");
       if(st) plClearPlay();
       if(stepSt && stepSt.key && Date.now() - (stepSt.at || stepSt.startedAt || 0) < 4*3600*1000) return go("#day=" + stepSt.key + "&step=" + (stepSt.step || 0));
@@ -2648,7 +2679,7 @@ function bindFood(){
     };
   });
   app.querySelectorAll("[data-gofood]").forEach(function(b){ b.onclick = function(){ go("#food"); }; });
-  app.querySelectorAll("[data-gomeals]").forEach(function(b){ b.onclick = function(){ go("#meals"); }; });
+  app.querySelectorAll("[data-gomeals]").forEach(function(b){ b.onclick = function(){ go(mealsHash()); }; });
 }
 
 function tabBarHtml(active){
@@ -2665,8 +2696,8 @@ function bindTabBar(){
   app.querySelectorAll(".tabbar [data-tab]").forEach(function(b){
     b.onclick = function(){
       var id = b.dataset.tab;
-      if(id === "home") go("#");
-      else if(id === "meals") go("#meals");
+      if(id === "home") go(homeHash());
+      else if(id === "meals") go(mealsHash());
       else go("#food");
     };
   });
@@ -2702,8 +2733,8 @@ function toggleMealLog(ver, meal){
 function renderMeals(){
   var q = parseHash();
   var cur = weekVer();
-  var sel = "ABC"[["1","2","3"].indexOf(q.week)] || ({A:"A",B:"B",C:"C"}[q.week] || cur);
-  var plan = mealPlan(sel);
+  var sel = ("wk" in q) ? viewVer() : ("ABC"[["1","2","3"].indexOf(q.week)] || ({A:"A",B:"B",C:"C"}[q.week] || cur));
+  var plan = mealPlan(sel, ("wk" in q) ? viewMonday() : undefined);
   var pills = ["A","B","C"].map(function(v){
     var w = mealPlan(v);
     return '<button class="vchip'+(sel===v?' on':'')+'" data-mweek="'+w.n+'">Week '+w.n+(v===cur?' <small>this week</small>':'')+'</button>';
@@ -2717,7 +2748,9 @@ function renderMeals(){
   }).join("");
   var groc = '<details class="groc"><summary>Grocery list for Week '+plan.n+'</summary><ul>' +
     plan.grocery.map(function(item){ return '<li>'+esc(item)+'</li>'; }).join("") + '</ul></details>';
-  var html = '<div class="hhead"><div><p class="brand">'+APPNAME+'</p><div class="wkhead">Matches workout Week '+sel+(sel===cur?' · this week':'')+'</div></div></div>' +
+  var mealHead = isThisWeek() ? ('Matches workout Week '+sel+(sel===cur?' · this week':'')) : ('Week '+sel+' · '+weekRange(viewMonday()));
+  var html = '<div class="hhead"><div><p class="brand">'+APPNAME+'</p><div class="wkrow"><button type="button" class="wkarrow" id="wkPrev" aria-label="Previous week" '+(browseOff<=BROWSE_MIN?'disabled':'')+'>‹</button><div class="wkhead">'+mealHead+'</div><button type="button" class="wkarrow" id="wkNext" aria-label="Next week" '+(browseOff>=BROWSE_MAX?'disabled':'')+'>›</button></div></div></div>' +
+    (isThisWeek() ? '' : '<button type="button" class="wkback" id="wkNow">Back to this week</button>') +
     '<h1 style="margin-top:4px">Meals</h1>' +
     '<p class="sub">A 3-week rotation that lines up with your A/B/C workouts. About 1,500 calories and 135–150 g protein a day. Tap a meal to log it.</p>' +
     '<div class="vers" role="tablist" aria-label="Meal plan week">'+pills+'</div>' +
@@ -2730,10 +2763,26 @@ function renderMeals(){
   app.querySelectorAll("[data-mweek]").forEach(function(b){
     b.onclick = function(){
       var n = b.dataset.mweek;
-      if(String(mealPlan(cur).n) === n) go("#meals");
-      else go("#meals&week="+n);
+      var letter = ({"1":"A","2":"B","3":"C"})[n];
+      if(isThisWeek()){
+        if(String(mealPlan(cur).n) === n) go("#meals");
+        else go("#meals&week="+n);
+        return;
+      }
+      // Stay on the calendar week the arrows are showing, just switch the plan letter when browsing.
+      // If the tapped letter is this week's, jump back; otherwise find the nearest matching week.
+      if(letter === cur){ setBrowseOff(0); go("#meals"); return; }
+      var best = 0, score = 99, i;
+      for(i = BROWSE_MIN; i <= BROWSE_MAX; i++){
+        var d = weekStart(new Date()); d.setDate(d.getDate() + i*7);
+        if(weekVer(d) === letter && Math.abs(i - browseOff) < score){ best = i; score = Math.abs(i - browseOff); }
+      }
+      setBrowseOff(best);
+      go(mealsHash());
     };
   });
+  bindWeekNav(function(n){ setBrowseOff(n); go(mealsHash()); });
+
   app.querySelectorAll("[data-mslot]").forEach(function(b){
     b.onclick = function(){
       var meal = plan.meals.filter(function(x){ return x.k === b.dataset.mslot; })[0];
@@ -2754,26 +2803,28 @@ function homeDefault(){
   if(t >= 0) return DAYS[t].key;
   return new Date().getDay() === 0 ? "sun" : "sat";
 }
-function walkMinsOn(base){ return (load("mw_walks", {}) || {})[ymd(dayDate(base))] || 0; }
-function walkDoneThisWeek(base){
-  var key = ymd(dayDate(base));
+function walkMinsOn(base, start){ return (load("mw_walks", {}) || {})[ymd(dayDate(base, start))] || 0; }
+function walkDoneOn(base, start){
+  var key = ymd(dayDate(base, start));
   var w = (load("mw_walks", {}) || {})[key] || 0;
   var g = load("mw_goals_" + key, {}) || {};
   return w >= 20 || !!g.walk;
 }
+function walkDoneThisWeek(base){ return walkDoneOn(base, new Date()); }
+
 function dayChipsHtml(sel){
-  var t = todayIdx(), dow = new Date().getDay();
+  var t = todayIdx(), dow = new Date().getDay(), start = viewMonday(), here = isThisWeek();
   var chips = DAYS.map(function(d, i){
-    var done = doneThisWeek(d.key);
-    return '<button class="dchip2'+(d.key === sel ? ' on' : '')+(done ? ' done' : '')+(i === t ? ' today' : '')+'" data-pick="'+d.key+'" aria-pressed="'+(d.key === sel)+'">' +
-      '<span class="dw">'+d.short+'</span><span class="dn">'+(done ? '✓' : dayDate(d.key).getDate())+'</span></button>';
+    var done = doneInWeek(d.key, start);
+    return '<button class="dchip2'+(d.key === sel ? ' on' : '')+(done ? ' done' : '')+(here && i === t ? ' today' : '')+'" data-pick="'+d.key+'" aria-pressed="'+(d.key === sel)+'">' +
+      '<span class="dw">'+d.short+'</span><span class="dn">'+(done ? '✓' : dayDate(d.key, start).getDate())+'</span></button>';
   }).join("");
   // Weekends are a walk or rest — the Saturday bonus workout is archived and not scheduled.
   ["sat","sun"].forEach(function(k){
-    var isToday = (k === "sat" && dow === 6) || (k === "sun" && dow === 0);
-    var done = walkDoneThisWeek(k);
+    var isToday = here && ((k === "sat" && dow === 6) || (k === "sun" && dow === 0));
+    var done = walkDoneOn(k, start);
     chips += '<button class="dchip2 wknd'+(k === sel ? ' on' : '')+(done ? ' done' : '')+(isToday ? ' today' : '')+'" data-pick="'+k+'" aria-pressed="'+(k === sel)+'">' +
-      '<span class="dw">'+ (k === "sat" ? "Sat" : "Sun") +'</span><span class="dn">'+(done ? "✓" : dayDate(k).getDate())+'</span></button>';
+      '<span class="dw">'+ (k === "sat" ? "Sat" : "Sun") +'</span><span class="dn">'+(done ? "✓" : dayDate(k, start).getDate())+'</span></button>';
   });
   return '<div class="dpick" id="dpick" role="tablist">'+chips+'</div>';
 }
@@ -2860,7 +2911,7 @@ function sessionCardHtml(wd, opts){
   }).join("");
   if(!wd.home) list += '<div class="tmove"><div class="thumb ph"><div class="e">🚶‍♀️</div></div><div class="tm"><div class="tn">Treadmill walk</div><div class="td">10–20 min incline · your pace · counts toward today’s walk</div></div></div>';
   var poster = firstSessionPoster(lifts);
-  var tag = wd.bonus ? 'Bonus · Sat '+md(dayDate("sat"))+' or Sun '+md(dayDate("sun")) : verLabel(wd.ver) + ' · ' + dayDateLabel(wd.gymBase || wd.base);
+  var tag = wd.bonus ? 'Bonus · Sat '+md(dayDate("sat", viewMonday()))+' or Sun '+md(dayDate("sun", viewMonday())) : verLabel(wd.ver) + ' · ' + dayDateLabel(wd.gymBase || wd.base, viewMonday());
   return '<div class="tcard'+(wd.home ? ' home' : '')+(done ? ' done' : '')+'" id="'+opts.id+'">' +
     '<div class="thero'+(poster ? ' has-photo' : '')+'"'+(poster ? ' style="background-image:url('+poster+')"' : '')+'><div class="k">'+esc(tag)+(opts.today ? ' <span class="badge">TODAY</span>' : '')+(wd.bonus ? ' <span class="badge opt">OPTIONAL</span>' : '')+(done ? ' <span class="badge good">DONE ✓</span>' : '')+'</div>' +
     '<h2 class="ttitle">'+esc(wd.title)+'</h2><div class="tmeta">'+planMinutes(wd)+' min · '+esc(wd.focus || '')+'</div>' + (opts.hint ? '<div class="thint">'+esc(opts.hint)+'</div>' : '') +
@@ -2895,13 +2946,13 @@ function afternoonWalkCardHtml(opts){
 function todayCardHtml(sel){
   var weekend = isWeekendSel(sel);
   var dow = new Date().getDay();
-  var isToday = weekend ? ((sel === "sat" && dow === 6) || (sel === "sun" && dow === 0)) : !!(DAYS[todayIdx()] && DAYS[todayIdx()].key === sel);
+  var isToday = isThisWeek() && (weekend ? ((sel === "sat" && dow === 6) || (sel === "sun" && dow === 0)) : !!(DAYS[todayIdx()] && DAYS[todayIdx()].key === sel));
   var html = '<div id="tcards">';
   // Engine rule kept across monthly plan refreshes: never schedule Afternoon · Home or the weekend bonus here.
   if(weekend){
     html += '<div class="sesslab">Weekend · Walk or rest</div>' + afternoonWalkCardHtml({weekend:true, today:isToday});
   } else {
-    var gym = weekDay(sel);
+    var gym = weekDay(sel, viewVer());
     html += '<div class="sesslab">Morning · Gym</div>';
     html += sessionCardHtml(gym, {id:"gcard", playId:"gplay", detailId:"gdetail", shortId:"gshort", today:isToday});
     if(SCHEDULE_HOME){
@@ -2921,18 +2972,18 @@ function bindPeeks(wd, peekId){
 function bindTodayCard(sel){
   var weekend = isWeekendSel(sel);
   if(!weekend){
-    var gym = weekDay(sel);
+    var gym = weekDay(sel, viewVer());
     var gp = document.getElementById("gplay");
-    if(gp && gym) gp.onclick = function(){ PL = null; go("#day=" + gym.key + "&play=1"); };
+    if(gp && gym) gp.onclick = function(){ PL = null; go(withWk("#day=" + gym.key + "&play=1")); };
     var gd = document.getElementById("gdetail");
-    if(gd && gym) gd.onclick = function(){ go("#day=" + gym.key); };
-    var sh = document.getElementById("gshort"); if(sh && gym) sh.onclick = function(){ go("#day=" + weekDay(sel, "Q").key); };
+    if(gd && gym) gd.onclick = function(){ go(withWk("#day=" + gym.key)); };
+    var sh = document.getElementById("gshort"); if(sh && gym) sh.onclick = function(){ go(withWk("#day=" + weekDay(sel, "Q").key)); };
     if(gym) bindPeeks(gym, "gcard");
     if(SCHEDULE_HOME){
       var hd = homeWeekDay(sel);
       var hp = document.getElementById("hplay");
-      if(hp && hd){ hp.onclick = function(){ PL = null; go("#day=" + hd.key + "&play=1"); }; }
-      var hdet = document.getElementById("hdetail"); if(hdet && hd) hdet.onclick = function(){ go("#day=" + hd.key); };
+      if(hp && hd){ hp.onclick = function(){ PL = null; go(withWk("#day=" + hd.key + "&play=1")); }; }
+      var hdet = document.getElementById("hdetail"); if(hdet && hd) hdet.onclick = function(){ go(withWk("#day=" + hd.key)); };
       if(hd) bindPeeks(hd, "hcard");
     }
   }
@@ -2942,12 +2993,17 @@ function bindTodayCard(sel){
     var c = document.createElement("div"); c.innerHTML = todayCardHtml(sel); box.replaceWith(c.firstChild);
     bindTodayCard(sel);
   });
-  app.querySelectorAll("[data-pick]").forEach(function(b){ b.onclick = function(){
-    if(homeSel === b.dataset.pick) return;
-    homeSel = b.dataset.pick;
-    var a = document.createElement("div"); a.innerHTML = dayChipsHtml(homeSel); document.getElementById("dpick").replaceWith(a.firstChild);
-    var c = document.createElement("div"); c.innerHTML = todayCardHtml(homeSel); document.getElementById("tcards").replaceWith(c.firstChild);
-    bindTodayCard(homeSel);
+  app.querySelectorAll("#dpick [data-pick]").forEach(function(b){ b.onclick = function(){
+    var pick = b.dataset.pick;
+    homeSel = pick;
+    if(isWeekendSel(pick)){
+      var a = document.createElement("div"); a.innerHTML = dayChipsHtml(homeSel); document.getElementById("dpick").replaceWith(a.firstChild);
+      var c = document.createElement("div"); c.innerHTML = todayCardHtml(homeSel); document.getElementById("tcards").replaceWith(c.firstChild);
+      bindTodayCard(homeSel);
+      return;
+    }
+    var gym = weekDay(pick, viewVer());
+    if(gym) go(withWk("#day=" + gym.key));
   }; });
 }
 function renderHome(){
@@ -2956,10 +3012,11 @@ function renderHome(){
   var hr = new Date().getHours();
   var greet = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
   var doneCount = DAYS.filter(function(d){ return doneThisWeek(d.key); }).length;
-  var html = '<div class="hhead"><div><p class="greet">'+esc(greet)+'</p><p class="brand">'+APPNAME+'</p><div class="wkhead">Week '+weekVer()+' · '+weekRange()+'</div></div><div style="display:flex;align-items:center;gap:8px"><div class="hcount"><b>'+doneCount+'/5</b><span>this week</span></div><button class="iconbtn" id="settings" aria-label="Settings">⚙</button></div></div>' +
+  var html = '<div class="hhead"><div><p class="greet">'+esc(greet)+'</p><p class="brand">'+APPNAME+'</p><div class="wkrow"><button type="button" class="wkarrow" id="wkPrev" aria-label="Previous week" '+(browseOff<=BROWSE_MIN?'disabled':'')+'>‹</button><div class="wkhead">Week '+viewVer()+' · '+weekRange(viewMonday())+'</div><button type="button" class="wkarrow" id="wkNext" aria-label="Next week" '+(browseOff>=BROWSE_MAX?'disabled':'')+'>›</button></div></div><div style="display:flex;align-items:center;gap:8px"><div class="hcount"><b>'+doneCount+'/5</b><span>this week</span></div><button class="iconbtn" id="settings" aria-label="Settings">⚙</button></div></div>' +
+    (isThisWeek() ? '' : '<button type="button" class="wkback" id="wkNow">Back to this week</button>') +
     dayChipsHtml(homeSel) + todayCardHtml(homeSel) +
-    (t<0 ? '<p class="sub" style="margin:4px 4px 10px">Weekend = a 20–30 min walk (stroller counts), or rest 🌿</p>' : '') +
-    (t<0 && new Date().getDay() === 0 ? (function(){ var n = new Date(); n.setDate(n.getDate() + 1); return '<p class="sub nextwk" style="margin:0 4px 10px">Tomorrow starts <b>Week '+weekVer(n)+'</b> (Mon '+md(n)+').</p>'; })() : '') +
+    (t<0 && isThisWeek() ? '<p class="sub" style="margin:4px 4px 10px">Weekend = a 20–30 min walk (stroller counts), or rest 🌿</p>' : '') +
+    (t<0 && isThisWeek() && new Date().getDay() === 0 ? (function(){ var n = new Date(); n.setDate(n.getDate() + 1); return '<p class="sub nextwk" style="margin:0 4px 10px">Tomorrow starts <b>Week '+weekVer(n)+'</b> (Mon '+md(n)+').</p>'; })() : '') +
     inspoHtml() +
     streakHtml() + chalCardHtml() + trackCardHtml() + goalsHtml() + bodyCardHtml() + foodHtml() +
     '<div class="footer">Pick a day up top · gym in the morning, a 20–30 min walk in the afternoon (stroller counts) · weekends are a walk or rest<br><span class="appver">App version: '+esc(APPVER)+' · '+esc(BUILD)+'</span></div>' +
@@ -2972,10 +3029,20 @@ function renderHome(){
   document.getElementById("track").onclick = function(){ go("#food"); };
   document.getElementById("bodyw").onclick = openBodyWeight;
   var sg = document.getElementById("settings"); if(sg) sg.onclick = function(){ go("#settings"); };
+  bindWeekNav(function(n){ setBrowseOff(n); go(homeHash()); });
   bindChal(renderHome);
   bindIgButtons(app);
   bindTabBar();
 }
+function bindWeekNav(goTo){
+  var prev = document.getElementById("wkPrev");
+  var next = document.getElementById("wkNext");
+  var now = document.getElementById("wkNow");
+  if(prev) prev.onclick = function(){ if(browseOff > BROWSE_MIN) goTo(browseOff - 1); };
+  if(next) next.onclick = function(){ if(browseOff < BROWSE_MAX) goTo(browseOff + 1); };
+  if(now) now.onclick = function(){ goTo(0); };
+}
+
 
 // ---- OVERVIEW ----
 function verSwitchHtml(d){
@@ -2996,7 +3063,7 @@ function renderSettings(){
     '<button class="creditsrow" id="credits"><span><b>Credits &amp; licenses</b><small>Photo sources for the exercise demos</small></span><i>›</i></button>' +
     '<div class="footer" style="margin-top:28px"><span class="appver">App version: '+esc(APPVER)+' · '+esc(BUILD)+'</span></div>';
   app.innerHTML = html;
-  document.getElementById("home").onclick = function(){ go("#"); };
+  document.getElementById("home").onclick = function(){ go(homeHash()); };
   document.getElementById("credits").onclick = function(){ go("#credits"); };
   document.getElementById("tgSoundSet").onclick = function(){
     setSound(!soundOn());
@@ -3082,11 +3149,11 @@ function renderOverview(){
   html += goalsHtml() + foodHtml();
   html += '<div class="sticky"><button class="cta play" id="play">Start workout</button><button class="manual" id="start">or tap through sets at my own pace</button></div>';
   app.innerHTML = html;
-  document.getElementById("home").onclick = function(){ go("#"); };
-  document.getElementById("start").onclick = function(){ state.sets = {}; requestWake(); go("#day="+d.key+"&step=0"); };
-  document.getElementById("play").onclick = function(){ PL = null; go("#day="+d.key+"&play=1"); };
+  document.getElementById("home").onclick = function(){ go(homeHash()); };
+  document.getElementById("start").onclick = function(){ state.sets = {}; requestWake(); go(withWk("#day="+d.key+"&step=0")); };
+  document.getElementById("play").onclick = function(){ PL = null; go(withWk("#day="+d.key+"&play=1")); };
   bindGoals(); bindFood();
-  app.querySelectorAll("[data-ver]").forEach(function(b){ b.onclick = function(){ go("#day=" + b.dataset.ver); }; });
+  app.querySelectorAll("[data-ver]").forEach(function(b){ b.onclick = function(){ go(withWk("#day=" + b.dataset.ver)); }; });
   bindSwapButtons(app, d.key);
   bindIgButtons(app);
   bindTreadmill(function(){ if(PL && !PL.started) renderPlayReady(); else if(!(PL && PL.started)) renderOverview(); });
@@ -3429,7 +3496,7 @@ function renderFinish(){
     pumpHtml(d) +
     goalsHtml() + '<div style="margin-top:14px"><button class="cta" id="home">Back to my week</button></div>';
   app.innerHTML = html;
-  document.getElementById("home").onclick = function(){ go("#"); };
+  document.getElementById("home").onclick = function(){ go(homeHash()); };
   bindGoals();
   bindPump(d);
   if(!chalCelebrate()) confettiBurst();
@@ -3586,7 +3653,7 @@ function renderFoodLog(){
   app.classList.add("has-tabs");
   app.innerHTML = html;
 
-  $m("home").onclick = function(){ go("#"); };
+  $m("home").onclick = function(){ go(homeHash()); };
   bindTabBar();
   $m("scan").onclick = startScan;
   $m("plate").onclick = function(){ openPlate(); };
@@ -4545,7 +4612,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.38 Stephanie Sanzo glute day";
+var APPVER = "6.39 Next week preview";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
