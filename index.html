@@ -368,6 +368,11 @@ body.noscroll{overflow:hidden}
 .demo .dposter{position:absolute;inset:0;background:center/cover no-repeat;transition:opacity .4s}
 .demo.fit .dposter{background-size:contain}
 .demo .dposter.ph{display:grid;place-items:center;font-size:64px;background:#f6ece6}
+.demo .igstage{position:absolute;inset:0;overflow:hidden;background:#000;opacity:0;transition:opacity .4s;z-index:1}
+.demo.iglive .igstage{opacity:1}
+.demo .igstage iframe{width:100%;height:100%;border:0;background:#000;display:block}
+.demo .dtop,.demo .dctl,.demo .dshade{z-index:2}
+.demo.iglive .dnote{display:none}
 .demo .dvid{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .5s}
 .demo.live .dvid{opacity:1}
 .demo .dvid iframe{position:absolute;top:50%;left:50%;width:calc(var(--dh) * 1.3 * 16 / 9);height:calc(var(--dh) * 1.3);transform:translate(-50%,-42%);border:0}
@@ -852,7 +857,7 @@ var V = function(id){ return "https://www.youtube.com/watch?v=" + id; };
 
 // ---- Local, silent, openly licensed demos (no ads, no network video) ----
 var DEMO_BASE = "demo/";
-var DEMO = {"hipThrust":{"d":"Barbell_Hip_Thrust","c":0},"bss":{"d":"Split_Squat_with_Dumbbells","c":1},"rdl":{"d":"Romanian_Deadlift","c":0},"kickback":{"d":"One-Legged_Cable_Kickback","c":0},"lunge":{"d":"Bodyweight_Walking_Lunge","c":0},"bridge":{"d":"Butt_Lift_Bridge","c":0},"goblet":{"d":"Goblet_Squat","c":0},"deadlift":{"d":"Barbell_Deadlift","c":0},"bench":{"d":"Barbell_Bench_Press_-_Medium_Grip","c":0},"row":{"d":"Seated_Cable_Rows","c":0},"ohp":{"d":"Standing_Military_Press","c":1},"pulldown":{"d":"Wide-Grip_Lat_Pulldown","c":0},"facepull":{"d":"Face_Pull","c":0},"farmer":{"d":"Farmers_Walk","c":0},"bandwalk":{"d":"Monster_Walk","c":1},"abduction":{"d":"Thigh_Abductor","c":0},"incline":{"d":"Incline_Dumbbell_Press","c":0},"sarow":{"d":"One-Arm_Dumbbell_Row","c":0},"lateral":{"d":"Side_Lateral_Raise","c":0},"pullup":{"d":"Band_Assisted_Pull-Up","c":1},"plank":{"d":"Plank","c":0},"deadbug":{"d":"Dead_Bug","c":0},"pushup":{"d":"Pushups","c":0},"walk":{"d":"Walking_Treadmill","c":1},"smithHipThrust":{"d":"Barbell_Hip_Thrust","c":1},"slGluteBridge":{"d":"Single_Leg_Glute_Bridge","c":0},"reverseLunge":{"d":"Dumbbell_Rear_Lunge","c":0},"stepUp":{"d":"Dumbbell_Step_Ups","c":0},"splitSquat":{"d":"Split_Squats","c":0},"slRdl":{"d":"Kettlebell_One-Legged_Deadlift","c":1},"goodMorning":{"d":"Good_Morning","c":0},"backExt":{"d":"Hyperextensions_Back_Extensions","c":0},"pullThrough":{"d":"Pull_Through","c":0},"donkeyKick":{"d":"Glute_Kickback","c":1},"legPress":{"d":"Leg_Press","c":0},"legExt":{"d":"Leg_Extensions","c":0},"legCurl":{"d":"Seated_Leg_Curl","c":0},"lyingLegCurl":{"d":"Lying_Leg_Curls","c":0},"ballCurl":{"d":"Ball_Leg_Curl","c":0},"machineRow":{"d":"Leverage_Iso_Row","c":1},"preacherCurl":{"d":"Machine_Preacher_Curls","c":0},"dipMachine":{"d":"Dip_Machine","c":0},"tricepMachine":{"d":"Machine_Triceps_Extension","c":0},"hammerCurl":{"d":"Hammer_Curls","c":0},"dbCurl":{"d":"Dumbbell_Bicep_Curl","c":0},"cableCurl":{"d":"Standing_Biceps_Cable_Curl","c":0},"benchDip":{"d":"Bench_Dips","c":0},"ropePushdown":{"d":"Triceps_Pushdown_-_Rope_Attachment","c":0},"dbOverheadExt":{"d":"Standing_Dumbbell_Triceps_Extension","c":0},"hackSquat":{"d":"Hack_Squat","c":0},"sumoSquat":{"d":"Plie_Dumbbell_Squat","c":0},"trapBar":{"d":"Trap_Bar_Deadlift","c":0},"dbBench":{"d":"Dumbbell_Bench_Press","c":0},"machineChest":{"d":"Leverage_Chest_Press","c":0},"chestRow":{"d":"Dumbbell_Incline_Row","c":1},"saCableRow":{"d":"Seated_One-arm_Cable_Pulley_Rows","c":0},"dbShoulderPress":{"d":"Seated_Dumbbell_Press","c":0},"machineShoulder":{"d":"Machine_Shoulder_Military_Press","c":0},"saPulldown":{"d":"One_Arm_Lat_Pulldown","c":0},"reversePecDeck":{"d":"Reverse_Machine_Flyes","c":0},"bandPullApart":{"d":"Band_Pull_Apart","c":0},"cableLateral":{"d":"Cable_Seated_Lateral_Raise","c":1},"machineLateral":{"d":"Side_Lateral_Raise","c":1},"sidePlank":{"d":"Side_Bridge","c":0},"inclinePushup":{"d":"Incline_Push-Up","c":0},"dbHipThrust":{"d":"Barbell_Hip_Thrust","c":1},"bandQuadKick":{"d":"Glute_Kickback","c":1},"bandDbHipThrust":{"d":"Barbell_Hip_Thrust","c":1},"standingHipThrust":{"d":"Barbell_Hip_Thrust","c":1},"deadliftMachine":{"d":"Leverage_Deadlift","c":0},"splitSquatMachine":{"d":"Smith_Single-Leg_Split_Squat","c":1},"smithRdl":{"d":"Smith_Machine_Stiff-Legged_Deadlift","c":0},"smithDeadlift":{"d":"Smith_Machine_Stiff-Legged_Deadlift","c":1},"smithSplitSquat":{"d":"Smith_Single-Leg_Split_Squat","c":0},"hipThrustMachine":{"d":"Barbell_Hip_Thrust","c":1},"inclineMachine":{"d":"Leverage_Incline_Chest_Press","c":0},"cableCrunch":{"d":"Cable_Crunch","c":0},"adductor":{"d":"Thigh_Adductor","c":0},"crunchMachine":{"d":"Ab_Crunch_Machine","c":0},"declineCrunch":{"d":"Decline_Crunch","c":0},"sideBend45":{"d":"Dumbbell_Side_Bend","c":1},"plateRussianTwist":{"d":"Plate_Twist","c":1},"highRow":{"d":"Leverage_High_Row","c":0},"smithUprightRow":{"d":"Smith_Machine_Upright_Row","c":0},"russianTwist":{"d":"Russian_Twist","c":0},"pallof":{"d":"Pallof_Press","c":0},"crunch":{"d":"Crunches","c":0},"dbRdl":{"d":"Stiff-Legged_Dumbbell_Deadlift","c":1},"declinePushup":{"d":"Push-Ups_With_Feet_Elevated","c":0},"dbOhp":{"d":"Standing_Military_Press","c":1},"spinBike":{"d":"Bicycling_Stationary","c":0},"cableFrontRaise":{"d":"Front_Cable_Raise","c":0},"cableUprightRow":{"d":"Upright_Cable_Row","c":0},"cableOhExt":{"d":"Cable_Rope_Overhead_Triceps_Extension","c":0},"dbFrontOh":{"d":"Front_Two-Dumbbell_Raise","c":1},"dbBentRow":{"d":"Bent_Over_Two-Dumbbell_Row","c":0},"bandLateral":{"d":"Lateral_Raise_-_With_Bands","c":0},"bandUprightRow":{"d":"Upright_Row_-_With_Bands","c":0},"bandFrontRaise":{"d":"Front_Two-Dumbbell_Raise","c":1},"deficitSumo":{"d":"Plie_Dumbbell_Squat","c":1},"machineSumo":{"d":"Plie_Dumbbell_Squat","c":1},"heelFrontSquat":{"d":"Goblet_Squat","c":1},"birdDog":{"s":"wm_birdDog.webp","c":0,"cr":"birdDog"},"bicycle":{"s":"wm_bicycle.webp","c":0,"cr":"bicycle"}};
+var DEMO = {"hipThrust":{"d":"Barbell_Hip_Thrust","c":0},"bss":{"d":"Split_Squat_with_Dumbbells","c":1},"rdl":{"d":"Romanian_Deadlift","c":0},"kickback":{"d":"One-Legged_Cable_Kickback","c":0},"lunge":{"d":"Bodyweight_Walking_Lunge","c":0},"bridge":{"d":"Butt_Lift_Bridge","c":0},"goblet":{"d":"Goblet_Squat","c":0},"deadlift":{"d":"Barbell_Deadlift","c":0},"bench":{"d":"Barbell_Bench_Press_-_Medium_Grip","c":0},"row":{"d":"Seated_Cable_Rows","c":0},"ohp":{"d":"Standing_Military_Press","c":1},"pulldown":{"d":"Wide-Grip_Lat_Pulldown","c":0},"facepull":{"d":"Face_Pull","c":0},"farmer":{"d":"Farmers_Walk","c":0},"bandwalk":{"d":"Monster_Walk","c":1},"abduction":{"d":"Thigh_Abductor","c":0},"incline":{"d":"Incline_Dumbbell_Press","c":0},"sarow":{"d":"One-Arm_Dumbbell_Row","c":0},"lateral":{"d":"Side_Lateral_Raise","c":0},"pullup":{"d":"Band_Assisted_Pull-Up","c":1},"plank":{"d":"Plank","c":0},"deadbug":{"d":"Dead_Bug","c":0},"pushup":{"d":"Pushups","c":0},"walk":{"d":"Walking_Treadmill","c":1},"smithHipThrust":{"d":"Barbell_Hip_Thrust","c":1},"slGluteBridge":{"d":"Single_Leg_Glute_Bridge","c":0},"reverseLunge":{"d":"Dumbbell_Rear_Lunge","c":0},"stepUp":{"d":"Dumbbell_Step_Ups","c":0},"splitSquat":{"d":"Split_Squats","c":0},"slRdl":{"d":"Kettlebell_One-Legged_Deadlift","c":1},"goodMorning":{"d":"Good_Morning","c":0},"backExt":{"d":"Hyperextensions_Back_Extensions","c":0},"pullThrough":{"d":"Pull_Through","c":0},"donkeyKick":{"d":"Glute_Kickback","c":1},"legPress":{"d":"Leg_Press","c":0},"legExt":{"d":"Leg_Extensions","c":0},"legCurl":{"d":"Seated_Leg_Curl","c":0},"lyingLegCurl":{"d":"Lying_Leg_Curls","c":0},"ballCurl":{"d":"Ball_Leg_Curl","c":0},"machineRow":{"d":"Leverage_Iso_Row","c":1},"preacherCurl":{"d":"Machine_Preacher_Curls","c":0},"dipMachine":{"d":"Dip_Machine","c":0},"tricepMachine":{"d":"Machine_Triceps_Extension","c":0},"hammerCurl":{"d":"Hammer_Curls","c":0},"dbCurl":{"d":"Dumbbell_Bicep_Curl","c":0},"cableCurl":{"d":"Standing_Biceps_Cable_Curl","c":0},"benchDip":{"d":"Bench_Dips","c":0},"ropePushdown":{"d":"Triceps_Pushdown_-_Rope_Attachment","c":0},"dbOverheadExt":{"d":"Standing_Dumbbell_Triceps_Extension","c":0},"hackSquat":{"d":"Hack_Squat","c":0},"sumoSquat":{"d":"Plie_Dumbbell_Squat","c":0},"trapBar":{"d":"Trap_Bar_Deadlift","c":0},"dbBench":{"d":"Dumbbell_Bench_Press","c":0},"machineChest":{"d":"Leverage_Chest_Press","c":0},"chestRow":{"d":"Dumbbell_Incline_Row","c":1},"saCableRow":{"d":"Seated_One-arm_Cable_Pulley_Rows","c":0},"dbShoulderPress":{"d":"Seated_Dumbbell_Press","c":0},"machineShoulder":{"d":"Machine_Shoulder_Military_Press","c":0},"saPulldown":{"d":"One_Arm_Lat_Pulldown","c":0},"reversePecDeck":{"d":"Reverse_Machine_Flyes","c":0},"bandPullApart":{"d":"Band_Pull_Apart","c":0},"cableLateral":{"d":"Cable_Seated_Lateral_Raise","c":1},"machineLateral":{"d":"Side_Lateral_Raise","c":1},"sidePlank":{"d":"Side_Bridge","c":0},"inclinePushup":{"d":"Incline_Push-Up","c":0},"dbHipThrust":{"d":"Barbell_Hip_Thrust","c":1},"bandQuadKick":{"d":"Glute_Kickback","c":1},"bandDbHipThrust":{"d":"Barbell_Hip_Thrust","c":1},"standingHipThrust":{"d":"Barbell_Hip_Thrust","c":1},"deadliftMachine":{"d":"Leverage_Deadlift","c":0},"splitSquatMachine":{"d":"Smith_Single-Leg_Split_Squat","c":1},"smithRdl":{"d":"Smith_Machine_Stiff-Legged_Deadlift","c":0},"smithDeadlift":{"d":"Smith_Machine_Stiff-Legged_Deadlift","c":1},"smithSplitSquat":{"d":"Smith_Single-Leg_Split_Squat","c":0},"hipThrustMachine":{"d":"Barbell_Hip_Thrust","c":1},"inclineMachine":{"d":"Leverage_Incline_Chest_Press","c":0},"cableCrunch":{"d":"Cable_Crunch","c":0},"adductor":{"d":"Thigh_Adductor","c":0},"crunchMachine":{"d":"Ab_Crunch_Machine","c":0},"declineCrunch":{"d":"Decline_Crunch","c":0},"sideBend45":{"d":"Dumbbell_Side_Bend","c":1},"plateRussianTwist":{"d":"Plate_Twist","c":1},"highRow":{"d":"Leverage_High_Row","c":0},"smithUprightRow":{"d":"Smith_Machine_Upright_Row","c":0},"russianTwist":{"d":"Russian_Twist","c":0},"pallof":{"d":"Pallof_Press","c":0},"crunch":{"d":"Crunches","c":0},"dbRdl":{"d":"Stiff-Legged_Dumbbell_Deadlift","c":1},"declinePushup":{"d":"Push-Ups_With_Feet_Elevated","c":0},"dbOhp":{"d":"Standing_Military_Press","c":1},"spinBike":{"d":"Bicycling_Stationary","c":0},"cableFrontRaise":{"d":"Front_Cable_Raise","c":0},"cableUprightRow":{"d":"Upright_Cable_Row","c":0},"cableOhExt":{"d":"Cable_Rope_Overhead_Triceps_Extension","c":0},"dbFrontOh":{"d":"Front_Two-Dumbbell_Raise","c":1},"dbBentRow":{"d":"Bent_Over_Two-Dumbbell_Row","c":0},"bandLateral":{"d":"Lateral_Raise_-_With_Bands","c":0},"bandUprightRow":{"d":"Upright_Row_-_With_Bands","c":0},"bandFrontRaise":{"d":"Front_Two-Dumbbell_Raise","c":1},"deficitSumo":{"d":"Plie_Dumbbell_Squat","c":1},"machineSumo":{"d":"Plie_Dumbbell_Squat","c":1},"heelFrontSquat":{"d":"Goblet_Squat","c":1},"birdDog":{"s":"wm_birdDog.webp","c":0,"cr":"birdDog"},"bicycle":{"s":"wm_bicycle.webp","c":0,"cr":"bicycle"},"beltSquat":{"d":"Hack_Squat","c":1},"hipExtMachine":{"d":"Hyperextensions_Back_Extensions","c":1},"kickMachine":{"d":"Glute_Kickback","c":1},"smithSumo":{"d":"Plie_Dumbbell_Squat","c":1},"frogPump":{"d":"Butt_Lift_Bridge","c":1}};
 var DEMO_CREDITS = [
  {
   "id": "birdDog",
@@ -1321,6 +1326,8 @@ EX.splitSquatMachine = {name:"Split squat machine", video:V("le_H2nguQx0"), uni:
 EX.smithRdl = {name:"Smith machine Romanian deadlift", video:V("Ghc9V73wTyQ"), smith:1, icon:"🏋️", cue:"Bar against your thighs, soft knees, push your hips back and slide the bar down your legs. Feel the hamstring stretch, then stand tall and squeeze your glutes."};
 EX.smithDeadlift = {name:"Smith machine deadlift", video:V("zGSUtN_KnWY"), smith:1, icon:"🏋️", cue:"Bar over mid-foot, brace your core, and push the floor away. Keep the bar close and your back flat. Stand tall, then lower with control."};
 EX.smithSplitSquat = {name:"Smith machine split squat", video:V("mGzXcTrXjhA"), uni:"leg", smith:1, icon:"🦵", cue:"Bar across your back, one foot forward, back foot behind you. Drop straight down, then push up through your front heel. Switch sides halfway."};
+EX.smithSumo = {name:"Smith low-bar sumo squat", smith:1, icon:"🏋️‍♀️", cue:"Low bar on your traps, wide stance, toes out. Sit back and down, knees follow toes, then drive up through your heels and squeeze your glutes."};
+EX.frogPump = {name:"Frog pumps", icon:"🍑", bw:1, cue:"Lie on your back, soles of your feet together, knees out. Pump your hips up and squeeze your glutes hard at the top."};
 EX.hipThrustMachine = {name:"Hip thrust machine", video:V("PoNM9nGplLU"), mech:1, icon:"🍑", cue:"Back on the pad, belt or pad across your hips, feet flat. Drive through your heels to extend your hips, squeeze your glutes at the top, then lower with control."};
 EX.inclineMachine = {name:"Incline chest press machine", video:V("mTiCFel80OQ"), mech:1, icon:"💪", cue:"Seat set so the handles meet your upper chest. Shoulder blades back, press up and slightly in, then lower with control."};
 EX.cableCrunch = {name:"Cable crunch", video:V("Acu5qYSriRY"), cable:1, icon:"🧘‍♀️", cue:"Kneel under a high cable, rope at the sides of your head. Crunch your ribs toward your hips, keep your hips still, then return with control."};
@@ -1361,6 +1368,12 @@ var SWAPS = {
   rdl:["slRdl","backExt","hipExtMachine"],
   kickback:["kickMachine","donkeyKick","slGluteBridge"],
   standingHipThrust:["hipThrustMachine","smithHipThrust"],
+  smithHipThrust:["hipThrustMachine","standingHipThrust","dbHipThrust"],
+  smithSumo:["hackSquat","beltSquat","sumoSquat","goblet"],
+  frogPump:["bridge","slGluteBridge"],
+  backExt:["hipExtMachine","slGluteBridge","bridge"],
+  slRdl:["dbRdl","backExt","hipExtMachine"],
+  stepUp:["bss","reverseLunge","splitSquat"],
   hipThrustMachine:["standingHipThrust","smithHipThrust","hipThrust"],
   deadliftMachine:["smithDeadlift","smithRdl","deadlift"],
   splitSquatMachine:["smithSplitSquat","reverseLunge","bss"],
@@ -1371,7 +1384,7 @@ var SWAPS = {
   cableCrunch:["deadbug","plank","bearHold"],
   beltSquat:["legPress","hackSquat","goblet"],
   adductor:["abduction","kickMachine"],
-  hipExtMachine:["kickMachine","backExt","slGluteBridge"],
+  hipExtMachine:["backExt","slGluteBridge","bridge"],
   highRow:["machineRow","pulldown","chestRow"],
   smithUprightRow:["machineLateral","machineShoulder","lateral"],
   legExt:["legPress","goblet","splitSquat"],
@@ -1389,7 +1402,7 @@ var SWAPS = {
   machineLateral:["smithUprightRow","machineShoulder","lateral"],
   legPress:["hackSquat","goblet","sumoSquat","machineSumo"],
   lunge:["reverseLunge","stepUp","splitSquat"],
-  bridge:["hipThrust","smithHipThrust","slGluteBridge"],
+  bridge:["slGluteBridge","hipThrust","dbHipThrust"],
   goblet:["legPress","sumoSquat","splitSquat"],
   deadlift:["trapBar","kbDeadlift","rdl"],
   bench:["dbBench","machineChest","pushup"],
@@ -1575,7 +1588,7 @@ function machineDbSwapOk(ex){
   if(!ex || !EX[ex] || EX[ex].carry || isCableLike(ex) || isAbMachine(ex) || gymForbidden(ex)) return false;
   var e = EX[ex], n = (ex + " " + (e.name || "")).toLowerCase();
   if(e.band || e.ball || /(^|\s)banded?\b/.test(n) || /good morning/.test(n) || /kettlebell/.test(n)) return false;
-  if(ex === "hipThrust" || ex === "bss" || ex === "slRdl" || ex === "reverseLunge" || ex === "stepUp" || ex === "splitSquat" || ex === "dbHipThrust" || ex === "dbRdl" || ex === "goblet") return true;
+  if(ex === "hipThrust" || ex === "bss" || ex === "slRdl" || ex === "reverseLunge" || ex === "stepUp" || ex === "splitSquat" || ex === "dbHipThrust" || ex === "dbRdl" || ex === "goblet" || ex === "bridge" || ex === "slGluteBridge" || ex === "frogPump" || ex === "backExt" || ex === "donkeyKick") return true;
   if(e.mech || e.smith || /machine|smith|dumbbell/.test(n)) return true;
   return false;
 }
@@ -1672,11 +1685,12 @@ var DAYS = [
   inspired:{handle:"stephaniesanzo", url:"https://www.instagram.com/reel/DeJkb3UP1Et/"},
   warmup:{text:"3 moves, about 3 minutes: glute bridge, hip hinge, then bodyweight squats.", mins:3},
   blocks:[
-   {label:"Block 1", rest:90, items:[P("standingHipThrust",3,{reps:10, scheme:[20,15,10], schemeAsc:1, note:"3 sets of 20, 15, then 10, adding weight each set. Feet flat on the platform, pad across your hips. Drive your hips forward to stand tall and squeeze your glutes at the top."})]},
-   {label:"Block 2", rest:90, items:[P("hipThrustMachine",3,{reps:10, challenge:1, amrapSecs:45, challengeTarget:10, note:"Back on the pad, belt or pad across your hips, feet flat. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 10 clean reps. If this machine is taken, swap to a barbell hip thrust."})]},
-   {label:"Block 3", rest:90, items:[P("bss",3,{reps:12, each:"leg", note:"Rack-supported: hold the rack or a post for balance, dumbbells in your hands or at your sides. Rear foot on a bench, lean slightly forward to load the glute. Do all 12 reps on one leg, then switch."})]},
-   {label:"Block 4", rest:90, items:[P("abduction",3,{reps:15, note:"Sit tall, pads on the outside of your knees. Push your knees out, pause, then return with control. Don't use momentum."})]},
-   {label:"Block 5", rest:90, items:[P("slRdl",3,{reps:20, each:"leg", note:"Bench-supported: hold a bench or rack for balance, a dumbbell in the working-side hand (or both). Soft standing knee, hinge forward, hips square. Feel the hamstring stretch, then stand tall and squeeze your glute. Do all 20 reps on one leg, then switch."})]}
+   {label:"Block 1", rest:75, items:[P("standingHipThrust",3,{reps:10, scheme:[20,15,10], schemeAsc:1, note:"3 sets of 20, 15, then 10, adding weight each set. Feet flat on the platform, pad across your hips. Drive your hips forward to stand tall and squeeze your glutes at the top."})]},
+   {label:"Block 2", rest:75, items:[P("hipThrustMachine",3,{reps:10, challenge:1, amrapSecs:45, challengeTarget:10, note:"Back on the pad, belt or pad across your hips, feet flat. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 10 clean reps. If this machine is taken, swap to a barbell hip thrust."})]},
+   {label:"Block 3", rest:75, items:[P("bss",3,{reps:12, each:"leg", note:"Rack-supported: hold the rack or a post for balance, dumbbells in your hands or at your sides. Rear foot on a bench, lean slightly forward to load the glute. Do all 12 reps on one leg, then switch."})]},
+   {label:"Block 4", rest:75, items:[P("abduction",3,{reps:15, note:"Sit tall, pads on the outside of your knees. Push your knees out, pause, then return with control. Don't use momentum."})]},
+   {label:"Block 5", rest:60, items:[P("slRdl",3,{reps:20, each:"leg", note:"Bench-supported: hold a bench or rack for balance, a dumbbell in the working-side hand (or both). Soft standing knee, hinge forward, hips square. Feel the hamstring stretch, then stand tall and squeeze your glute. Do all 20 reps on one leg, then switch."})]},
+   {label:"Block 6", rest:75, items:[P("backExt",3,{reps:15, tag:"glute-biased", note:"Glute-biased: round your upper back, toes turned out, pad at your hip crease. Hinge down, then squeeze your glutes hard at the top. Hold a plate at your chest if you want it harder."})]}
   ]},
  {key:"thu", short:"Thu", day:"Thursday", title:"Upper + Core", mins:"40–45 min", focus:"Arms · Back · Core",
   warmup:{text:"3 moves, about 3 minutes: shoulder blade squeezes, arm circles, then incline push-ups.", mins:3},
@@ -1752,27 +1766,29 @@ var VARIANTS = {
  },
  wed:{
   B:[
-   {label:"Block 1", rest:90, items:[P("standingHipThrust",3,{reps:10, scheme:[20,15,10], schemeAsc:1, note:"3 sets of 20, 15, then 10, adding weight each set. Feet flat on the platform, pad across your hips. Drive your hips forward to stand tall and squeeze your glutes at the top."})]},
-   {label:"Block 2", rest:90, items:[P("hipThrustMachine",3,{reps:10, tag:"3s down", challenge:1, amrapSecs:45, challengeTarget:10, note:"Heavier than Week A if last week's reps felt clean. 3-sec lowering. Back on the pad, belt or pad across your hips, feet flat. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 10 clean reps. If this machine is taken, swap to a barbell hip thrust."})]},
-   {label:"Block 3", rest:90, items:[P("bss",3,{reps:12, each:"leg", tag:"1-sec pause at the bottom", note:"Rack-supported: hold the rack or a post for balance, dumbbells in your hands or at your sides. Rear foot on a bench, lean slightly forward, pause 1 second at the bottom. Do all 12 reps on one leg, then switch."})]},
-   {label:"Block 4", rest:90, items:[P("abduction",3,{reps:15, tag:"1–2s pause", note:"Sit tall, pads on the outside of your knees. Push your knees out, pause 1–2 seconds, then return with control."})]},
-   {label:"Block 5", rest:90, items:[P("slRdl",3,{reps:15, each:"leg", tag:"3s down", note:"Bench-supported, a little heavier than Week A. Hold a bench or rack for balance, a dumbbell in the working-side hand. Soft standing knee, hinge in 3 seconds, hips square, then stand tall. Do all 15 reps on one leg, then switch."})]}
+   {label:"Block 1", rest:90, items:[P("smithHipThrust",4,{reps:10, note:"Bar padded across your hips, upper back on a bench. Drive your hips up and squeeze your glutes at the top."})]},
+   {label:"Block 2", rest:90, items:[P("smithSumo",3,{reps:10, note:"Low bar on your traps, wide stance, toes out. Sit back and down, then drive up through your heels and squeeze your glutes."})]},
+   {label:"Block 3", rest:90, items:[P("smithRdl",3,{reps:10, note:"Bar against your thighs, soft knees. Push your hips back and slide the bar down your legs. Feel the hamstring stretch, then stand tall and squeeze your glutes."})]},
+   {label:"Block 4", rest:90, items:[P("abduction",3,{reps:20, note:"Sit tall, pads on the outside of your knees. Push your knees out, pause, then return with control."})]},
+   {label:"Block 5", rest:90, items:[P("bridge",3,{reps:12, note:"Set a Smith bar across your hips, or go bodyweight if the Smith is taken. Feet flat, press through your heels, and squeeze your glutes at the top. Keep your ribs down."})]},
+   {label:"Finisher", rest:45, finisher:true, items:[P("frogPump",2,{reps:20, note:"Lie on your back, soles of your feet together, knees out. Pump your hips up and squeeze your glutes at the top. Two sets of 20."})]}
   ],
   C:[
-   {label:"Block 1", rest:90, items:[P("standingHipThrust",3,{reps:10, scheme:[20,15,10], schemeAsc:1, note:"3 sets of 20, 15, then 10, adding weight each set. Try to beat last week's load on the set of 10. Feet flat on the platform, pad across your hips. Drive your hips forward to stand tall and squeeze your glutes at the top."})]},
-   {label:"Block 2", rest:90, items:[P("hipThrustMachine",3,{reps:12, challenge:1, amrapSecs:45, challengeTarget:12, note:"12 reps this week. Back on the pad, belt or pad across your hips, feet flat. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 12 clean reps. If this machine is taken, swap to a barbell hip thrust."})]},
-   {label:"Block 3", rest:90, items:[P("bss",3,{reps:12, each:"leg", note:"Rack-supported: hold the rack or a post for balance, dumbbells in your hands or at your sides. Rear foot on a bench, lean slightly forward to load the glute. Do all 12 reps on one leg, then switch."})]},
-   {label:"Block 4", rest:90, items:[P("abduction",3,{reps:15, tag:"2-sec pause", note:"Sit tall, pads on the outside of your knees. Push your knees out, pause 2 seconds, then return with control."})]},
-   {label:"Block 5", rest:90, items:[P("slRdl",3,{reps:12, each:"leg", tag:"3s down · 1-sec squeeze", note:"Bench-supported, heavier than Weeks A and B. Hold a bench or rack for balance, a dumbbell in the working-side hand. Hinge in 3 seconds, hips square, squeeze 1 second at the top. Do all 12 reps on one leg, then switch."})]}
+   {label:"Block 1", rest:75, items:[P("hipThrustMachine",4,{reps:12, challenge:1, amrapSecs:45, challengeTarget:12, note:"4 sets of 12. Back on the pad, belt or pad across your hips, feet flat. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 12 clean reps."})]},
+   {label:"Block 2", rest:60, items:[P("legPress",3,{reps:12, note:"Feet high and wide on the platform so you feel your glutes. Lower with control, then press through your heels."})]},
+   {label:"Block 3", rest:60, items:[P("stepUp",3,{reps:10, each:"leg", note:"Dumbbells in your hands, knee-height box or bench. Push through the top foot to stand up. Lower slowly. Do all 10 on one leg, then switch."})]},
+   {label:"Block 4", rest:60, items:[P("hipExtMachine",3,{reps:15, note:"Stand tall, pad behind your working thigh. Drive that leg back by squeezing your glute, then return with control. Don't arch your lower back. Switch sides halfway. If this machine is taken, swap to the 45-degree back extension."})]},
+   {label:"Block 5", rest:45, items:[P("abduction",3,{reps:20, tag:"lean forward", note:"Lean slightly forward to bias your glutes. Pads on the outside of your knees. Push your knees out, pause, then return with control."})]},
+   {label:"Block 6", rest:60, items:[P("slRdl",3,{reps:12, each:"leg", note:"Bench-supported, a dumbbell in the working-side hand. Soft standing knee, hinge forward, hips square. Feel the hamstring stretch, then stand tall and squeeze your glute. Do all 12 on one leg, then switch."})]}
   ],
   Q:[{label:"Block 1", rest:15, items:[P("standingHipThrust",3,{reps:15})]},
      {label:"Block 2", rest:15, items:[P("hipThrustMachine",3,{reps:10})]},
-     {label:"Block 3", rest:15, items:[P("abduction",3,{reps:15})]}],
-  QB:[{label:"Block 1", rest:15, items:[P("standingHipThrust",3,{reps:15})]},
-      {label:"Block 2", rest:15, items:[P("hipThrustMachine",3,{reps:10})]},
-      {label:"Block 3", rest:15, items:[P("bss",3,{reps:10, each:"leg"})]}],
-  QC:[{label:"Block 1", rest:15, items:[P("standingHipThrust",3,{reps:12})]},
-      {label:"Block 2", rest:15, items:[P("hipThrustMachine",3,{reps:12})]},
+     {label:"Block 3", rest:15, items:[P("backExt",3,{reps:12})]}],
+  QB:[{label:"Block 1", rest:15, items:[P("smithHipThrust",3,{reps:10})]},
+      {label:"Block 2", rest:15, items:[P("smithRdl",3,{reps:8})]},
+      {label:"Block 3", rest:15, items:[P("abduction",3,{reps:15})]}],
+  QC:[{label:"Block 1", rest:15, items:[P("hipThrustMachine",3,{reps:10})]},
+      {label:"Block 2", rest:15, items:[P("stepUp",3,{reps:8, each:"leg"})]},
       {label:"Block 3", rest:15, items:[P("abduction",3,{reps:15})]}]
  },
  thu:{
@@ -1826,10 +1842,24 @@ var VARIANTS = {
 };
 
 function isQ(v){ return !!v && String(v).charAt(0) === "Q"; }
+var INSPIRED_BY = {
+  wed:{handle:"stephaniesanzo", url:"https://www.instagram.com/reel/DeJkb3UP1Et/"},
+  wed_b:{handle:"bretcontreras1", url:"https://www.instagram.com/p/DD2zgflPTBi/"},
+  wed_c:null
+};
+function inspiredFor(d, ver){
+  var k = d.key;
+  if(ver && ver !== "A"){
+    var w = isQ(ver) ? String(ver).replace(/^Q/, "") : ver;
+    if(w) k = d.key + "_" + w.toLowerCase();
+  }
+  if(Object.prototype.hasOwnProperty.call(INSPIRED_BY, k)) return INSPIRED_BY[k];
+  return d.inspired || null;
+}
 var SESSION_TITLES = {
   mon:{A:"Quad & Glute Power", B:"Heavy Quads", C:"Quad Sculpt"},
   tue:{A:"Push & Pull", B:"Upper Fire", C:"Press & Pull"},
-  wed:{A:"Glute Focus", B:"Glute Drive", C:"Glute Pump"},
+  wed:{A:"Glute Focus", B:"Smith Glute Day", C:"Glute Pump"},
   thu:{A:"Arms & Core", B:"Row & Press", C:"Upper Sculpt"},
   fri:{A:"Full Send Friday", B:"Total Body Charge", C:"Strong All Over"},
   sat:{A:"Saturday Glute Burn"},
@@ -1854,7 +1884,7 @@ DAYS.forEach(function(d){
     var bl = VARIANTS[d.key] && VARIANTS[d.key][v]; if(!bl) return;
     ALLDAYS.push({key:d.key + "_" + v.toLowerCase(), base:d.key, ver:v, short:d.short, day:d.day,
       title: sessionTitle(d.key, v) || (isQ(v) ? d.title + " · 15 min" : d.title), mins: isQ(v) ? "15 min" : d.mins, focus:d.focus,
-      asWritten:d.asWritten, machineDbSwaps:d.machineDbSwaps, inspired:d.inspired,
+      asWritten:d.asWritten, machineDbSwaps:d.machineDbSwaps, inspired:inspiredFor(d, v),
       warmup: isQ(v) ? {text:"2 minutes: three short activation moves, then go.", mins:2} : d.warmup, blocks:bl});
   });
 });
@@ -2113,8 +2143,8 @@ function applySessionSpice(d){
   }
 }
 
-var MAIN_LIFTS = {beltSquat:1,hackSquat:1,legPress:1,machineSumo:1,splitSquatMachine:1,smithSplitSquat:1,deadliftMachine:1,smithRdl:1,smithDeadlift:1,machineChest:1,inclineMachine:1,machineShoulder:1,machineRow:1,highRow:1,pulldown:1,pullup:1,standingHipThrust:1,hipThrustMachine:1,dbRdl:1,sumoSquat:1,heelFrontSquat:1,goblet:1,dbFrontOh:1,dbShoulderPress:1,dbBentRow:1,dbBench:1,splitSquat:1,reverseLunge:1,deficitSumo:1};
-var GLUTE_BACK = {standingHipThrust:1,hipThrustMachine:1,smithHipThrust:1,hipThrust:1,dbHipThrust:1,bandDbHipThrust:1,kickMachine:1,hipExtMachine:1,abduction:1,adductor:1,backExt:1,machineRow:1,highRow:1,pulldown:1,pullup:1,reversePecDeck:1,smithRdl:1,deadliftMachine:1,dbRdl:1,dbBentRow:1,slGluteBridge:1,bridge:1,donkeyKick:1,bandQuadKick:1,bandSideKick:1,machineSumo:1};
+var MAIN_LIFTS = {beltSquat:1,hackSquat:1,legPress:1,machineSumo:1,splitSquatMachine:1,smithSplitSquat:1,smithHipThrust:1,smithSumo:1,deadliftMachine:1,smithRdl:1,smithDeadlift:1,stepUp:1,machineChest:1,inclineMachine:1,machineShoulder:1,machineRow:1,highRow:1,pulldown:1,pullup:1,standingHipThrust:1,hipThrustMachine:1,dbRdl:1,sumoSquat:1,heelFrontSquat:1,goblet:1,dbFrontOh:1,dbShoulderPress:1,dbBentRow:1,dbBench:1,splitSquat:1,reverseLunge:1,deficitSumo:1};
+var GLUTE_BACK = {standingHipThrust:1,hipThrustMachine:1,smithHipThrust:1,hipThrust:1,dbHipThrust:1,bandDbHipThrust:1,kickMachine:1,hipExtMachine:1,abduction:1,adductor:1,backExt:1,machineRow:1,highRow:1,pulldown:1,pullup:1,reversePecDeck:1,smithRdl:1,smithSumo:1,frogPump:1,stepUp:1,slRdl:1,deadliftMachine:1,dbRdl:1,dbBentRow:1,slGluteBridge:1,bridge:1,donkeyKick:1,bandQuadKick:1,bandSideKick:1,machineSumo:1};
 var FEEL = {
   beltSquat:"glutes and quads, not low back", hackSquat:"quads, heels down, not low back", splitSquatMachine:"front-leg quads and glute, not the back knee",
   legPress:"quads and glutes, low back stays on the pad", legExt:"quads, squeeze at the top", legCurl:"hamstrings, no hip lift", lyingLegCurl:"hamstrings, hips stay down",
@@ -2390,7 +2420,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 5, 2026 11:10 PM ET";
+var BUILD = "Dec 5, 2026 11:27 PM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -2478,20 +2508,60 @@ function demoCreditLine(ex){
   for(var i = 0; i < DEMO_CREDITS.length; i++) if(DEMO_CREDITS[i].id === a.cr) return "Photo: " + DEMO_CREDITS[i].author + " · " + DEMO_CREDITS[i].license;
   return "";
 }
-// Default demo: a local, silent two-frame crossfade (or a form-cue card). YouTube and Instagram load only when tapped.
-function demoHtml(ex, top){
+// In-workout default: Instagram captioned embed when mapped (tap to play). Local photo loop otherwise. No YouTube.
+function igHeroSrc(ex){
+  var d = igDemoForEx(ex);
+  return d ? igEmbedSrc(d.url) : "";
+}
+function unloadIgHero(){
+  var f = document.getElementById("ighero");
+  if(!f) return;
+  var src = f.getAttribute("src") || "";
+  var keep = f.getAttribute("data-ig") || "";
+  if(src && src.indexOf("about:blank") < 0) keep = src;
+  if(keep && keep.indexOf("about:blank") < 0) f.setAttribute("data-ig", keep);
+  try{ f.setAttribute("src", "about:blank"); }catch(e){}
+  f.removeAttribute("src");
+  var d = document.getElementById("demo");
+  if(d) d.classList.remove("iglive");
+}
+function loadIgHero(){
+  if(!appVisible()) return;
+  var f = document.getElementById("ighero");
+  if(!f) return;
+  var src = f.getAttribute("data-ig") || "";
+  if(!src || src.indexOf("instagram.com") < 0) return;
+  var cur = f.getAttribute("src") || "";
+  if(!cur || cur.indexOf("about:blank") >= 0) f.setAttribute("src", src);
+}
+function demoHtml(ex, top, opts){
+  opts = opts || {};
   var e = EX[ex], a = demoAsset(ex), fit = !!load("mw_demo_fit", 0);
-  var note = a ? ((a.close ? "Similar variation shown" : "") + (demoCreditLine(ex) ? (a.close ? " · " : "") + demoCreditLine(ex) : "")) : "";
-  var h = '<div class="demo xfd'+(fit ? ' fit' : '')+(a ? '' : ' nocard')+'" id="demo">' +
+  var igSrc = opts.hero ? igHeroSrc(ex) : "";
+  var useIg = !!igSrc;
+  var note = (!useIg && a) ? ((a.close ? "Similar variation shown" : "") + (demoCreditLine(ex) ? (a.close ? " · " : "") + demoCreditLine(ex) : "")) : "";
+  var h = '<div class="demo xfd'+(fit ? ' fit' : '')+(a || useIg ? '' : ' nocard')+'" id="demo">' +
     (a ? '<div class="dstage xf">'+demoImgs(ex, true)+'</div>' : demoCardHtml(ex));
+  if(useIg){
+    var live = appVisible();
+    h += '<div class="igstage"><iframe id="ighero" title="'+esc(e.name)+' demo" data-ig="'+igSrc+'"'+(live ? ' src="'+igSrc+'"' : '')+' allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  }
   h += '<div class="dshade"></div><div class="dtop">'+top+'</div>' + (note ? '<div class="dnote">'+esc(note)+'</div>' : '') + '<div class="dctl">' +
-    (a ? '<button class="dchip" id="dfit">'+(fit ? '⤢ Fill' : '⤡ Fit')+'</button>' : '') +
-    (e.video ? '<a class="dchip" href="'+e.video+'" target="_blank" rel="noopener">↗ YouTube</a>' : '') +
-    igChipHtml(ex, ' id="dig"') + '</div></div>';
+    ((a && !useIg) ? '<button class="dchip" id="dfit">'+(fit ? '⤢ Fill' : '⤡ Fit')+'</button>' : '') +
+    ((!useIg) ? igChipHtml(ex, ' id="dig"') : '') + '</div></div>';
   return h;
 }
 function bindDemo(){
   var d = document.getElementById("demo");
+  var f = document.getElementById("ighero");
+  if(f){
+    f.addEventListener("load", function(){
+      var src = f.getAttribute("src") || "";
+      if(src && src.indexOf("about:blank") < 0) setTimeout(function(){ d && d.classList.add("iglive"); }, 400);
+    });
+    if(appVisible()) loadIgHero();
+    else unloadIgHero();
+  }
   var b = document.getElementById("dfit");
   if(b) b.onclick = function(){ var on = !d.classList.contains("fit"); d.classList.toggle("fit", on); save("mw_demo_fit", on ? 1 : 0); b.textContent = on ? "⤢ Fill" : "⤡ Fit"; };
   bindIgButtons(d || document);
@@ -3077,7 +3147,7 @@ function renderCredits(){
   Object.keys(DEMO).forEach(function(k){ if(!EX[k]) return; if(DEMO[k].cr){ counts.wm++; (byCr[DEMO[k].cr] = byCr[DEMO[k].cr] || []).push(EX[k].name); } else counts.fedb++; });
   var html = '<div class="topbar"><button class="iconbtn" id="back" aria-label="Back">‹</button><div class="ftitle">Credits</div><div style="width:44px"></div></div>' +
     '<h1 style="margin-top:8px">Credits &amp; licenses</h1>' +
-    '<p class="sub">The exercise demos in this app are silent pictures stored in the app, so there are no ads. YouTube and Instagram open only when you tap their chip.</p>' +
+    '<p class="sub">In-workout demos use an Instagram video when one is mapped, and silent licensed photos otherwise. Instagram loads only on the workout screen while it is visible, or when you open a demo sheet. Photo sources are listed below.</p>' +
     '<div class="credit"><h3>Free Exercise DB</h3><p>Start and end photos for '+counts.fedb+' moves (each shown as a gentle two-frame loop), from <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">yuhonas/free-exercise-db</a>, which comes from <a href="https://github.com/wrkout/exercises.json" target="_blank" rel="noopener">wrkout/exercises.json</a>.</p>' +
     '<p><b>License:</b> The Unlicense (public domain dedication) — <a href="https://unlicense.org/" target="_blank" rel="noopener">unlicense.org</a>. No credit is required; it is given here with thanks. Photos were resized and converted to WebP.</p></div>' +
     '<div class="sesslab" style="margin-top:18px">Wikimedia Commons photos</div>';
@@ -3089,7 +3159,7 @@ function renderCredits(){
   html += '<div class="sesslab" style="margin-top:18px">Also in the app</div>' +
     '<div class="credit"><h3>Barlow Condensed</h3><p>Headline font by Jeremy Tribby. SIL Open Font License 1.1 — <a href="https://openfontlicense.org/" target="_blank" rel="noopener">openfontlicense.org</a>.</p></div>' +
     '<div class="credit"><h3>ZXing</h3><p>Barcode scanner library. Apache License 2.0 — <a href="https://github.com/zxing-js/library" target="_blank" rel="noopener">zxing-js/library</a>.</p></div>' +
-    '<div class="credit"><h3>YouTube and Instagram</h3><p>Optional form videos belong to their creators. They are linked or embedded only when you tap, and are never downloaded or saved here.</p></div>' +
+    '<div class="credit"><h3>Instagram</h3><p>Trainer form videos belong to their creators. They are embedded on the workout screen or in a sheet, only while visible, and are never downloaded or saved here.</p></div>' +
     '<div class="footer" style="margin-top:28px"><span class="appver">App version: '+esc(APPVER)+' · '+esc(BUILD)+'</span></div>';
   app.innerHTML = html;
   document.getElementById("back").onclick = function(){ go("#settings"); };
@@ -3168,12 +3238,13 @@ function renderOverview(){
 
 // ---- STEP ----
 function renderStep(){
+  unloadIgHero();
   var d = ALLDAYS[state.day]; var steps = buildSteps(d); var st = steps[state.step];
   var pct = Math.round((state.step) / steps.length * 100);
   var topHtml = '<div class="topbar"><button class="iconbtn" id="close" aria-label="Exit">✕</button>' +
     '<div class="progress"><i style="width:'+pct+'%"></i></div><div class="stepcount">'+(state.step+1)+'/'+steps.length+'</div></div>';
   var demoEx = st.type === "warmup" ? st.w.ex : st.p.ex;
-  var html = demoEx ? demoHtml(demoEx, topHtml) : topHtml + '<div class="pic ph"><div class="e">🔥</div><div class="t">Get warm & loose</div></div>';
+  var html = demoEx ? demoHtml(demoEx, topHtml, {hero:1}) : topHtml + '<div class="pic ph"><div class="e">🔥</div><div class="t">Get warm & loose</div></div>';
   var isLast = state.step === steps.length - 1;
   if(st.type === "treadmill"){
     html += '<div class="datetag">'+esc(workoutTag(d))+'</div>' + treadmillCardHtml();
@@ -3350,6 +3421,7 @@ function pauseBackgroundMedia(){
     var src = f.getAttribute("src") || "";
     if(src && src.indexOf("about:blank") < 0){ f.setAttribute("data-yt", src); f.setAttribute("src", "about:blank"); }
   }
+  unloadIgHero();
   unloadIgFrame();
 }
 function resumeVisibleDemos(){
@@ -3360,6 +3432,7 @@ function resumeVisibleDemos(){
     var cur = f.getAttribute("src") || "";
     if(!cur || cur.indexOf("about:blank") >= 0) f.setAttribute("src", yt);
   }
+  loadIgHero();
 }
 function hushAudio(closeCtx){
   try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
@@ -4039,7 +4112,7 @@ function openSwap(dk, biOrRef, ii, rerender){
     var name = isWu || (k && k.indexOf("wu:") === 0) ? warmName(k) : (EX[k] || {}).name;
     var cue = isWu || (k && k.indexOf("wu:") === 0) ? ((WU[(k||"").slice(3)] || {}).cue || "") : ((EX[k] || {}).cue || "");
     var pic = (k && k.indexOf("wu:") === 0) ? '<div class="thumb ph"><div class="e">'+((WU[k.slice(3)]||{}).icon||"🔥")+'</div></div>' : picHtml(k, "thumb");
-    var vid = (EX[k] && EX[k].video) ? '<a class="sv" href="'+EX[k].video+'" target="_blank" rel="noopener" data-vid="1">▶ Form video</a>' : "";
+    var vid = igDemoForEx(k) ? '<button type="button" class="sv igchip" data-igex="'+k+'">▶ Instagram</button>' : "";
     return '<div class="swopt'+(isCur ? ' cur' : '')+'"'+(isCur ? '' : ' role="button" tabindex="0" data-pick="'+k+'"')+'>' + pic +
       '<div class="sm"><div class="sn">'+esc(name||k)+(isCur ? '<span class="tag">NOW</span>' : '')+((k === orig && !isCur) ? '<span class="tag" style="background:var(--accent)">ORIGINAL</span>' : '')+'</div><div class="sc">'+esc(cue)+'</div>' + vid + '</div></div>';
   };
@@ -4066,7 +4139,7 @@ function openSwap(dk, biOrRef, ii, rerender){
   [orig].concat(opts).forEach(function(k){ if(k !== curTok && (k !== orig || curTok !== orig)) html += optHtml(k, false); });
   if(!opts.length) html += '<p class="sub">No other move fits this slot right now.</p>';
   openModal(html);
-  modal.querySelectorAll("[data-vid]").forEach(function(a){ a.addEventListener("click", function(e){ e.stopPropagation(); }); });
+  bindIgButtons(modal);
   modal.querySelectorAll("[data-pick]").forEach(function(el){ el.onclick = function(){
     var k = el.dataset.pick, sw = load("mw_swaps", {}) || {};
     if(k === orig) delete sw[key]; else sw[key] = k;
@@ -4612,7 +4685,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.39 Next week preview";
+var APPVER = "6.40 Instagram demos";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -5253,11 +5326,12 @@ function plFillSegs(){
 }
 function plDemo(x){
   var top = plTopHtml();
-  if(x.ex && EX[x.ex]) return demoHtml(x.ex, top);
+  if(x.ex && EX[x.ex]) return demoHtml(x.ex, top, {hero:1});
   var w = WU[x.wu] || {icon:"🔥", name:"Warm-up"};
   return '<div class="demo wu" id="demo"><div class="dposter ph"><div class="e">'+w.icon+'</div><div class="t">'+esc(w.name)+'</div></div><div class="dshade"></div><div class="dtop">'+top+'</div></div>';
 }
 function plSegRender(){
+  unloadIgHero();
   var s = PL.S[PL.i], x = plDisplaySeg(), isBreak = x !== s;
   if(s && s.k === "treadmill"){
     PL.demoKey = "treadmill";
