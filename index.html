@@ -2394,6 +2394,11 @@ var DAY_MEAL_OVERRIDES = {
     b: {t:"Oatmeal with chocolate collagen: ½ cup Bob's Red Mill GF old fashioned oats cooked in water + 1 scoop (4 tbsp) Vital Proteins chocolate collagen + handful of berries", cal:310, p:24},
     s2: {t:"Chocolate protein pudding cup (150 g)", cal:130, p:17, n:""},
     s3: {k:"s3", m:"Extra snack", at:1020, t:"Legendary Jalapeño Cheddar protein chips, 1 bag", cal:160, p:20}
+  },
+  "2026-12-07": {
+    b: {t:"2 eggs + 1 slice toast", cal:240, p:15},
+    l: {t:"Turkey wrap", cal:330, p:28},
+    s2: {t:"Tuna with cucumber", cal:130, p:28}
   }
 };
 function mealTotals(meals){
@@ -2459,7 +2464,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 6, 2026 6:41 AM ET";
+var BUILD = "Dec 7, 2026 9:16 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -4723,7 +4728,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.42 Normal-speed Instagram";
+var APPVER = "6.43 Dec 7 meals";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
