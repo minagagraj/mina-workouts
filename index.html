@@ -2311,7 +2311,77 @@ function burnLabel(p){
   if(p.burnStyle === "partials") return "last set Burnout (partials to failure)";
   return "last set Burnout (drop ~25%)";
 }
-ALLDAYS.forEach(function(d){ replaceBannedGymMoves(d); applyGymSetRule(d); applySessionSpice(d); applyFeelIt(d); });
+// ---- v6.45 lean sessions: <= 40 real minutes, walk included. 5 moves, straight sets, no extras. ----
+// Per day: the moves kept, in order, with working sets. First lift 3 sets @ 90s rest; the rest 2-3 sets @ 60s rest.
+var LEAN = {
+  mon:[["machineSumo",3],["reverseLunge",2],["legPress",3],["legExt",2],["abduction",2]],
+  tue:[["machineChest",3],["machineRow",3],["pulldown",2],["dipMachine",2],["machineShoulder",2]],
+  wed:[["standingHipThrust",3],["hipThrustMachine",3],["bss",2],["abduction",2],["slRdl",2]],
+  thu:[["inclineMachine",3],["highRow",3],["smithUprightRow",2],["tricepMachine",2],["reversePecDeck",2]],
+  fri:[["deadliftMachine",3],["beltSquat",3],["pullup",2],["machineLateral",2],["legCurl",2]],
+  mon_b:[["hackSquat",3],["beltSquat",3],["splitSquatMachine",2],["legExt",2],["abduction",2]],
+  tue_b:[["machineShoulder",3],["machineChest",3],["pulldown",2],["highRow",2],["dipMachine",2]],
+  wed_b:[["smithHipThrust",3],["smithSumo",3],["smithRdl",2],["abduction",2],["bridge",2]],
+  thu_b:[["machineRow",3],["inclineMachine",3],["smithUprightRow",2],["tricepMachine",2],["reversePecDeck",2]],
+  fri_b:[["standingHipThrust",3],["machineSumo",3],["pullup",2],["machineLateral",2],["legCurl",2]],
+  mon_c:[["reverseLunge",3],["legExt",2],["smithSplitSquat",2],["lyingLegCurl",2],["smithSumo",2]],
+  tue_c:[["pulldown",3],["machineChest",3],["highRow",2],["machineLateral",2],["dipMachine",2]],
+  wed_c:[["hipThrustMachine",3],["stepUp",2],["hipExtMachine",2],["abduction",2],["slRdl",2]],
+  thu_c:[["machineShoulder",3],["machineRow",3],["smithUprightRow",2],["tricepMachine",2],["declineCrunch",2]],
+  fri_c:[["legPress",3],["deadliftMachine",3],["inclineMachine",2],["pullup",2],["legCurl",2]]
+};
+function leanNote(n){
+  if(!n) return n;
+  n = n.replace(/(\d)\.(\d)/g, "$1\u0001$2");
+  var parts = n.match(/[^.!?]+[.!?]*\s*/g) || [n];
+  var keep = parts.filter(function(x){ return !/challenge|burnout|as many (clean )?reps|rest-pause|pyramid|drop set|3 sets of 20|adding weight each set/i.test(x); });
+  var t = keep.join("").replace(/[,;]?\s*(then\s+)?\bpause\b[^,.;]*?(?=[,.;]|$)/gi, "").replace(/\s*,\s*,/g, ",").replace(/\s+\./g, ".").replace(/,\s*\./g, ".").replace(/(squeeze[^,.]*?)\s+(for\s+)?\d(–\d)?[\s-]*sec(ond)?s?/gi, "$1").replace(/\b[3-5] sets of \d+[^.]*\.\s*/gi, "").replace(/Do all \d+( reps)? on one leg/gi, "Do all reps on one leg").replace(/Do all \d+ on one leg/gi, "Do all reps on one leg").replace(/\s{2,}/g, " ").trim();
+  return t.replace(/\u0001/g, ".");
+}
+function stripExtras(p){
+  ["challenge","amrapSecs","challengeTarget","scheme","schemeAsc","topSet","drop","burnout","burnStyle","pumpSecs","isoHold","amrap","burnSecs"].forEach(function(k){ delete p[k]; });
+  if(p.note) p.note = leanNote(p.note);
+  if(p.tag){
+    var t = p.tag.split(" · ").filter(function(x){ return !/pause|squeeze|hold|burn|challenge|drop|pulse|partial/i.test(x); }).join(" · ");
+    if(t) p.tag = t; else delete p.tag;
+  }
+}
+function leanGymDay(d){
+  if(!d || d._lean || d.home || d.bonus) return;
+  d._lean = 1;
+  var q = isQ(d.ver), all = [];
+  d.blocks.forEach(function(b){ b.items.forEach(function(p){ all.push({b:b, p:p}); }); });
+  all.forEach(function(x){ stripExtras(x.p); });
+  if(q){
+    var qi = 0;
+    d.blocks.forEach(function(b){ b.finisher = false; b.items.forEach(function(p){ if(!p.walkMins){ p.sets = qi === 0 ? 3 : 2; qi++; } }); });
+    return;
+  }
+  var kept = [], spec = LEAN[d.key];
+  if(spec){
+    spec.forEach(function(sp){
+      var f = all.filter(function(x){ return x.p.ex === sp[0] && kept.indexOf(x) < 0; })[0];
+      if(f){ f.p.sets = sp[1]; kept.push(f); }
+    });
+  }
+  if(kept.length < 5){
+    all.forEach(function(x){ if(kept.length < 5 && kept.indexOf(x) < 0 && !x.p.walkMins) kept.push(x); });
+    kept.forEach(function(x, i){ if(!spec) x.p.sets = i < 2 ? 3 : 2; });
+  }
+  d.lean = 1;
+  d.blocks = kept.map(function(x, i){
+    var p = x.p;
+    if(i === 0 || MAIN_LIFTS[p.ex]){ if(!p.tag) p.tag = "3s down"; }
+    if(p.hold){ p.hold = Math.min(p.hold, 45); }
+    else if(p.reps){ p.reps = p.each ? Math.min(p.reps, 10) : Math.min(p.reps, i === 0 ? Math.max(p.reps, 5) : 12); if(i > 0 && p.reps < 8) p.reps = 8; }
+    return {label:"Block " + (i + 1), rest: i === 0 ? 90 : 60, items:[p]};
+  });
+}
+ALLDAYS.forEach(function(d){
+  replaceBannedGymMoves(d);
+  if(d.home || d.bonus){ applyGymSetRule(d); applySessionSpice(d); applyFeelIt(d); }
+  else leanGymDay(d);
+});
 function weekDay(base, ver){
   ver = ver || weekVer();
   if(ver === "Q"){
@@ -2470,7 +2540,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 8, 2026 6:50 AM ET";
+var BUILD = "Dec 8, 2026 7:07 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -2622,7 +2692,7 @@ function rxText(p){
 function upNextHtml(d, steps, i){
   var n = steps[i + 1];
   if(!n) return '<div class="upnext"><div class="thumb ph"><div class="e">🏁</div></div><div class="um"><div class="uk">Up next</div><div class="un">Finish</div></div></div>';
-  if(n.type === "treadmill") return '<div class="upnext"><div class="thumb ph"><div class="e">🚶‍♀️</div></div><div class="um"><div class="uk">Up next</div><div class="un">Treadmill walk</div><div class="ud">10–20 min · your pace</div></div></div>';
+  if(n.type === "treadmill") return '<div class="upnext"><div class="thumb ph"><div class="e">🚶‍♀️</div></div><div class="um"><div class="uk">Up next</div><div class="un">Treadmill walk</div><div class="ud">10 min · your pace</div></div></div>';
   var ex = n.type === "warmup" ? n.w.ex : n.p.ex;
   return '<div class="upnext">' + (ex ? picHtml(ex, "thumb") : '<div class="thumb">🔥</div>') + '<div class="um"><div class="uk">Up next</div><div class="un">'+esc(n.type === "warmup" ? "Warm-up" : exName(n.p))+'</div><div class="ud">'+esc(n.type === "warmup" ? "" : rxText(n.p))+'</div></div></div>';
 }
@@ -2636,7 +2706,7 @@ function buildSteps(d){
       steps.push({type:"ex", p:effP(d.key, bi, i, p0), base:p0, block:b, bi:bi, idx:i, label:label});
     });
   });
-  if(!d.home) steps.push({type:"treadmill", p:{ex:"treadmill", walkMins:15, walkText:"10–20 min"}});
+  if(!d.home) steps.push({type:"treadmill", p:{ex:"treadmill", walkMins:15, walkText:"10 min"}});
   return steps;
 }
 
@@ -2710,9 +2780,9 @@ function logWalkMins(min){
 function treadmillCardHtml(opts){
   opts = opts || {};
   var logged = todayWalkMins();
-  return '<div class="section tread" id="treadBox"><div class="h"><b>Treadmill walk</b><span>10–20 min · your pace</span></div>' +
+  return '<div class="section tread" id="treadBox"><div class="h"><b>Treadmill walk</b><span>10 min · your pace</span></div>' +
     '<div class="row"><div class="thumb ph"><div class="e">🚶‍♀️</div></div><div style="flex:1;min-width:0"><div class="n">Treadmill walk</div>' +
-    '<div class="d">Your pace. A 10–20 minute incline walk is a great way to finish. It can count toward today’s walk goal.</div>' +
+    '<div class="d">Your pace. A 10-minute incline walk is a great way to finish. It can count toward today’s walk goal.</div>' +
     (logged ? '<div class="d">'+logged+' min already logged today.</div>' : '') + '</div></div>' +
     '<div class="twalk">' +
       '<button type="button" data-walklog="10">Log 10 min</button>' +
@@ -3019,7 +3089,7 @@ function sessionCardHtml(wd, opts){
     var p = m.x.p, g = m.g;
     var what, label;
     if(g.k === "spin"){ what = g.rounds + " rounds · " + g.on + "s all-out / " + g.off + "s easy"; label = "Spin finisher"; }
-    else if(g.k === "treadmill"){ what = "10–20 min · your pace"; label = "Treadmill walk"; }
+    else if(g.k === "treadmill"){ what = "10 min · your pace"; label = "Treadmill walk"; }
     else {
       var repsTxt = p.hold ? (p.hold + "s") : (p.scheme && p.scheme.length ? schemeLabel(p) : (p.reps != null ? p.reps : ""));
       what = g.rounds + " sets × " + repsTxt + (p.each && !p.scheme ? "/" + p.each : p.each && p.scheme ? " /" + p.each : "") + (g.challenge ? " + Challenge set (" + (g.burnSecs || 45) + "s)" : g.drop ? " + drop set" : g.amrap ? " · AMRAP" : g.burnSecs ? " · last set " + g.burnSecs + "s AMRAP" : "") + (p.wt ? " · " + p.wt : "");
@@ -3028,13 +3098,13 @@ function sessionCardHtml(wd, opts){
     }
     return '<button type="button" class="tmove'+(g.challenge ? " chal" : "")+'" data-peek="'+opts.peek+'|'+(opts._mi++)+'">'+picHtml(p.ex, "thumb")+'<div class="tm"><div class="tn">'+esc(g.k === "spin" ? "Spin bike" : exName(p))+'</div><div class="td">'+esc(label + " · " + what)+'</div></div><span class="tchev" aria-hidden="true">›</span></button>';
   }).join("");
-  if(!wd.home) list += '<div class="tmove"><div class="thumb ph"><div class="e">🚶‍♀️</div></div><div class="tm"><div class="tn">Treadmill walk</div><div class="td">10–20 min incline · your pace · counts toward today’s walk</div></div></div>';
+  if(!wd.home) list += '<div class="tmove"><div class="thumb ph"><div class="e">🚶‍♀️</div></div><div class="tm"><div class="tn">Treadmill walk</div><div class="td">10 min incline · your pace · counts toward today’s walk</div></div></div>';
   var poster = firstSessionPoster(lifts);
   var tag = wd.bonus ? 'Bonus · Sat '+md(dayDate("sat", viewMonday()))+' or Sun '+md(dayDate("sun", viewMonday())) : verLabel(wd.ver) + ' · ' + dayDateLabel(wd.gymBase || wd.base, viewMonday());
   return '<div class="tcard'+(wd.home ? ' home' : '')+(done ? ' done' : '')+'" id="'+opts.id+'">' +
     '<div class="thero'+(poster ? ' has-photo' : '')+'"'+(poster ? ' style="background-image:url('+poster+')"' : '')+'><div class="k">'+esc(tag)+(opts.today ? ' <span class="badge">TODAY</span>' : '')+(wd.bonus ? ' <span class="badge opt">OPTIONAL</span>' : '')+(done ? ' <span class="badge good">DONE ✓</span>' : '')+'</div>' +
     '<h2 class="ttitle">'+esc(wd.title)+'</h2><div class="tmeta">'+planMinutes(wd)+' min · '+esc(wd.focus || '')+'</div>' + (opts.hint ? '<div class="thint">'+esc(opts.hint)+'</div>' : '') +
-    '<div class="pills"><span class="pill">⏱ ~'+planMinutes(wd)+' min</span><span class="pill">'+lifts.length+' exercises</span>' + (wd.spin ? '<span class="pill">🚴 '+wd.spin.rounds+'× 20/40 spin</span>' : '') + (chalG ? '<span class="pill chalpills">🎯 Challenge set</span>' : '') + '<span class="pill">'+esc(wd.focus)+'</span></div></div>' +
+    '<div class="pills"><span class="pill">⏱ ~'+planMinutes(wd)+' min'+(wd.home ? '' : isQ(wd.ver) ? ' · walk optional' : ' incl. walk')+'</span><span class="pill">'+lifts.length+' exercises</span>' + (wd.spin ? '<span class="pill">🚴 '+wd.spin.rounds+'× 20/40 spin</span>' : '') + (chalG ? '<span class="pill chalpills">🎯 Challenge set</span>' : '') + '<span class="pill">'+esc(wd.focus)+'</span></div></div>' +
     '<button class="cta play" id="'+opts.playId+'">'+(done ? 'Do it again' : 'Start workout')+'</button>' +
     '<div class="tmoves">'+list+'</div>' +
     '<div class="tlinks"><button class="linkbtn" id="'+opts.detailId+'">Details &amp; swaps ›</button>' + (opts.shortId ? '<button class="linkbtn" id="'+opts.shortId+'">⚡ 15-min version</button>' : '') + '</div></div>';
@@ -3219,7 +3289,7 @@ function renderOverview(){
   var nEx = d.blocks.reduce(function(a,b){ return a + b.items.length; }, 0);
   var html = '<div class="topbar"><button class="iconbtn" id="home" aria-label="Back">‹</button><div></div><div style="width:44px"></div></div>' +
      (function(){ var poster = firstSessionPoster(sessionMoves(d)); return '<div class="hero'+(poster?' has-photo':'')+'"'+(poster?' style="background-image:url('+poster+')"':'')+'>'; })() + '<div class="k">'+workoutTag(d)+(doneThisWeek(d.base)?' · ✓ Done this week':'')+'</div><h1>'+d.title+'</h1><div class="tmeta">'+planMinutes(d)+' min · '+esc(d.focus||'')+'</div>' +
-    '<div class="pills"><span class="pill">⏱ ~'+planMinutes(d)+' min</span><span class="pill">'+nEx+' exercises</span><span class="pill">'+d.focus+'</span></div></div>' +
+    '<div class="pills"><span class="pill">⏱ ~'+planMinutes(d)+' min'+(d.home ? '' : isQ(d.ver) ? ' · walk optional' : ' incl. walk')+'</span><span class="pill">'+nEx+' exercises</span><span class="pill">'+d.focus+'</span></div></div>' +
     (d.bonus ? '<div class="tip bonus">⭐ Optional bonus day. It doesn’t change your Mon–Fri plan or weekly count.</div>' : verSwitchHtml(d)) +
     (d.home ? '<div class="tip">🏡 Afternoon burn circuit: 40s on / 15s off, a Burnout on the last round, a short Finisher, then a 4-round spin. Last round: 0–1 reps in the tank.</div>' : '<div class="tip">💡 Finish every set of a machine, then move on. Last set: go until you have 0–1 reps left in the tank.</div>') +
     (d.inspired ? '<p class="inspired">Workout inspired by <a href="'+esc(d.inspired.url)+'" target="_blank" rel="noopener">@'+esc(d.inspired.handle)+'</a></p>' : '');
@@ -4775,7 +4845,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.44 Weight entry";
+var APPVER = "6.45 Lean sessions";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -4853,9 +4923,9 @@ function liftGroup(m, opts){
   opts = opts || {};
   var q = opts.q, home = opts.home, isMain = !!opts.isMain, isFin = !!opts.isFin, lastFin = !!opts.lastFin;
   var pump = !q && lastFin && m.p.pumpSecs;
-  var asWritten = !!opts.asWritten;
-  var rounds = q ? Math.min(3, m.p.sets || 3) : pump ? 1 : home ? (isMain ? m.p.sets : (m.p.sets || 3)) : asWritten ? (m.p.sets || 3) : (isMain ? 4 : 3);
-  var rest = q ? 15 : asWritten ? (m.b.rest || 90) : isMain ? (m.b.rest || (home ? 60 : 90)) : pump ? 0 : 45;
+  var asWritten = !!opts.asWritten, lean = !!opts.lean;
+  var rounds = lean ? Math.max(1, Math.min(3, m.p.sets || 3)) : q ? Math.min(3, m.p.sets || 3) : pump ? 1 : home ? (isMain ? m.p.sets : (m.p.sets || 3)) : asWritten ? (m.p.sets || 3) : (isMain ? 4 : 3);
+  var rest = lean ? (isMain ? 90 : 60) : q ? 30 : asWritten ? (m.b.rest || 90) : isMain ? (m.b.rest || (home ? 60 : 90)) : pump ? 0 : 45;
   var g = {k: isMain ? "strength" : isFin ? "finisher" : "sets", title: isMain ? "Main lift" : isFin ? "Finisher" : exName(m.p), items:[m], rounds:rounds, rest:rest, fin:isFin?1:0, q:q?1:0, home:home?1:0};
   if(pump) g.pumpSecs = m.p.pumpSecs;
   return decorateGroup(g, m);
@@ -4889,7 +4959,7 @@ function circuitPlan(d){
     var rest = opener ? items.slice(1) : items.slice();
     var fins = rest.filter(function(m){ return m.b.finisher || m.p.pumpSecs; });
     var mids = rest.filter(function(m){ return fins.indexOf(m) < 0; });
-    if(opener) G.push(liftGroup(opener, {home:home, isMain:1, asWritten:!!d.asWritten}));
+    if(opener) G.push(liftGroup(opener, {home:home, isMain:1, asWritten:!!d.asWritten, lean:!!d.lean}));
     if(home){
       if(mids.length){
         var isolated = mids.filter(function(m){ return m.p.ex === "dbRdl" || m.p.noCircuit; });
@@ -4904,19 +4974,19 @@ function circuitPlan(d){
       fins.forEach(function(m){ G.push(liftGroup(m, {home:1, isFin:1, lastFin:1})); });
     } else {
       // Gym: never pair or alternate. Machines aren't next to each other — finish every set of one move, then walk to the next.
-      mids.forEach(function(m){ G.push(liftGroup(m, {home:0, asWritten:!!d.asWritten})); });
-      fins.forEach(function(m, fi){ G.push(liftGroup(m, {home:0, isFin:1, lastFin: fi === fins.length - 1, asWritten:!!d.asWritten})); });
+      mids.forEach(function(m){ G.push(liftGroup(m, {home:0, asWritten:!!d.asWritten, lean:!!d.lean})); });
+      fins.forEach(function(m, fi){ G.push(liftGroup(m, {home:0, isFin:1, lastFin: fi === fins.length - 1, asWritten:!!d.asWritten, lean:!!d.lean})); });
     }
   }
   if(d.spin) G.push({k:"spin", title:"Spin finisher", rounds:d.spin.rounds, on:d.spin.on, off:d.spin.off, rest:d.spin.off, items:[{p:{ex:"spinBike", sets:d.spin.rounds, spin:1}}]});
-  // Gym only: one treadmill walk after the lifts — not counted in the ~40 min lifting time. No stretch cool-down, now or in monthly refreshes.
-  if(!home) G.push({k:"treadmill", title:"Treadmill walk", mins:15, suggest:"10–20 min incline at your pace"});
+  // Gym only: one treadmill walk after the lifts — counted in the displayed minutes (10 min). No stretch cool-down, now or in monthly refreshes.
+  if(!home) G.push({k:"treadmill", title:"Treadmill walk", mins:15, suggest:"10 min incline at your pace"});
   G.forEach(function(g){ g.meta = groupMeta(g); });
   return G;
 }
 var HINGE = ["deadlift","trapBar","rdl","kbDeadlift","goodMorning","slRdl","backExt","dbRdl"];
 function groupMeta(g){
-  if(g.k === "treadmill") return "10–20 min · your pace · incline";
+  if(g.k === "treadmill") return "10 min · your pace · incline";
   if(g.k === "spin") return g.rounds + " rounds · " + g.on + "s all-out / " + g.off + "s easy";
   if(g.k === "circuit") return "🔥 " + g.rounds + " rounds · " + g.on + "s on / " + g.off + "s off · last round Burnout";
   if(!g.items) return "";
@@ -4998,14 +5068,14 @@ function pushBurnExtras(push, g, gi, it, r){
 function buildTimeline(d){
   var G = circuitPlan(d), S = [];
   var push = function(o){ S.push(o); };
-  var qPlan = isQ(d.ver), tsec = qPlan ? 15 : (d.home ? 15 : 30), csec = qPlan ? 10 : 15;
+  var qPlan = isQ(d.ver), tsec = qPlan ? 15 : (d.home ? 15 : d.lean ? 20 : 30), csec = qPlan ? 10 : 15;
   G.forEach(function(g, gi){
     if(g.k === "treadmill"){ /* no timed transition — she starts the walk when she's ready */ }
     else if(gi > 0 && g.k !== "cool" && G[gi-1].k !== "warm") push({k:"trans", g:g, gi:gi, secs:tsec, groupStart:1});
     else if(gi > 0 && G[gi-1].k === "warm") push({k:"trans", g:g, gi:gi, secs:tsec, groupStart:1});
     else if(g.k === "cool") push({k:"trans", g:g, gi:gi, secs:csec, groupStart:1});
     if(g.k === "treadmill"){
-      push({k:"treadmill", g:g, gi:gi, ex:"treadmill", secs:0, treadmill:1, p:{ex:"treadmill", walkMins:15, walkText:"10–20 min"}});
+      push({k:"treadmill", g:g, gi:gi, ex:"treadmill", secs:0, treadmill:1, p:{ex:"treadmill", walkMins:15, walkText:"10 min"}});
       return;
     }
     if(g.k === "warm" || g.k === "cool"){
@@ -5062,7 +5132,19 @@ function buildTimeline(d){
 }
 function tlSecs(S){ return S.reduce(function(a, s){ return a + (s.secs || 0); }, 0); }
 function liftSeg(s){ return s && s.k !== "treadmill" && !(s.g && (s.g.k === "treadmill" || s.g.k === "cool")); }
-function planMinutes(d){ return Math.round(tlSecs(buildTimeline(d).filter(liftSeg)) / 60); }
+// Honest real-gym estimate: timer seconds + walking to / setting up each machine (60s; 90s before the first lift, which includes a light warm-up set) + the 10-minute treadmill walk.
+var WALK_SECS = 600;
+function realSecs(d){
+  var S = buildTimeline(d), secs = tlSecs(S.filter(liftSeg)), groups = [], extra = 0;
+  S.forEach(function(s){ if(s.g && (s.g.k === "strength" || s.g.k === "sets" || s.g.k === "finisher") && groups.indexOf(s.g) < 0) groups.push(s.g); });
+  groups.forEach(function(g, i){
+    var tr = S.filter(function(s){ return s.k === "trans" && s.g === g; }).reduce(function(a, s){ return a + s.secs; }, 0);
+    extra += Math.max(0, (i === 0 ? 90 : 60) - tr);
+  });
+  return secs + extra + ((d.home || isQ(d.ver)) ? 0 : WALK_SECS);
+}
+function planMinutes(d){ return Math.round(realSecs(d) / 60); }
+try{ ALLDAYS.forEach(function(d){ d.mins = "~" + planMinutes(d) + " min"; }); }catch(e){}
 
 // ---- sound + voice (only when Sound cues is on) ----
 function beepsOn(){ return soundOn(); }
@@ -5216,7 +5298,7 @@ function planListHtml(d){
   return circuitPlan(d).map(function(g){
     var body, meta;
     if(g.k === "treadmill"){
-      meta = "10–20 min · your pace";
+      meta = "10 min · your pace";
       body = '<div class="pgn">Treadmill walk · incline, your pace. Counts toward today’s walk goal.</div>';
     } else if(g.k === "warm" || g.k === "cool"){
       meta = g.k === "warm" ? Math.round(g.list.reduce(function(a, w){ return a + w.s; }, 0)/60*2)/2 + " min" : (g.walk ? g.walk.p.walkMins + " min" : coolMins(g) + " min");
@@ -5239,11 +5321,11 @@ function planListHtml(d){
   }).join("");
 }
 function renderPlayReady(){
-  var d = ALLDAYS[state.day], mins = Math.round(tlSecs(PL.S)/60);
+  var d = ALLDAYS[state.day], mins = planMinutes(d);
   var nEx = d.blocks.reduce(function(a,b){ return a + b.items.length; }, 0);
   var html = '<div class="topbar"><button class="iconbtn" id="pback" aria-label="Back">‹</button><div class="ftitle">Press play</div><div style="width:44px"></div></div>' +
     '<div class="hero play"><div class="k">'+esc(workoutTag(d))+'</div><h1>'+esc(d.title)+'</h1>' +
-    '<div class="pills"><span class="pill">⏱ '+mins+' min</span><span class="pill">'+nEx+' exercises</span><span class="pill">Hands-free</span></div></div>' +
+    '<div class="pills"><span class="pill">⏱ ~'+mins+' min'+(d.home ? '' : isQ(d.ver) ? ' · walk optional' : ' incl. walk')+'</span><span class="pill">'+nEx+' exercises</span><span class="pill">Hands-free</span></div></div>' +
     '<p class="sub" style="margin:0 2px 10px">One tap and it runs the whole thing: warm-up, every lift and rests. Follow the video and the on-screen countdown. Gym days end with an optional treadmill walk, not a stretch cool-down. Your music keeps playing unless you turn Sound cues on.</p>' +
     '<div class="section plan">'+planListHtml(d)+'</div>' +
     togglesHtml() +
