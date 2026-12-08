@@ -240,9 +240,13 @@ h2{font-size:22px;margin:0;letter-spacing:-.3px}
 .wrow{display:flex;gap:10px;align-items:stretch}
 .wbtn{flex:0 0 68px;border-radius:16px;background:var(--accent-soft);color:#a8432b;font-weight:800;font-size:18px;min-height:56px}
 .wbtn:active{transform:scale(.95)}
-.win{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:2px solid var(--line);border-radius:16px;background:#fff;padding:0 10px}
+.win{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:2px solid var(--line);border-radius:16px;background:#161616;padding:0 10px}
 .win:focus-within{border-color:var(--accent2)}
-.win input{width:100%;max-width:110px;border:0;outline:none;background:transparent;font:inherit;font-size:28px;font-weight:800;text-align:right;color:var(--ink);padding:8px 0;-webkit-appearance:none;appearance:none}
+.win input{width:100%;max-width:110px;border:0;outline:none;background:transparent;font:inherit;font-size:28px;font-weight:800;text-align:right;color:#FAFAFA;-webkit-text-fill-color:#FAFAFA;caret-color:var(--accent);padding:8px 0;-webkit-appearance:none;appearance:none}
+.win input::placeholder{color:#8A8A8A;-webkit-text-fill-color:#8A8A8A;opacity:1}
+.win input::-webkit-inner-spin-button,.win input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+/* v6.44: the ± buttons were dark red (#a8432b) on a dark olive fill, hard to read on the dark theme */
+.wbtn{color:var(--accent);border:1px solid #3a4000}
 .win span{font-size:16px;font-weight:700;color:var(--muted)}
 .wlast{font-size:14px;color:var(--muted);margin-top:10px;font-weight:600}
 .wlast b{color:var(--ink)}
@@ -324,7 +328,7 @@ h2{font-size:22px;margin:0;letter-spacing:-.3px}
 .saved{color:var(--good);font-weight:700;font-size:14px;margin-left:8px}
 /* modal */
 body.noscroll{overflow:hidden}
-.modal{position:fixed;inset:0;z-index:30;background:rgba(43,29,24,.5);display:none;align-items:flex-end;justify-content:center}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(43,29,24,.5);display:none;align-items:flex-end;justify-content:center}
 .modal.show{display:flex}
 .mbox{width:100%;max-width:520px;background:var(--bg);border-radius:26px 26px 0 0;padding:16px 18px calc(env(safe-area-inset-bottom) + 18px);max-height:94vh;overflow:auto;-webkit-overflow-scrolling:touch;animation:up .22s ease}
 @keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
@@ -1765,19 +1769,21 @@ var VARIANTS = {
    {label:"Finisher", rest:20, finisher:true, items:[P("abduction",4,{reps:20, note:"Nonstop reps, pause at the end range."})]}
   ],
   C:[
-   {label:"Block 1", rest:90, items:[P("beltSquat",4,{reps:8, challenge:1, amrapSecs:45, challengeTarget:9, note:"December: add 10 lb from November. Belt around your hips, hold the handles. Sit your hips back and down, then stand tall and squeeze your glutes. Last set is your Challenge set: 45 seconds, beat 9 clean reps."})]},
-   {label:"Block 2", rest:75, items:[P("hackSquat",4,{reps:10, note:"Back flat on the pad. 3-sec lowering."})]},
-   {label:"Block 3", rest:75, items:[P("splitSquatMachine",3,{reps:10, each:"leg", note:"Same deadlift and split-squat machine. One foot forward. Drop straight down, push through the front heel."})]},
-   {label:"Block 4", rest:60, items:[P("legExt",4,{reps:12})]},
-   {label:"Block 5", rest:60, items:[P("abduction",4,{reps:20, note:"Nonstop reps, pause at the end range."})]},
-   {label:"Finisher", rest:20, finisher:true, items:[P("machineSumo",4,{reps:10, tag:"2-sec pause at the bottom", note:"Wide stance, toes out, sit deep. Pause 2 seconds at the bottom, then drive through your heels and squeeze your glutes at the top. Last set is a 1.5-rep burnout: all the way down, halfway up, down, then all the way up. If the machine is taken, swap to the deficit dumbbell sumo squat."})]}
+   // v6.44: Week C Monday was nearly the same as Week B Monday (5 of 6 moves shared: hack squat, belt squat, split squat machine, leg extension, hip abduction).
+   // New line-up shares no moves with Week B Monday, Week A Monday's squat machines, or Week C Wednesday / Friday.
+   {label:"Block 1", rest:90, items:[P("reverseLunge",4,{reps:8, each:"leg", challenge:1, amrapSecs:45, challengeTarget:9, note:"Dumbbells at your sides. Step back, lower the back knee toward the floor, lean your chest slightly forward, and drive up through the front heel to load the quads and glutes. Last set is your Challenge set: 45 seconds, beat 9 clean reps per leg."})]},
+   {label:"Block 2", rest:75, items:[P("legExt",3,{reps:12, tag:"2-sec squeeze at the top", note:"Squeeze 2 seconds at the top, lower with control."})]},
+   {label:"Block 3", rest:75, items:[P("smithSplitSquat",3,{reps:10, each:"leg", note:"Bar on your upper back, one foot forward. Drop straight down, push through the front heel. Do all reps on one leg, then switch."})]},
+   {label:"Block 4", rest:60, items:[P("lyingLegCurl",3,{reps:12, note:"Lie face down, pad above your heels, hips pressed into the bench. Curl up, squeeze, lower slowly."})]},
+   {label:"Block 5", rest:60, items:[P("goblet",3,{reps:12, tag:"3-sec lowering", note:"Hold a dumbbell at your chest, sit between your hips, knees track over toes. 3-sec lowering."})]},
+   {label:"Finisher", rest:20, finisher:true, items:[P("smithSumo",3,{reps:10, tag:"2-sec pause at the bottom", note:"Low bar on your traps, wide stance, toes out. Sit back and down, pause 2 seconds at the bottom, then drive up through your heels and squeeze your glutes."})]}
   ],
   Q:[{label:"Round 1", rest:30, items:[P("machineSumo",3,{reps:10}), P("reverseLunge",3,{reps:8, each:"leg"})]},
      {label:"Round 2", rest:20, items:[P("legPress",3,{reps:12}), P("abduction",3,{reps:20})]}],
   QB:[{label:"Round 1", rest:30, items:[P("hackSquat",3,{reps:8}), P("beltSquat",3,{reps:10})]},
       {label:"Round 2", rest:20, items:[P("splitSquatMachine",3,{reps:8, each:"leg"}), P("legExt",3,{reps:12})]}],
-  QC:[{label:"Round 1", rest:30, items:[P("beltSquat",3,{reps:10}), P("hackSquat",3,{reps:8})]},
-      {label:"Round 2", rest:20, items:[P("splitSquatMachine",3,{reps:8, each:"leg"}), P("abduction",3,{reps:20})]}]
+  QC:[{label:"Round 1", rest:30, items:[P("reverseLunge",3,{reps:8, each:"leg"}), P("smithSplitSquat",3,{reps:8, each:"leg"})]},
+      {label:"Round 2", rest:20, items:[P("legExt",3,{reps:12}), P("lyingLegCurl",3,{reps:12})]}]
  },
  tue:{
   B:[
@@ -2464,7 +2470,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 7, 2026 9:16 AM ET";
+var BUILD = "Dec 8, 2026 6:50 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -4208,7 +4214,7 @@ function weightHtml(p){
   var today = lifts(p.ex).filter(function(x){ return x.d === ymd(); })[0], prev = lastLift(p.ex, true);
   var val = today ? today.w : (prev ? prev.w : "");
   return '<div class="wcard"><div class="h"><span>Weight used (lbs)</span><span class="ok" id="wOk">'+(today ? 'Saved ✓' : '')+'</span></div>' +
-    '<div class="wrow"><button class="wbtn" data-wstep="-5" aria-label="Minus 5">−5</button><label class="win"><input id="wIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="'+val+'"><span>lbs</span></label><button class="wbtn" data-wstep="5" aria-label="Plus 5">+5</button></div>' +
+    '<div class="wrow"><button class="wbtn" data-wstep="-5" aria-label="Minus 5">−5</button><label class="win"><input id="wIn" type="number" inputmode="decimal" enterkeyhint="done" min="0" step="any" placeholder="0" value="'+val+'"><span>lbs</span></label><button class="wbtn" data-wstep="5" aria-label="Plus 5">+5</button></div>' +
     '<div class="wlast">'+(p.wt ? 'Suggested: <b>'+esc(p.wt)+'</b> from your 5, 10, 20, 30, 35 and 40 lb set.<br>' : '')+(prev ? 'Last time: <b>'+prev.w+' lbs × '+esc(prev.r)+'</b> · '+esc(niceDate(prev.d))+'<br>Finished every rep? Try <b>'+(Math.round((prev.w + 5)*10)/10)+' lbs</b> today.' : (p.wt ? 'Start with the suggested weight and adjust if you need to.' : 'First time: pick a weight where the last 2 reps are a real fight.'))+'</div></div>';
 }
 function commitWeight(p){
@@ -4221,8 +4227,10 @@ function bindWeight(p){
   app.querySelectorAll("[data-wstep]").forEach(function(b){ b.onclick = function(){
     var w = Math.max(0, (num(inp.value) || 0) + (+b.dataset.wstep)); inp.value = Math.round(w*10)/10; commitWeight(p);
   }; });
+  inp.addEventListener("input", function(){ commitWeight(p); });
   inp.addEventListener("change", function(){ commitWeight(p); });
   inp.addEventListener("blur", function(){ commitWeight(p); });
+  inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); commitWeight(p); try{ inp.blur(); }catch(x){} } });
 }
 
 // =================== BODY WEIGHT ===================
@@ -4261,7 +4269,7 @@ function openBodyWeight(){
   var val = today ? today.w : (last ? last.w : "");
   var html = mhead("My weight") +
     '<div class="wcard"><div class="h"><span>Today’s weight (lbs)</span><span class="ok">'+(today ? 'Logged today ✓' : '')+'</span></div>' +
-    '<div class="wrow"><button class="wbtn" data-bstep="-0.5">−½</button><label class="win"><input id="bwIn" type="number" inputmode="decimal" min="50" max="400" step="any" value="'+val+'"><span>lbs</span></label><button class="wbtn" data-bstep="0.5">+½</button></div>' +
+    '<div class="wrow"><button class="wbtn" data-bstep="-0.5">−½</button><label class="win"><input id="bwIn" type="number" inputmode="decimal" enterkeyhint="done" min="50" max="400" step="any" value="'+val+'"><span>lbs</span></label><button class="wbtn" data-bstep="0.5">+½</button></div>' +
     '<button class="cta" id="bwSave" style="margin-top:12px">'+(today ? 'Update today' : 'Save today’s weight')+'</button></div>' +
     '<div class="notice">⚖️ Weight can swing 2–4 lbs day to day (water, salt, sleep, cycle). Weigh in the morning before eating and watch the trend, not one day. Building muscle while getting leaner can keep the scale steady even while you change shape.</div>';
   if(l.length) html += '<div class="chart">'+spark(l, 340, 150, true)+'</div>';
@@ -4280,11 +4288,50 @@ function openBodyWeight(){
     var cur = bwList().filter(function(x){ return x.d !== t; }); cur.push({d: t, w: Math.round(w*10)/10}); save("mw_bw", cur);
     refreshAfterBody(); toast("Saved " + fmtLbs(w) + " lbs");
   };
+  // v6.44: the iPhone "Done" key / leaving the box also saves today’s body weight (same 50–400 lb check as the button).
+  var bwCommit = function(){
+    var w = num(inp.value); if(!(w >= 50 && w <= 400)) return;
+    w = Math.round(w*10)/10;
+    var had = bwList().filter(function(x){ return x.d === t; })[0];
+    if(had && Math.round(had.w*10)/10 === w) return;
+    var cur = bwList().filter(function(x){ return x.d !== t; }); cur.push({d: t, w: w}); save("mw_bw", cur);
+    // Do not touch the Save button or rebuild the sheet here: on iPhone this runs between the finger going down
+    // and up on "Save today’s weight", and changing that button would swallow its click.
+    var okEl = modal.querySelector(".wcard .h .ok"); if(okEl) okEl.textContent = "Logged today ✓";
+    refreshBodyHistory();
+    refreshBodyCard();
+    toast("Saved " + fmtLbs(w) + " lbs");
+  };
+  inp.addEventListener("change", bwCommit);
+  inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); bwCommit(); try{ inp.blur(); }catch(x){} } });
+  bindBwDelete();
+}
+function bindBwDelete(){
   modal.querySelectorAll("[data-bwdel]").forEach(function(b){ b.onclick = function(){
     var d = b.dataset.bwdel, all = bwList(), gone = all.filter(function(x){ return x.d === d; })[0];
     save("mw_bw", all.filter(function(x){ return x.d !== d; })); refreshAfterBody();
     if(gone) toast("Deleted " + fmtLbs(gone.w) + " lbs", "Undo", function(){ var c = bwList(); c.push(gone); save("mw_bw", c); refreshAfterBody(); });
   }; });
+}
+function refreshBodyHistory(){
+  var sec = modal.querySelector(".section"); if(!sec || !modal.classList.contains("show")) return;
+  var l = bwList();
+  var h = '<div class="h"><b>History</b><span>'+l.length+' entr'+(l.length === 1 ? 'y' : 'ies')+'</span></div>';
+  if(!l.length) h += '<div class="empty">No entries yet.</div>';
+  l.slice().reverse().forEach(function(x, i, arr){
+    var prev = arr[i+1];
+    h += '<div class="bwrow"><div class="bwd">'+esc(niceDate(x.d))+'</div><div class="bww">'+fmtLbs(x.w)+' lbs</div><div class="bwc">'+(prev ? chg(x.w - prev.w) : 'start')+'</div><button class="del" data-bwdel="'+x.d+'" aria-label="Delete">✕</button></div>';
+  });
+  sec.innerHTML = h;
+  var chart = modal.querySelector(".chart");
+  if(chart && l.length) chart.innerHTML = spark(l, 340, 150, true);
+  bindBwDelete();
+}
+function refreshBodyCard(){
+  var card = document.getElementById("bodyw"); if(!card) return;
+  var tmp = document.createElement("div"); tmp.innerHTML = bodyCardHtml();
+  var fresh = tmp.firstChild; card.replaceWith(fresh);
+  fresh.onclick = openBodyWeight;
 }
 function refreshAfterBody(){
   var y = window.scrollY; closeModal();
@@ -4728,7 +4775,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.43 Dec 7 meals";
+var APPVER = "6.44 Weight entry";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -5408,7 +5455,9 @@ function plSegRender(){
   }
   // keep the looping demo playing if the move didn't change (rest → same move, or next set)
   var dk = (x.ex || "") + "|" + (x.wu || "");
-  var act = document.activeElement; if(act && act.id === "wIn") act.blur();
+  // v6.44: commit the typed weight before this re-render rebuilds the box (replacing a focused input does not always fire blur on iPhone).
+  var act = document.activeElement;
+  if(act && act.id === "wIn"){ try{ act.dispatchEvent(new Event("change")); }catch(e){} act.blur(); }
   if(dk !== PL.demoKey){ PL.demoKey = dk; document.getElementById("pdemo").innerHTML = plDemo(x); bindDemo(); document.getElementById("pclose").onclick = plClose; }
   var g = s.g, grp = g.title + (s.rounds && g.k !== "warm" && g.k !== "cool" ? " · Set " + (s.k === "rest" ? Math.min(s.rounds, s.round + 1) : s.round) + " of " + s.rounds : "");
   if(s.k === "ready") grp = "Starting with: " + g.title;
