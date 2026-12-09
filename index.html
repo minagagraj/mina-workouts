@@ -949,6 +949,14 @@ var IG_DEMOS = {
     "url": "https://www.instagram.com/reel/Cw8AtwCOGmF/",
     "handle": "austincurrent_"
   },
+  "Dumbbell curtsy lunge": {
+    "url": "https://www.instagram.com/reel/DOjOUjHCHvS/",
+    "handle": "kimia_fit_gym"
+  },
+  "Single-leg hip thrust": {
+    "url": "https://www.instagram.com/reel/DFE-R9YRp-u/",
+    "handle": "sporathletica"
+  },
   "Bulgarian split squat": {
     "url": "https://www.instagram.com/reel/C0SJlQEAHRw/",
     "handle": "squat_university"
@@ -1310,7 +1318,9 @@ var EX = {
 var EX2 = {
   smithHipThrust:{name:"Smith machine hip thrust", video:V("s3N-i46gR8o"), icon:"🍑", cue:"Bar padded across your hips, upper back on the bench. Drive hips up, squeeze glutes 1 sec at the top."},
   slGluteBridge:{name:"Single-leg glute bridge", video:V("_K_di6h2-Wg"), uni:"leg", icon:"🍑", cue:"One foot planted, other leg up. Push through the heel and keep hips level."},
-  reverseLunge:{name:"Reverse lunge", video:V("sjlsISvHyZs"), uni:"leg", icon:"🦵", cue:"Dumbbells at your sides. Step back, lower the back knee toward the floor, push up through the front heel."},
+  reverseLunge:{name:"Reverse lunge", video:V("sjlsISvHyZs"), uni:"leg", icon:"🦵", cue:"Dumbbells at your sides. Step back, lower the back knee toward the floor, push up through the front heel. Lean slightly forward for more glute."},
+  curtsyLunge:{name:"Dumbbell curtsy lunge", uni:"leg", icon:"🦵", cue:"Dumbbells at your sides, start light. Step one foot back and across behind the other leg, like a curtsy, and lower. Keep your spine from twisting: hips and shoulders stay square to the front. Push up through the front heel."},
+  slHipThrust:{name:"Single-leg hip thrust", uni:"leg", icon:"🍑", cue:"Upper back on a bench, a dumbbell on your hips. One foot planted, the other leg lifted. Drive through the planted heel and lift your hips until your body is straight from shoulders to knee. Squeeze and hold 1–2s at the top, then lower with control. Do all reps on one leg, then switch."},
   stepUp:{name:"Step-ups", video:V("7AtIjR-QqVA"), uni:"leg", icon:"🪜", cue:"Knee-height box or bench. Push through the top foot to stand up. Lower slowly, don't jump off the back leg."},
   splitSquat:{name:"Split squat", video:V("m8mQ_92_Ylg"), uni:"leg", icon:"🦵", cue:"Both feet on the floor in a long stance. Drop straight down, then push up through the front foot."},
   slRdl:{name:"Single-leg RDL", video:V("84hrdsHgDuQ"), uni:"leg", icon:"🏋️", cue:"Light dumbbell, soft standing knee. Hinge forward as the back leg lifts, hips square. Hold something for balance if needed."},
@@ -1626,6 +1636,11 @@ function addSwaps(ex, alts){
 }
 addSwaps("standingHipThrust", ["dbHipThrust"]);
 addSwaps("bss", ["splitSquatMachine","smithSplitSquat"]);
+addSwaps("curtsyLunge", ["reverseLunge","splitSquat","bss"]);
+addSwaps("reverseLunge", ["curtsyLunge"]);
+addSwaps("slHipThrust", ["slGluteBridge","hipThrustMachine","standingHipThrust","dbHipThrust"]);
+addSwaps("hipThrustMachine", ["slHipThrust"]);
+addSwaps("standingHipThrust", ["slHipThrust"]);
 addSwaps("slRdl", ["smithRdl","deadliftMachine"]);
 function machineDbSwapOk(ex){
   if(!ex || !EX[ex] || EX[ex].carry || isCableLike(ex) || isAbMachine(ex) || gymForbidden(ex)) return false;
@@ -1709,7 +1724,7 @@ var DAYS = [
    {label:"Block 1", rest:90, items:[P("machineSumo",5,{reps:8, scheme:[10,8,6,6], challenge:1, amrapSecs:45, challengeTarget:9, note:"December: heavier — add 5–10 lb from November, so the top set is a hard 6. Wide stance, toes out, sit deep. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 9 clean reps. If the machine is taken, swap to the deficit dumbbell sumo squat."})]},
    {label:"Block 2", rest:75, items:[P("reverseLunge",3,{reps:10, each:"leg", note:"December variation: dumbbells at your sides. Step back, lower the back knee toward the floor, lean your chest slightly forward, and drive up through the front heel to load the glute."})]},
    {label:"Block 3", rest:75, items:[P("legPress",4,{reps:12, note:"Feet mid-platform, shoulder-width. 3-sec lowering."})]},
-   {label:"Block 4", rest:60, items:[P("hackSquat",4,{reps:10, note:"December: add 5 lb if last month's reps all felt clean. Back flat on the pad. 3-sec lowering."})]},
+   {label:"Block 4", rest:60, items:[P("slHipThrust",4,{reps:10, each:"leg", note:"Upper back on a bench, a dumbbell on your hips. One foot planted, the other leg lifted. Drive through the planted heel and lift your hips. Squeeze and hold 1–2s at the top. Do all reps on one leg, then switch."})]},
    {label:"Block 5", rest:60, items:[P("legExt",4,{reps:12, tag:"2-sec squeeze at the top", note:"Squeeze 2 seconds at the top, lower with control."})]},
    {label:"Finisher", rest:20, finisher:true, items:[P("abduction",4,{reps:25, note:"Nonstop reps, pause at the end range."})]}
   ]},
@@ -1730,7 +1745,7 @@ var DAYS = [
   blocks:[
    {label:"Block 1", rest:75, items:[P("standingHipThrust",3,{reps:10, scheme:[20,15,10], schemeAsc:1, note:"3 sets of 20, 15, then 10, adding weight each set. Feet flat on the platform, pad across your hips. Drive your hips forward to stand tall and squeeze your glutes at the top."})]},
    {label:"Block 2", rest:75, items:[P("hipThrustMachine",3,{reps:10, challenge:1, amrapSecs:45, challengeTarget:10, note:"Back on the pad, belt or pad across your hips, feet flat. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 10 clean reps. If this machine is taken, swap to a barbell hip thrust."})]},
-   {label:"Block 3", rest:75, items:[P("bss",3,{reps:12, each:"leg", note:"Rack-supported: hold the rack or a post for balance, dumbbells in your hands or at your sides. Rear foot on a bench, lean slightly forward to load the glute. Do all 12 reps on one leg, then switch."})]},
+   {label:"Block 3", rest:75, items:[P("curtsyLunge",3,{reps:10, each:"leg", note:"Dumbbells at your sides, start light. Step one foot back and across behind the other, like a curtsy, and lower. Keep your spine from twisting: hips and shoulders stay square to the front. Push up through the front heel. Do all reps on one leg, then switch."})]},
    {label:"Block 4", rest:75, items:[P("abduction",3,{reps:15, note:"Sit tall, pads on the outside of your knees. Push your knees out, pause, then return with control. Don't use momentum."})]},
    {label:"Block 5", rest:60, items:[P("slRdl",3,{reps:20, each:"leg", note:"Bench-supported: hold a bench or rack for balance, a dumbbell in the working-side hand (or both). Soft standing knee, hinge forward, hips square. Feel the hamstring stretch, then stand tall and squeeze your glute. Do all 20 reps on one leg, then switch."})]},
    {label:"Block 6", rest:75, items:[P("backExt",3,{reps:15, tag:"glute-biased", note:"Glute-biased: round your upper back, toes turned out, pad at your hip crease. Hinge down, then squeeze your glutes hard at the top. Hold a plate at your chest if you want it harder."})]}
@@ -1763,7 +1778,7 @@ var VARIANTS = {
   B:[
    {label:"Block 1", rest:90, items:[P("hackSquat",4,{reps:8, challenge:1, amrapSecs:45, challengeTarget:9, note:"December: add 5–10 lb from November. 3-sec lowering. Last 2 reps should be a real fight. Last set is your Challenge set: 45 seconds, beat 9 clean reps."})]},
    {label:"Block 2", rest:75, items:[P("beltSquat",4,{reps:10, note:"Belt around your hips, hold the handles. Sit your hips back and down, then stand tall and squeeze your glutes."})]},
-   {label:"Block 3", rest:75, items:[P("splitSquatMachine",3,{reps:10, each:"leg", note:"Same deadlift and split-squat machine. One foot forward. Drop straight down, push through the front heel."})]},
+   {label:"Block 3", rest:75, items:[P("curtsyLunge",3,{reps:10, each:"leg", note:"Dumbbells at your sides, start light. Step one foot back and across behind the other, like a curtsy, and lower. Keep your spine from twisting: hips and shoulders stay square to the front. Push up through the front heel. Do all reps on one leg, then switch."})]},
    {label:"Block 4", rest:60, items:[P("legPress",4,{reps:12, tag:"2-sec pause at the bottom", note:"Feet mid-platform, shoulder-width. 3-sec lowering, 2-second pause at the bottom."})]},
    {label:"Block 5", rest:60, items:[P("legExt",4,{reps:12})]},
    {label:"Finisher", rest:20, finisher:true, items:[P("abduction",4,{reps:20, note:"Nonstop reps, pause at the end range."})]}
@@ -1821,7 +1836,7 @@ var VARIANTS = {
   C:[
    {label:"Block 1", rest:75, items:[P("hipThrustMachine",4,{reps:12, challenge:1, amrapSecs:45, challengeTarget:12, note:"4 sets of 12. Back on the pad, belt or pad across your hips, feet flat. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 12 clean reps."})]},
    {label:"Block 2", rest:60, items:[P("legPress",3,{reps:12, note:"Feet high and wide on the platform so you feel your glutes. Lower with control, then press through your heels."})]},
-   {label:"Block 3", rest:60, items:[P("stepUp",3,{reps:10, each:"leg", note:"Dumbbells in your hands, knee-height box or bench. Push through the top foot to stand up. Lower slowly. Do all 10 on one leg, then switch."})]},
+   {label:"Block 3", rest:60, items:[P("slHipThrust",3,{reps:10, each:"leg", note:"Upper back on a bench, a dumbbell on your hips. One foot planted, the other leg lifted. Drive through the planted heel and lift your hips. Squeeze and hold 1–2s at the top. Do all reps on one leg, then switch."})]},
    {label:"Block 4", rest:60, items:[P("hipExtMachine",3,{reps:15, note:"Stand tall, pad behind your working thigh. Drive that leg back by squeezing your glute, then return with control. Don't arch your lower back. Switch sides halfway. If this machine is taken, swap to the 45-degree back extension."})]},
    {label:"Block 5", rest:45, items:[P("abduction",3,{reps:20, tag:"lean forward", note:"Lean slightly forward to bias your glutes. Pads on the outside of your knees. Push your knees out, pause, then return with control."})]},
    {label:"Block 6", rest:60, items:[P("slRdl",3,{reps:12, each:"leg", note:"Bench-supported, a dumbbell in the working-side hand. Soft standing knee, hinge forward, hips square. Feel the hamstring stretch, then stand tall and squeeze your glute. Do all 12 on one leg, then switch."})]}
@@ -1866,7 +1881,7 @@ var VARIANTS = {
    {label:"Block 2", rest:75, items:[P("machineSumo",4,{reps:10, tag:"3-sec lowering", note:"Wide stance, toes out, sit deep. Lower in 3 seconds, then drive through your heels and squeeze your glutes at the top. Last set is a 1.5-rep burnout: all the way down, halfway up, down, then all the way up."})]},
    {label:"Block 3", rest:60, items:[P("pullup",4,{reps:8, note:"Use a little less assistance than last time."})]},
    {label:"Block 4", rest:60, items:[P("machineLateral",4,{reps:12, note:"Pads on the outside of your arms. Raise to shoulder height, pause, lower with control."})]},
-   {label:"Block 5", rest:60, items:[P("legCurl",4,{reps:12, note:"Seated leg curl. Squeeze at the bottom, return slowly."})]},
+   {label:"Block 5", rest:60, items:[P("slHipThrust",4,{reps:10, each:"leg", note:"Upper back on a bench, a dumbbell on your hips. One foot planted, the other leg lifted. Drive through the planted heel and lift your hips. Squeeze and hold 1–2s at the top. Do all reps on one leg, then switch."})]},
    {label:"Finisher", rest:20, finisher:true, items:[P("plank",4,{hold:60})]}
   ],
   C:[
@@ -1875,7 +1890,7 @@ var VARIANTS = {
    {label:"Block 3", rest:60, items:[P("inclineMachine",4,{reps:10, note:"Handles at your upper chest. 3-sec lowering."})]},
    {label:"Block 4", rest:60, items:[P("pullup",4,{reps:8, note:"Use a little less assistance than last time."})]},
    {label:"Block 5", rest:60, items:[P("legCurl",4,{reps:12, note:"Seated leg curl. Squeeze at the bottom, return slowly."})]},
-   {label:"Finisher", rest:20, finisher:true, items:[P("adductor",4,{reps:15, note:"Pads on the insides of your knees. Squeeze your thighs together."})]}
+   {label:"Finisher", rest:20, finisher:true, items:[P("curtsyLunge",4,{reps:10, each:"leg", note:"Dumbbells at your sides, start light. Step one foot back and across behind the other, like a curtsy, and lower. Keep your spine from twisting: hips and shoulders stay square to the front. Push up through the front heel. Do all reps on one leg, then switch."})]}
   ],
   Q:[{label:"Round 1", rest:30, items:[P("deadliftMachine",3,{reps:8}), P("beltSquat",3,{reps:10})]},
      {label:"Round 2", rest:20, items:[P("pullup",3,{reps:8}), P("adductor",3,{reps:15})]}],
@@ -2205,7 +2220,7 @@ var FEEL = {
   dbBentRow:"mid-back, not the arms", dbShoulderPress:"shoulders, don't arch your low back", dbFrontOh:"shoulders, ribs down",
   bandDbHipThrust:"glutes, not low back", bandQuadKick:"glute, not low back", bandSideKick:"glute medius, don't lean",
   bandLateral:"side shoulders", bandUprightRow:"shoulders, not the neck", bandFrontRaise:"front shoulders, no swing",
-  goblet:"quads and glutes, chest up", splitSquat:"front-leg quads and glute", reverseLunge:"front-leg glute and quad", bss:"front-leg glute and quad, stay rack-supported", slRdl:"hamstrings and glutes, hips square, not low back",
+  goblet:"quads and glutes, chest up", splitSquat:"front-leg quads and glute", reverseLunge:"front-leg glute and quad", curtsyLunge:"side glute (glute medius), hips square", slHipThrust:"glute max, squeeze at the top", bss:"front-leg glute and quad, stay rack-supported", slRdl:"hamstrings and glutes, hips square, not low back",
   slGluteBridge:"working glute, hips level", donkeyKick:"glute, not low back", bridge:"glutes, not low back",
   dbBench:"chest, shoulder blades back", dbOverheadExt:"triceps, elbows stay in", dbCurl:"biceps, no swinging", hammerCurl:"biceps and forearms, no swing",
   inclinePushup:"chest, body in a straight line", pushup:"chest, body tight", benchDip:"triceps, stop if shoulders pinch",
@@ -2302,7 +2317,7 @@ function isGluteLeg(ex){
   if(/row|pulldown|pull-up|pullup|press|chest|shoulder|tricep|bicep|curl|crunch|plank|deadbug|bird|dip/.test(n) && !/leg curl|leg press|leg ext|hack|belt|sumo|hip|glute|squat|lunge|deadlift|rdl|abduct|adduct|kick/.test(n)) return false;
   return /squat|lunge|leg press|leg ext|leg curl|hack|belt|deadlift|rdl|glute|hip thrust|hip ext|abduct|adduct|kick|bridge|hinge/.test(n);
 }
-var GLUTE_LEG = {beltSquat:1,hackSquat:1,legPress:1,machineSumo:1,splitSquatMachine:1,smithSplitSquat:1,deadliftMachine:1,smithRdl:1,smithDeadlift:1,standingHipThrust:1,hipThrustMachine:1,hipExtMachine:1,kickMachine:1,abduction:1,adductor:1,legExt:1,legCurl:1,lyingLegCurl:1,backExt:1,dbRdl:1,sumoSquat:1,heelFrontSquat:1,goblet:1,splitSquat:1,reverseLunge:1,slGluteBridge:1,bridge:1,donkeyKick:1,bandQuadKick:1,bandSideKick:1,bandDbHipThrust:1,dbHipThrust:1,deficitSumo:1,lunge:1,bss:1};
+var GLUTE_LEG = {curtsyLunge:1,slHipThrust:1,beltSquat:1,hackSquat:1,legPress:1,machineSumo:1,splitSquatMachine:1,smithSplitSquat:1,deadliftMachine:1,smithRdl:1,smithDeadlift:1,standingHipThrust:1,hipThrustMachine:1,hipExtMachine:1,kickMachine:1,abduction:1,adductor:1,legExt:1,legCurl:1,lyingLegCurl:1,backExt:1,dbRdl:1,sumoSquat:1,heelFrontSquat:1,goblet:1,splitSquat:1,reverseLunge:1,slGluteBridge:1,bridge:1,donkeyKick:1,bandQuadKick:1,bandSideKick:1,bandDbHipThrust:1,dbHipThrust:1,deficitSumo:1,lunge:1,bss:1};
 function burnLabel(p){
   if(!p || !p.burnout) return "";
   if(p.burnStyle === "restPause") return "last set Burnout (rest-pause +5 after 10s)";
@@ -2455,7 +2470,8 @@ var DAY_MEAL_OVERRIDES = {
   "2026-12-08": {
     b: {t:"2 eggs + ½ cup egg whites, 1 slice toast, ½ banana", cal:330, p:29},
     l: {t:"Turkey wrap", cal:330, p:28},
-    s2: {t:"Tuna with cucumber", cal:130, p:28}
+    s2: {t:"Tuna with cucumber", cal:130, p:28},
+    d: {t:"1 breaded chicken fillet + big salad with 2 tbsp light dressing", cal:315, p:23}
   }
 };
 function mealTotals(meals){
@@ -2521,7 +2537,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 8, 2026 8:26 AM ET";
+var BUILD = "Dec 8, 2026 8:01 PM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -4836,7 +4852,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.47 Dec 8 meals";
+var APPVER = "6.48 Curtsy + single-leg hip thrust";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
