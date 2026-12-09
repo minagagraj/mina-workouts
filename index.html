@@ -2368,6 +2368,8 @@ function leanGymDay(d){
     return {label:"Block " + (i + 1), rest: i === 0 ? 90 : 60, items:[p]};
   });
 }
+var GYM_SET_DAYS = {};
+ALLDAYS.forEach(function(d){ if(!d.home && !d.bonus) GYM_SET_DAYS[d.key] = 1; });
 ALLDAYS.forEach(function(d){
   replaceBannedGymMoves(d);
   if(d.home || d.bonus){ applyGymSetRule(d); applySessionSpice(d); applyFeelIt(d); }
@@ -2537,7 +2539,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 8, 2026 8:01 PM ET";
+var BUILD = "Dec 8, 2026 8:31 PM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -3315,7 +3317,7 @@ function renderOverview(){
         return;
       }
       var lw = showWeight(p) ? lastLift(p.ex) : null;
-      var secs = g.pumpSecs ? g.pumpSecs : ((g.k === "finisher") ? workSecs(p, 1, g.q) : setSecs(p));
+      var secs = g.pumpSecs ? g.pumpSecs : ((g.k === "finisher") ? workSecs(p, 1, g.q) : gymSetSecs(d.key, setSecs(p)));
       var what = g.pumpSecs ? (g.pumpSecs + 's pump') : (p.hold ? p.hold + ' sec hold' + (p.each ? ' / ' + p.each : '') : (d.asWritten && p.scheme && p.scheme.length ? schemeLabel(p) : 'aim ' + p.reps + ' reps') + (p.each ? ' / ' + p.each : ''));
       var badges = (g.burnout ? ' <span class="badge-burn">Burnout</span>' : '') + (g.pumpSecs ? ' <span class="badge-fin">Finisher</span>' : '');
       var bits = (g.pumpSecs ? (g.pumpSecs + 's pump') : (g.rounds + ' sets · ' + secs + 's · ' + what));
@@ -4852,7 +4854,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.48 Curtsy + single-leg hip thrust";
+var APPVER = "6.49 40-sec sets";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -4907,6 +4909,11 @@ function schemeLabel(p){
   if(p.topSet) return s + " · top set " + p.topSet + " + back-off";
   return s + " pyramid";
 }
+// v6.49: in the scheduled gym workouts (incl. 15-min versions) a set whose work timer was 60 s now runs 40 s, on every set.
+// Applied to the work timer only; rests (90 s main lift / 60 s elsewhere) are unchanged. Swapped-in moves go through the same path.
+var GYM_SET_SECS_FROM = 60, GYM_SET_SECS_TO = 40;
+function gymSetDay(dk){ return !!GYM_SET_DAYS[dk]; }
+function gymSetSecs(dk, secs){ return (secs === GYM_SET_SECS_FROM && gymSetDay(dk)) ? GYM_SET_SECS_TO : secs; }
 function setSecs(p, round){
   if(p.hold) return p.hold * (p.each ? 2 : 1);
   var s = Math.max(45, Math.min((p.reps || 0) >= 12 ? 70 : 60, r5((setReps(p, round) || p.reps || 8) * 4 + 10)));
@@ -5119,6 +5126,7 @@ function buildTimeline(d){
         var secs = work(it.p, r) + (last && g.amrap && !g.burnSecs ? 15 : 0);
         if(g.pumpSecs) secs = g.pumpSecs;
         else if(last && g.burnSecs) secs = g.burnSecs;
+        secs = gymSetSecs(d.key, secs);
         push({k:"work", g:g, gi:gi, it:it, p:it.p, ex:it.p.ex, secs:secs, half:!!it.p.each, round:r, rounds:g.rounds, amrap:last && g.amrap, burn:last && g.burnSecs, chal:last && g.challenge, burnStyle:it.p.burnStyle});
         if(last) pushBurnExtras(push, g, gi, it, r);
         if(r < g.rounds) push({k:"rest", g:g, gi:gi, secs:g.rest, round:r, rounds:g.rounds, setRest:1});
@@ -5128,7 +5136,7 @@ function buildTimeline(d){
     // fallback: one move at a time, all sets, then the next
     g.items.forEach(function(it){
       for(var r = 1; r <= g.rounds; r++){
-        push({k:"work", g:g, gi:gi, it:it, p:it.p, ex:it.p.ex, secs:setSecs(it.p), half:!!it.p.each, round:r, rounds:g.rounds});
+        push({k:"work", g:g, gi:gi, it:it, p:it.p, ex:it.p.ex, secs:gymSetSecs(d.key, setSecs(it.p)), half:!!it.p.each, round:r, rounds:g.rounds});
         if(r < g.rounds) push({k:"rest", g:g, gi:gi, secs:g.rest, round:r, rounds:g.rounds, setRest:1});
       }
     });
