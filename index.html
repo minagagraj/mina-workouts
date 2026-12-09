@@ -150,8 +150,13 @@ h2{font-size:22px;margin:0;letter-spacing:-.3px}
 .nav .next{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(232,102,74,.35)}
 .nav .next.ready{background:var(--good);box-shadow:0 8px 20px rgba(63,166,107,.35)}
 /* rest sheet */
-.sheet{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 86px);z-index:20;transform:translateY(calc(100% + 120px));opacity:0;transition:transform .28s ease,opacity .2s;padding:0 12px;pointer-events:none}
+.sheet{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:20;transform:translateY(calc(100% + 120px));opacity:0;transition:transform .28s ease,opacity .2s;padding:0 12px;pointer-events:none}
 .sheet.show{transform:none;opacity:1;pointer-events:auto}
+.sheet .sheetnx{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 2px}
+.sheet .sheetnx[hidden]{display:none}
+.sheet .sheetnx .thumb{width:52px;height:52px;border-radius:12px;overflow:hidden;flex:0 0 52px}
+.sheet .sheetnx .thumb img{width:100%;height:100%;object-fit:cover}
+.sheet .sheetnx .nxn{font-weight:800;font-size:17px;text-align:left}
 .sheet .in{max-width:500px;margin:0 auto;background:#2b1d18;color:#fff;border-radius:24px;padding:16px 18px;box-shadow:0 -6px 30px rgba(0,0,0,.25);text-align:center}
 .sheet .l{font-size:13px;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.8px}
 .sheet .t{font-size:56px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1px;margin:4px 0}
@@ -847,6 +852,7 @@ h1,h2,.ftitle{font-weight:800;letter-spacing:.01em;line-height:1.05}
 <div id="goBig" aria-hidden="true"></div>
 <div class="sheet" id="sheet"><div class="in">
   <div class="l" id="sheetLabel">Rest</div>
+  <div class="sheetnx" id="sheetNext" hidden></div>
   <div class="t" id="sheetTime">0:00</div>
   <div class="bar"><i id="sheetBar"></i></div>
   <div class="btns"><button id="plus15">+15 sec</button><button class="skip" id="skipRest">Skip</button></div>
@@ -2539,7 +2545,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 8, 2026 8:31 PM ET";
+var BUILD = "Dec 9, 2026 6:34 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -3381,7 +3387,7 @@ function renderStep(){
     var main = p.walkMins ? p.walkText : (p.hold ? p.hold + " sec" : p.reps) + (p.each && !p.walkMins ? "/" + p.each : "");
     html += '<div class="sr">' + (p.walkMins ? '' : '<div class="stat"><div class="v">'+p.sets+'</div><div class="l">Sets</div></div>') +
       '<div class="stat"><div class="v">'+esc(main)+'</div><div class="l">'+(p.walkMins?'Time':p.hold?'Hold':'Reps')+'</div></div>' +
-      (p.walkMins ? '' : '<div class="stat"><div class="v">'+b.rest+'s</div><div class="l">Rest</div></div>') + '</div>';
+      (p.walkMins ? '' : '<div class="stat"><div class="v">'+gymRestSecs(d.key, b.rest)+'s</div><div class="l">Rest</div></div>') + '</div>';
     html += '<p class="explain">'+esc(explainRx(p, fin))+'</p>';
     if(p.pumpSecs) html += '<p class="note">🔥 Finisher: '+p.pumpSecs+' seconds, keep the muscle pumping. Slow down before you stop.</p>';
     else if(fin && !p.walkMins) html += '<p class="note">🔥 Finisher: do all sets of this move, then go on to the next.</p>';
@@ -3429,17 +3435,22 @@ function toggleSet(i){
   if(nowDone){
     var finishedAll = state.sets[state.step] >= p.sets;
     if(finishedAll){
-      // v6.46: no rest after the last set of a move — go straight to the next move's first set
-      hideRest(true); stepPersist(true);
-      var fromStep = state.step, fromDay = state.day;
-      setTimeout(function(){
-        var steps = buildSteps(ALLDAYS[state.day]);
-        if(state.step !== fromStep || state.day !== fromDay || fromStep >= steps.length - 1) return;
-        if((state.sets[fromStep] || 0) < p.sets) return;
-        go("#day=" + ALLDAYS[state.day].key + "&step=" + (fromStep + 1));
-      }, 550);
+      var stepsAll = buildSteps(ALLDAYS[state.day]);
+      if(gymSetDay(ALLDAYS[state.day].key) && state.step < stepsAll.length - 1){
+        // v6.50: after the last set of a move, a calm 40 s rest before the next move (tap-through mode). It advances by itself when the rest ends.
+        startRest(GYM_REST_SECS, "Rest", null, {advance:1, step:state.step, day:state.day, next:stepsAll[state.step + 1]});
+      } else {
+        hideRest(true); stepPersist(true);
+        var fromStep = state.step, fromDay = state.day;
+        setTimeout(function(){
+          var steps = buildSteps(ALLDAYS[state.day]);
+          if(state.step !== fromStep || state.day !== fromDay || fromStep >= steps.length - 1) return;
+          if((state.sets[fromStep] || 0) < p.sets) return;
+          go("#day=" + ALLDAYS[state.day].key + "&step=" + (fromStep + 1));
+        }, 550);
+      }
     } else {
-      startRest(st.block.rest, "Rest · set " + (state.sets[state.step]+1) + " next");
+      startRest(gymRestSecs(ALLDAYS[state.day].key, st.block.rest), "Rest · set " + (state.sets[state.step]+1) + " next");
     }
   } else { hideRest(true); stepPersist(true); }
 }
@@ -3494,13 +3505,38 @@ function restTick(){
     document.getElementById("sheetLabel").textContent = "Rest over — let’s go! 💪";
     if(rest.iv) clearInterval(rest.iv);
     rest.iv = null;
+    if(rest.advance){ var rAdv = rest; setTimeout(function(){ if(rest === rAdv) advanceAfterMoveRest(); }, away ? 0 : 900); return; }
     setTimeout(function(){ hideRest(true); }, away ? 0 : 1800);
   }
 }
-function startRest(secs, label, endAt){
+// v6.50 tap-through: the between-move rest is over (or skipped) — go on to the next move by itself, no extra tap.
+function advanceAfterMoveRest(){
+  if(!rest || !rest.advance) return;
+  var fromStep = rest.step, fromDay = rest.day;
+  hideRest(true);
+  var steps = buildSteps(ALLDAYS[state.day]);
+  if(state.step !== fromStep || state.day !== fromDay || fromStep >= steps.length - 1) return;
+  go("#day=" + ALLDAYS[state.day].key + "&step=" + (fromStep + 1));
+}
+function stepMoveName(st){
+  if(!st) return "";
+  if(st.type === "treadmill") return "Treadmill walk";
+  if(st.type === "warmup") return "Warm-up";
+  return st.p ? exName(st.p) : "";
+}
+function startRest(secs, label, endAt, opts){
   if(rest && rest.iv) clearInterval(rest.iv);
   var end = endAt || (Date.now() + secs*1000);
   rest = {end:end, total: secs, label: label || "Rest", startedAt: Date.now()};
+  if(opts && opts.advance){ rest.advance = 1; rest.step = opts.step; rest.day = opts.day; }
+  var snx = document.getElementById("sheetNext");
+  if(snx){
+    var nxStep = opts && opts.next;
+    if(nxStep){
+      var thumb = nxStep.type === "treadmill" ? '<div class="thumb ph"><div class="e">🚶‍♀️</div></div>' : (nxStep.p && nxStep.p.ex ? picHtml(nxStep.p.ex, "thumb") : '');
+      snx.innerHTML = thumb + '<div class="nxn">Next: '+esc(stepMoveName(nxStep))+'</div>'; snx.hidden = false;
+    } else { snx.innerHTML = ""; snx.hidden = true; }
+  }
   document.getElementById("sheetLabel").textContent = rest.label;
   sheet.classList.add("show");
   rest.iv = setInterval(restTick, 250); restTick();
@@ -3511,7 +3547,7 @@ function hideRest(clearStore){
   sheet.classList.remove("show");
   if(clearStore) stepPersist(true);
 }
-document.getElementById("skipRest").onclick = function(){ hideRest(true); };
+document.getElementById("skipRest").onclick = function(){ if(rest && rest.advance) advanceAfterMoveRest(); else hideRest(true); };
 document.getElementById("plus15").onclick = function(){ if(rest){ rest.end += 15000; rest.total += 15; stepPersist(true); restTick(); } };
 
 // ---- sound cues (OFF by default so iOS music keeps playing) + visual / vibrate ----
@@ -3584,6 +3620,7 @@ function stepPersist(force){
     restEnd: rest && rest.end ? rest.end : 0,
     restTotal: rest && rest.total ? rest.total : 0,
     restLabel: rest && rest.label ? rest.label : "",
+    restAdvance: rest && rest.advance ? {step: rest.step, day: rest.day} : 0,
     holdEnd: hold && hold.end ? hold.end : 0,
     holdSecs: hold && hold.secs ? hold.secs : 0,
     startedAt: (rest && rest.startedAt) || (hold && hold.startedAt) || now,
@@ -3601,9 +3638,11 @@ function restoreRestHoldFromStore(){
   if(!st || !d || st.key !== d.key) return;
   if(rest && rest.iv) return;
   if(st.restEnd && st.restEnd > Date.now() + 200){
-    startRest(st.restTotal || Math.ceil((st.restEnd - Date.now())/1000), st.restLabel || "Rest", st.restEnd);
+    var rSteps = st.restAdvance ? buildSteps(d) : null;
+    startRest(st.restTotal || Math.ceil((st.restEnd - Date.now())/1000), st.restLabel || "Rest", st.restEnd, st.restAdvance ? {advance:1, step:st.restAdvance.step, day:st.restAdvance.day, next:rSteps[st.restAdvance.step + 1]} : null);
   } else if(st.restEnd && st.restEnd <= Date.now()){
-    hideRest(true);
+    if(st.restAdvance && !rest){ rest = {advance:1, step:st.restAdvance.step, day:st.restAdvance.day, end:st.restEnd}; advanceAfterMoveRest(); }
+    else hideRest(true);
   }
   var hb = document.getElementById("holdbtn");
   if(hb && st.holdEnd && st.holdEnd > Date.now() + 200 && !hold){
@@ -4854,7 +4893,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.49 40-sec sets";
+var APPVER = "6.50 40/40 flow";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -4913,7 +4952,13 @@ function schemeLabel(p){
 // Applied to the work timer only; rests (90 s main lift / 60 s elsewhere) are unchanged. Swapped-in moves go through the same path.
 var GYM_SET_SECS_FROM = 60, GYM_SET_SECS_TO = 40;
 function gymSetDay(dk){ return !!GYM_SET_DAYS[dk]; }
-function gymSetSecs(dk, secs){ return (secs === GYM_SET_SECS_FROM && gymSetDay(dk)) ? GYM_SET_SECS_TO : secs; }
+// v6.50: every set's work timer in the scheduled gym workouts (incl. 15-min and swapped-in moves) is capped at 40 s. Each-leg moves are
+// one 40 s timer with a "switch sides" cue halfway (the app does not split legs into separate segments), i.e. ~20 s per leg.
+function gymSetSecs(dk, secs){ return (secs > GYM_SET_SECS_TO && gymSetDay(dk)) ? GYM_SET_SECS_TO : secs; }
+// v6.50: every rest in the scheduled gym workouts is 40 s — between sets (main lift too), and a 40 s rest after the last set of each move
+// before the next move (and before the treadmill walk).
+var GYM_REST_SECS = 40;
+function gymRestSecs(dk, secs){ return gymSetDay(dk) ? GYM_REST_SECS : secs; }
 function setSecs(p, round){
   if(p.hold) return p.hold * (p.each ? 2 : 1);
   var s = Math.max(45, Math.min((p.reps || 0) >= 12 ? 70 : 60, r5((setReps(p, round) || p.reps || 8) * 4 + 10)));
@@ -4940,6 +4985,7 @@ function liftGroup(m, opts){
   var asWritten = !!opts.asWritten, lean = !!opts.lean;
   var rounds = lean ? Math.max(1, Math.min(3, m.p.sets || 3)) : q ? Math.min(3, m.p.sets || 3) : pump ? 1 : home ? (isMain ? m.p.sets : (m.p.sets || 3)) : asWritten ? (m.p.sets || 3) : (isMain ? 4 : 3);
   var rest = lean ? (isMain ? 90 : 60) : q ? 30 : asWritten ? (m.b.rest || 90) : isMain ? (m.b.rest || (home ? 60 : 90)) : pump ? 0 : 45;
+  if(opts.schedGym) rest = GYM_REST_SECS;
   var g = {k: isMain ? "strength" : isFin ? "finisher" : "sets", title: isMain ? "Main lift" : isFin ? "Finisher" : exName(m.p), items:[m], rounds:rounds, rest:rest, fin:isFin?1:0, q:q?1:0, home:home?1:0};
   if(pump) g.pumpSecs = m.p.pumpSecs;
   return decorateGroup(g, m);
@@ -4966,30 +5012,30 @@ function circuitPlan(d){
   if(q){
     var fins = items.filter(function(x){ return x.b.finisher; });
     items.forEach(function(m, idx){
-      G.push(liftGroup(m, {q:1, home:home, isMain: idx===0 && !m.b.finisher, isFin:!!m.b.finisher, lastFin: !!m.b.finisher && m===fins[fins.length-1]}));
+      G.push(liftGroup(m, {schedGym:(!d.home && !d.bonus), q:1, home:home, isMain: idx===0 && !m.b.finisher, isFin:!!m.b.finisher, lastFin: !!m.b.finisher && m===fins[fins.length-1]}));
     });
   } else {
     var opener = (items[0] && !items[0].b.finisher) ? items[0] : null;
     var rest = opener ? items.slice(1) : items.slice();
     var fins = rest.filter(function(m){ return m.b.finisher || m.p.pumpSecs; });
     var mids = rest.filter(function(m){ return fins.indexOf(m) < 0; });
-    if(opener) G.push(liftGroup(opener, {home:home, isMain:1, asWritten:!!d.asWritten, lean:!!d.lean}));
+    if(opener) G.push(liftGroup(opener, {schedGym:(!d.home && !d.bonus), home:home, isMain:1, asWritten:!!d.asWritten, lean:!!d.lean}));
     if(home){
       if(mids.length){
         var isolated = mids.filter(function(m){ return m.p.ex === "dbRdl" || m.p.noCircuit; });
         var circ = mids.filter(function(m){ return isolated.indexOf(m) < 0; });
-        isolated.forEach(function(m){ m.p.sets = Math.max(4, m.p.sets || 4); m.p.circuit = 0; G.push(liftGroup(m, {home:1, isMain:0})); });
+        isolated.forEach(function(m){ m.p.sets = Math.max(4, m.p.sets || 4); m.p.circuit = 0; G.push(liftGroup(m, {schedGym:(!d.home && !d.bonus), home:1, isMain:0})); });
         if(circ.length){
           var cg = {k:"circuit", title:"Burn circuit", items:circ, rounds:5, on:40, off:15, rest:15, circuit:1, home:1, burnout:1};
           circ.forEach(function(m){ if(m.p.challenge){ cg.challenge = 1; cg.chalTarget = m.p.challengeTarget || m.p.reps || 10; } });
           G.push(cg);
         }
       }
-      fins.forEach(function(m){ G.push(liftGroup(m, {home:1, isFin:1, lastFin:1})); });
+      fins.forEach(function(m){ G.push(liftGroup(m, {schedGym:(!d.home && !d.bonus), home:1, isFin:1, lastFin:1})); });
     } else {
       // Gym: never pair or alternate. Machines aren't next to each other — finish every set of one move, then walk to the next.
-      mids.forEach(function(m){ G.push(liftGroup(m, {home:0, asWritten:!!d.asWritten, lean:!!d.lean})); });
-      fins.forEach(function(m, fi){ G.push(liftGroup(m, {home:0, isFin:1, lastFin: fi === fins.length - 1, asWritten:!!d.asWritten, lean:!!d.lean})); });
+      mids.forEach(function(m){ G.push(liftGroup(m, {schedGym:(!d.home && !d.bonus), home:0, asWritten:!!d.asWritten, lean:!!d.lean})); });
+      fins.forEach(function(m, fi){ G.push(liftGroup(m, {schedGym:(!d.home && !d.bonus), home:0, isFin:1, lastFin: fi === fins.length - 1, asWritten:!!d.asWritten, lean:!!d.lean})); });
     }
   }
   if(d.spin) G.push({k:"spin", title:"Spin finisher", rounds:d.spin.rounds, on:d.spin.on, off:d.spin.off, rest:d.spin.off, items:[{p:{ex:"spinBike", sets:d.spin.rounds, spin:1}}]});
@@ -5142,6 +5188,20 @@ function buildTimeline(d){
     });
   });
   S.unshift({k:"ready", g:G[0], gi:0, secs:10});
+  // v6.50: scheduled gym — after the LAST set of each move, a 40 s rest before the next move begins (and before the treadmill walk).
+  // It is a normal rest segment (same rest screen, +15 s / skip), flagged moveRest so the header says "Rest · next move".
+  if(!d.home && !d.bonus){
+    var out = [];
+    for(var i = 0; i < S.length; i++){
+      var cur = S[i]; out.push(cur);
+      if(cur.k !== "work" || cur.round !== cur.rounds) continue;
+      var j = i + 1; while(j < S.length && S[j].k === "rest") j++;
+      var nx = S[j];
+      if(!nx || j !== i + 1) continue;
+      if((nx.k === "work" && nx.g !== cur.g) || nx.k === "treadmill") out.push({k:"rest", g:cur.g, gi:cur.gi, secs:GYM_REST_SECS, round:cur.round, rounds:cur.rounds, setRest:1, moveRest:1});
+    }
+    S = out;
+  }
   // every rest/transition points at the move that comes next (Ladder shows it during the break)
   for(var i = S.length - 1, nx = null; i >= 0; i--){ S[i].nx = nx; if(S[i].k === "work" || S[i].k === "warm" || S[i].k === "cool" || S[i].k === "treadmill") nx = i; }
   return S;
@@ -5155,6 +5215,11 @@ function realSecs(d){
   S.forEach(function(s){ if(s.g && (s.g.k === "strength" || s.g.k === "sets" || s.g.k === "finisher") && groups.indexOf(s.g) < 0) groups.push(s.g); });
   groups.forEach(function(g, i){
     var tr = S.filter(function(s){ return s.k === "trans" && s.g === g; }).reduce(function(a, s){ return a + s.secs; }, 0);
+    // v6.50: the timed 40 s rest between moves is real time she spends, so it replaces the flat setup allowance for later moves (no double counting).
+    if(i > 0 && !d.home && !d.bonus){
+      var gi = S.findIndex(function(s){ return s.g === g && s.k === "work"; });
+      if(gi > 0 && S[gi-1].k === "rest" && S[gi-1].moveRest) return;
+    }
     extra += Math.max(0, (i === 0 ? 90 : 60) - tr);
   });
   return secs + extra + ((d.home || isQ(d.ver)) ? 0 : WALK_SECS);
@@ -5481,7 +5546,7 @@ function plLiftCounts(){
   var idx = groups.indexOf(g);
   var src = (s.k === "rest" || s.k === "trans") && s.nx != null ? PL.S[s.nx] : s;
   var setNo = src.round || 1, sets = src.rounds || 0;
-  if(s.k === "rest" && s.setRest) setNo = Math.min(s.rounds, s.round + 1);
+  if(s.k === "rest" && s.setRest && !s.moveRest) setNo = Math.min(s.rounds, s.round + 1);
   return {move: idx + 1, moves: groups.length, set: setNo, sets: sets, spin: !!(g && g.k === "spin")};
 }
 function plDisplaySeg(){ var s = PL.S[PL.i]; return (s.k === "rest" || s.k === "trans" || s.k === "ready") && s.nx != null ? PL.S[s.nx] : s; }
@@ -5516,6 +5581,7 @@ function plDemo(x){
   var w = WU[x.wu] || {icon:"🔥", name:"Warm-up"};
   return '<div class="demo wu" id="demo"><div class="dposter ph"><div class="e">'+w.icon+'</div><div class="t">'+esc(w.name)+'</div></div><div class="dshade"></div><div class="dtop">'+top+'</div></div>';
 }
+function nx0Name(s){ var n = s && s.nx != null ? PL.S[s.nx] : null; return n ? moveName(n) : ""; }
 function plSegRender(){
   unloadIgHero();
   var s = PL.S[PL.i], x = plDisplaySeg(), isBreak = x !== s;
@@ -5558,6 +5624,7 @@ function plSegRender(){
   var g = s.g, grp = g.title + (s.rounds && g.k !== "warm" && g.k !== "cool" ? " · Set " + (s.k === "rest" ? Math.min(s.rounds, s.round + 1) : s.round) + " of " + s.rounds : "");
   if(s.k === "ready") grp = "Starting with: " + g.title;
   if(s.groupStart) grp = "Next: " + g.title + (g.rounds ? " · " + g.rounds + " sets" : "");
+  if(s.k === "rest" && s.moveRest) grp = nx0Name(s) ? "Next: " + nx0Name(s) : "Next move";
   var cue = x.ex && EX[x.ex] ? EX[x.ex].cue : (WU[x.wu] || {}).cue || "";
   var aim = aimText(x);
   var kindCls = s.chal ? "chal" : (s.g && s.g.k === "finisher" && s.k === "work" ? "fin" : s.k);
@@ -5580,7 +5647,7 @@ function plSegRender(){
       PL._chalAsk = prev;
       return '<div class="challog" id="challog"><div class="cl">Challenge set</div><div class="ct">How many clean reps? Beat '+tgt+(best ? " · best "+best : "")+'</div><div class="chalstep"><button type="button" id="chalMinus" aria-label="Less">−</button><b id="chalN">'+tgt+'</b><button type="button" id="chalPlus" aria-label="More">+</button></div><button class="cta" id="chalSave">Save my reps</button></div>';
     })() +
-    (effortCue(x) ? '<p class="note effort">'+esc(effortCue(x))+'</p>' : '') + (cue ? '<p class="note">'+esc(cue)+'</p>' : '');
+    (effortCue(x) && !(s.k === "rest" && s.moveRest) ? '<p class="note effort">'+esc(effortCue(x))+'</p>' : '') + (cue ? '<p class="note">'+esc(cue)+'</p>' : '');
   // Ladder-style "up next" (what comes after the move on screen)
   var after = null;
   for(var j = (isBreak ? s.nx : PL.i) + 1; j < PL.S.length; j++){ var k = PL.S[j].k; if(k === "work" || k === "warm" || k === "cool" || k === "treadmill"){ after = PL.S[j]; break; } }
