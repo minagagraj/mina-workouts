@@ -3112,6 +3112,9 @@ var DAY_MEAL_OVERRIDES = {
     l: {t:"Turkey wrap", cal:330, p:28},
     s2: {t:"Legendary jalapeño protein chips (1 bag)", cal:140, p:20},
     d: {t:"1 breaded chicken fillet + big salad with 2 tbsp light dressing", cal:315, p:23}
+  },
+  "2026-12-10": {
+    b: {t:"Turkey wrap", cal:330, p:28}
   }
 };
 function mealTotals(meals){
@@ -3177,7 +3180,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 10, 2026 9:50 AM ET";
+var BUILD = "Dec 10, 2026 10:56 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
