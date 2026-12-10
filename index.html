@@ -1191,6 +1191,7 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .lp-stage .lpm.xout{opacity:0;transition:opacity .26s ease-in}
 .lp-stage .lpposter{z-index:0}
 .lp-stage .lpclip{z-index:1}
+.lp-stage > video.lppersist{display:none !important}
 #pdemo,#pbody{transition:transform .24s cubic-bezier(.22,.8,.3,1)}
 #pdemo.drag,#pbody.drag{transition:none}
 @media (prefers-reduced-motion: reduce){.lp-stage .lpm{transition:none}}
@@ -3176,7 +3177,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 10, 2026 9:23 AM ET";
+var BUILD = "Dec 10, 2026 9:50 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -5444,7 +5445,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "7.1 · v7.1.1 Seamless-loop demos · Ladder match: section intros, warm-up list, jump-to-move, … menu";
+var APPVER = "7.1 · v7.1.2 iPhone video fix (H.264 level 4.0) + seamless-loop demos · Ladder match: section intros, warm-up list, jump-to-move, … menu";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -6236,10 +6237,10 @@ function lpStageHtml(x){
   var ex = x && x.ex && EX[x.ex] ? x.ex : null;
   var a = ex ? demoAsset(ex) : null, clip = clipForSeg(x), ig = clip ? "" : igEmbedForSeg(x); /* v7.01: warm-up WU moves too; v7.1: licensed clip beats IG embed */
   var icon = ex ? EX[ex].icon : (x && x.k === "treadmill" ? "🚶‍♀️" : ((WU[x && x.wu] || {}).icon || "🔥"));
-  var h = '<div class="lpm'+(ig ? ' ighas' : '')+(clip ? ' hasclip' : '')+'" id="demo" data-clip="'+esc(clip ? clip.src : '')+'">';
+  var h = '<div class="lpm'+(ig ? ' ighas' : '')+(clip ? ' hasclip' : '')+'" id="demo" data-clip="'+esc(clip ? clip.src : '')+'"'+(clip ? ' data-clipposter="'+esc(clip.poster || '')+'" data-clipname="'+esc(moveName(x))+'"' : '')+'>';
   if(clip && clip.poster) h += '<img class="lpimg lpposter" src="'+esc(clip.poster)+'" alt="" decoding="sync" draggable="false">';
   else h += a ? '<img class="lpimg" src="'+a.urls[0]+'" alt="" decoding="async" draggable="false" onerror="this.style.display=\'none\'">' : '<div class="lpph">'+icon+'</div>';
-  if(clip) h += '<video class="lpclip" src="'+esc(clip.src)+'"'+(clip.poster ? ' poster="'+esc(clip.poster)+'"' : '')+' autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="'+esc(moveName(x))+' demo"></video>';
+  /* v7.1.2: no <video> in the HTML; the persistent clip elements (lpAttachClip) are moved into the layer instead */
   if(ig) h += '<iframe id="ighero" class="lpig" title="'+esc(moveName(x))+' demo" data-ig="'+ig+'" scrolling="no" allow="encrypted-media; fullscreen; autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   return h + '</div><div class="lpshade"></div><div class="lpdim"></div>';
 }
@@ -6272,6 +6273,111 @@ function lpPreloadNext(){
   var c = nx && aiClipForSeg(nx); if(c) lpWarmClip(c.src);
   var c0 = s && aiClipForSeg(plDisplaySeg()); if(c0 && c0.poster && !LP_CLIP_CACHE["p:" + c0.poster]){ var im = new Image(); im.src = c0.poster; LP_CLIP_CACHE["p:" + c0.poster] = im; }
 }
+// ---- v7.1.2: persistent demo <video> elements (iPhone autoplay fix) ----
+// iOS only lets a <video> autoplay later if that same element was started by play() inside a user gesture.
+// A new element per move loses that unlock, so we keep two elements for the whole session and swap their src.
+var LP_VIDS = [];
+function lpMkVideo(){
+  var v = document.createElement("video");
+  v.className = "lpclip lppersist";
+  v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
+  v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+  v.loop = true; v.setAttribute("loop", ""); v.autoplay = true; v.setAttribute("autoplay", "");
+  v.preload = "auto"; v.setAttribute("preload", "auto");
+  v.setAttribute("disablepictureinpicture", ""); v.setAttribute("disableremoteplayback", "");
+  v.controls = false;
+  var ready = function(){ v.classList.add("ready"); };
+  v.addEventListener("loadeddata", ready); v.addEventListener("playing", ready);
+  v.addEventListener("pause", function(){ setTimeout(lpClipWatchdog, 60); });
+  LP_VIDS.push(v);
+  return v;
+}
+function lpPool(){ while(LP_VIDS.length < 2) lpMkVideo(); return LP_VIDS; }
+var LP_UNLOCKED = false;
+function lpAnyClip(){ for(var k in AI_DEMOS){ if(AI_DEMOS[k] && AI_DEMOS[k].src) return AI_DEMOS[k].src; } return ""; }
+function lpUnlockVideos(){
+  // call synchronously inside a tap (START WORKOUT / any tap in the player)
+  var pool = lpPool();
+  pool.forEach(function(v){
+    if(v._lpBusy && !v.paused) return;
+    if(!v.getAttribute("src")){ var c = lpAnyClip(); if(c){ v.setAttribute("src", c); try{ v.load(); }catch(e){} } }
+    try{
+      v.muted = true;
+      var pr = v.play();
+      if(pr && pr.then) pr.then(function(){ LP_UNLOCKED = true; if(!v._lpBusy) { try{ v.pause(); }catch(e){} } }, function(){});
+    }catch(e){}
+  });
+}
+function lpWantRun(){ return !!PL && PL.started && (!PL.paused || !!(PL.intro && PL.introHeld)); }
+function lpClipPlay(v){
+  if(!v || !v._lpBusy) return;
+  v.muted = true; v.defaultMuted = true;
+  if(!lpWantRun()){ try{ v.pause(); }catch(e){} return; }
+  var pr;
+  try{ pr = v.play(); }catch(e){ lpClipRetryArm(); return; }
+  if(pr && pr.then) pr.then(function(){ LP_UNLOCKED = true; v._lpRejected = 0; }, function(err){
+    if(err && err.name === "AbortError") return;   /* interrupted by a newer load/pause; the next sync decides */
+    v._lpRejected = 1; lpClipRetryArm();
+  });
+}
+var LP_RETRY_ARMED = false;
+function lpClipRetryArm(){
+  if(LP_RETRY_ARMED) return; LP_RETRY_ARMED = true;
+  var retry = function(){ LP_RETRY_ARMED = false; lpClipSyncAll(); };
+  var opts = {capture:true, passive:true};
+  document.addEventListener("touchstart", retry, opts);
+  document.addEventListener("pointerdown", retry, opts);
+  document.addEventListener("click", retry, opts);
+}
+function lpClipSyncAll(){
+  lpPool().forEach(function(v){ if(v._lpBusy && v.isConnected) lpClipPlay(v); });
+}
+function lpClipWatchdog(){
+  lpPool().forEach(function(v){
+    if(!v._lpBusy || !v.isConnected) return;
+    var lay = v.closest && v.closest(".lpm");
+    if(lay && lay.classList.contains("xout")) return;
+    if(v.paused && lpWantRun()) lpClipPlay(v);
+  });
+}
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) setTimeout(lpClipSyncAll, 50); });
+window.addEventListener("pageshow", function(){ setTimeout(lpClipSyncAll, 50); });
+window.addEventListener("focus", function(){ setTimeout(lpClipSyncAll, 50); });
+function lpFreeVideo(exclude){
+  var pool = lpPool();
+  for(var i = 0; i < pool.length; i++){ var v = pool[i]; if(v !== exclude && (!v._lpBusy || !v.isConnected)) return v; }
+  // both busy: take the one in an outgoing layer
+  for(var j = 0; j < pool.length; j++){ var w = pool[j]; var lay = w.closest && w.closest(".lpm"); if(w !== exclude && lay && !lay.classList.contains("on")) return w; }
+  return pool[0] === exclude ? pool[1] : pool[0];
+}
+function lpAttachClip(media){
+  if(!media || !media.getAttribute) return null;
+  var src = media.getAttribute("data-clip"); if(!src) return null;
+  var pool = lpPool();
+  var cur = null;
+  // already showing this clip in the active layer? keep it
+  var active = lpActiveLayer();
+  pool.forEach(function(v){ if(!cur && v._lpBusy && v.getAttribute("src") === src && active && active.contains(v) && active !== media) cur = v; });
+  var v = cur || null;
+  if(!v){
+    pool.forEach(function(w){ if(!v && w.getAttribute("src") === src && !w._lpBusy) v = w; });
+  }
+  if(!v) v = lpFreeVideo(null);
+  v._lpBusy = 1;
+  v.muted = true; v.defaultMuted = true;
+  var poster = media.getAttribute("data-clipposter"); if(poster) v.setAttribute("poster", poster); else v.removeAttribute("poster");
+  v.setAttribute("aria-label", (media.getAttribute("data-clipname") || "") + " demo");
+  if(v.getAttribute("src") !== src){
+    v.classList.remove("ready");
+    v.setAttribute("src", src);
+    try{ v.load(); }catch(e){}
+  }
+  if(v.parentNode !== media) media.appendChild(v);
+  v.style.display = "";
+  if(v.readyState >= 2) v.classList.add("ready");
+  lpClipPlay(v);
+  return v;
+}
 function lpStageSwap(pd, x){
   // v7.1 smoothness: crossfade layers (opacity only) instead of wiping the stage, so there is no black flash between moves
   var layers = pd.querySelectorAll(".lpm"), cur = pd.querySelector(".lpm.on") || (layers.length ? layers[layers.length - 1] : null);
@@ -6285,11 +6391,15 @@ function lpStageSwap(pd, x){
   if(cur){ media.classList.add("xin"); pd.insertBefore(media, cur.nextSibling); }
   else pd.appendChild(media);
   fresh.forEach(function(n){ if(!pd.contains(n) && !(n.classList && (n.classList.contains("lpshade") || n.classList.contains("lpdim")) && pd.querySelector("." + n.classList[0]))) pd.appendChild(n); });
+  lpAttachClip(media);
   lpBindStage();
   var reveal = function(){
     media.classList.remove("xin"); media.classList.add("on");
     olds.forEach(function(o){ if(o === media) return; o.classList.remove("on"); o.classList.add("xout");
-      setTimeout(function(){ if(o.parentNode && !o.classList.contains("on")){ var vs = o.querySelectorAll("video"); Array.prototype.forEach.call(vs, function(v){ try{ v.pause(); }catch(e){} }); o.parentNode.removeChild(o); } }, 320); });
+      setTimeout(function(){ if(o.parentNode && !o.classList.contains("on")){
+        /* v7.1.2: keep persistent clip elements alive (move them out, hidden) instead of destroying them with the layer */
+        Array.prototype.forEach.call(o.querySelectorAll("video.lppersist"), function(v){ v._lpBusy = 0; try{ v.pause(); }catch(e){} pd.appendChild(v); v.style.display = "none"; });
+        o.parentNode.removeChild(o); } }, 320); });
   };
   var v = media.querySelector && media.querySelector("video.lpclip");
   if(v && v.readyState < 2 && cur){
@@ -6301,8 +6411,7 @@ function lpStageSwap(pd, x){
 function lpSyncClip(){
   var lay = lpActiveLayer(); var v = lay && lay.querySelector("video.lpclip"); if(!v || !PL) return;
   v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
-  var run = !PL.paused && !(PL.intro && PL.introHeld);
-  if(run){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); } else { try{ v.pause(); }catch(e){} }
+  lpClipPlay(v);
 }
 function lpBindStage(){
   Array.prototype.forEach.call(pd0Videos(), function(v){ if(v._lpBound) return; v._lpBound = 1; v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
@@ -6491,7 +6600,7 @@ function lpHowToShow(done){
     '<div class="hr"><i>◉</i><div>Tap <b>center</b> to play / pause</div></div>' +
     '<button class="hc" id="howtoGo">CONTINUE</button>';
   document.body.appendChild(h);
-  $id("howtoGo").onclick = function(){ howtoMark(); h.remove(); if(done) done(); };
+  $id("howtoGo").onclick = function(){ lpUnlockVideos(); howtoMark(); h.remove(); if(done) done(); };
 }
 function clipForSeg(x){ return aiClipForSeg(x); }
 // v7.1: AI-generated demo clips (approved), built in from ai_demos/ai_demos.json by build.py: {key:{src,poster,ok,note}}.
@@ -6598,7 +6707,9 @@ function plSegRender(){
 }
 function lpTreadRender(){
   var pd = $id("pdemo"), pb = $id("pbody");
-  if(PL.demoKey !== "treadmill"){ PL.demoKey = "treadmill"; pd.innerHTML = lpStageHtml({k:"treadmill"}); }
+  if(PL.demoKey !== "treadmill"){ PL.demoKey = "treadmill";
+    Array.prototype.forEach.call(pd.querySelectorAll("video.lppersist"), function(v){ v._lpBusy = 0; });   /* v7.1.2: don't destroy persistent clips */
+    pd.innerHTML = lpStageHtml({k:"treadmill"}); lpAttachClip(pd.querySelector(".lpm")); }
   pd.className = "lp-stage dim";
   var html = lpTopHtml(null) + '<div class="lp-tread">';
   if(PL.walkTimer){
@@ -7025,7 +7136,7 @@ function renderOverview(){
   html += '<div class="sticky lc-sticky"><button class="lc-start" id="play2">START WORKOUT</button></div>';
   app.innerHTML = html;
   app.classList.add("lpcov-on");
-  var startPlay = function(){ PL = null; primeAudio(); requestWake(); window._plAuto = 1; go(withWk("#day="+d.key+"&play=1")); };
+  var startPlay = function(){ lpUnlockVideos(); PL = null; primeAudio(); requestWake(); window._plAuto = 1; go(withWk("#day="+d.key+"&play=1")); };
   $id("home").onclick = function(){ go(homeHash()); };
   $id("start").onclick = function(){ state.sets = {}; requestWake(); go(withWk("#day="+d.key+"&step=0")); };
   $id("play").onclick = startPlay; $id("play2").onclick = startPlay;
@@ -7070,7 +7181,7 @@ function renderPlayReady(){
     state.sets = {}; requestWake(); go("#day=" + d.key + "&step=0");
   };
   bindToggles();
-  $id("pgo").onclick = function(){ if(!howtoSeen()) lpHowToShow(function(){ plStart(d); }); else plStart(d); };
+  $id("pgo").onclick = function(){ lpUnlockVideos(); if(!howtoSeen()) lpHowToShow(function(){ plStart(d); }); else plStart(d); };
   $id("pgo2").onclick = function(){ if(!howtoSeen()) lpHowToShow(function(){ plStart(d); }); else plStart(d); };
   lpStickyWatch();
 }
