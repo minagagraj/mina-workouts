@@ -41,7 +41,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100vh}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 24px)}
 .app.has-tabs{padding-bottom:calc(env(safe-area-inset-bottom) + 88px)}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:rgba(255,247,241,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:4px 10px calc(env(safe-area-inset-bottom) + 6px);box-shadow:0 -8px 20px rgba(120,60,30,.06)}
@@ -2551,7 +2551,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 9, 2026 7:19 PM ET";
+var BUILD = "Dec 9, 2026 11:14 PM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -2629,7 +2629,7 @@ function picHtml(ex, cls){
 var DEMO_START = {"hipThrust":123,"bss":129,"rdl":57,"kickback":0,"lunge":33,"bridge":92,"deadlift":80,"bench":110,"row":48,"ohp":215,"facepull":171,"incline":232,"sarow":159,"lateral":215,"deadbug":85,"pushup":98,"smithHipThrust":65,"slGluteBridge":94,"reverseLunge":84,"splitSquat":54,"slRdl":90,"goodMorning":65,"pullThrough":40,"donkeyKick":90,"legPress":102,"legExt":24,"legCurl":28,"preacherCurl":56,"tricepMachine":49,"hammerCurl":27,"dbCurl":45,"cableCurl":85,"benchDip":16,"ropePushdown":41,"dbOverheadExt":15,"hackSquat":37,"sumoSquat":8,"trapBar":66,"kbDeadlift":59,"dbBench":58,"chestRow":57,"saCableRow":41,"dbShoulderPress":64,"reversePecDeck":64,"cableAbduction":40,"machineLateral":69,"sidePlank":83,"bearHold":49,"birdDog":37,"toeTap":86,"inclinePushup":95,"dbHipThrust":55,"dbRdl":28,"goblet":90,"declinePushup":8,"dbOhp":40,"spinBike":50,"dbFrontOh":6,"dbBentRow":6,"heelFrontSquat":18,"bandSideKick":1,"bandLateral":5,"bandUprightRow":3,"bandFrontRaise":45,"deficitSumo":7,"cableFrontRaise":2,"cableUprightRow":13,"cableOhExt":14,"machineRow":16,"cableLateral":3,"machineSumo":20,"bandQuadKick":12,"bandDbHipThrust":2,"standingHipThrust":42,"deadliftMachine":50,"splitSquatMachine":32,"smithRdl":22,"smithDeadlift":40,"smithSplitSquat":25,"hipThrustMachine":30,"inclineMachine":5,"cableCrunch":10,"beltSquat":32,"adductor":8,"hipExtMachine":8,"crunchMachine":28,"declineCrunch":0,"sideBend45":0,"plateRussianTwist":8,"highRow":8,"smithUprightRow":5,"bicycle":4,"hollowHold":4,"russianTwist":18,"pallof":4,"crunch":12}; // seconds: skip intros so the demo opens on the move
 function ytId(ex){ var m = /v=([\w-]{11})/.exec((EX[ex] && EX[ex].video) || ""); return m ? m[1] : null; }
 function demoCardHtml(ex){
-  var e = EX[ex], cues = formCues(ex, null).slice(0, 3);
+  var e = EX[ex] || {icon:"🚶‍♀️", name:"Treadmill walk"}, cues = EX[ex] ? formCues(ex, null).slice(0, 3) : [];
   return '<div class="dcard"><div class="dicon">'+e.icon+'</div><div class="dname">'+esc(e.name)+'</div><ul>'+cues.map(function(c){ return "<li>"+esc(c)+"</li>"; }).join("")+'</ul></div>';
 }
 function demoCreditLine(ex){
@@ -2658,6 +2658,15 @@ function unloadIgHero(){
   var d = document.getElementById("demo");
   if(d) d.classList.remove("iglive");
 }
+// v6.53: Instagram embeds are lazy — never loaded while the screen is being built, so they can't delay the timer or a tap.
+// They start once the browser is idle (short fallback delay), and only if still on screen and visible.
+function scheduleIgHero(){
+  var f = document.getElementById("ighero");
+  if(!f || f._igSched) return;
+  f._igSched = 1;
+  var run = function(){ setTimeout(function(){ if(f.isConnected !== false) loadIgHero(); }, 250); };
+  if(window.requestIdleCallback) requestIdleCallback(run, {timeout: 1200}); else setTimeout(run, 300);
+}
 function loadIgHero(){
   if(!appVisible()) return;
   var f = document.getElementById("ighero");
@@ -2676,7 +2685,7 @@ function demoHtml(ex, top, opts){
     (a ? '<div class="dstage xf">'+demoImgs(ex, true)+'</div>' : (!useIg ? demoCardHtml(ex) : ''));
   if(useIg){
     var live = appVisible();
-    h += '<div class="igstage"><iframe id="ighero" title="'+esc(e.name)+' demo" data-ig="'+igSrc+'"'+(live ? ' src="'+igSrc+'"' : '')+' allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    h += '<div class="igstage"><iframe id="ighero" title="'+esc(e.name)+' demo" data-ig="'+igSrc+'" loading="lazy"'+(live ? ' data-iglazy="1"' : '')+' allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
   }
   h += '<div class="dshade"></div><div class="dtop">'+top+'</div>' + (note ? '<div class="dnote">'+esc(note)+'</div>' : '') + '<div class="dctl">' +
     ((a && !useIg) ? '<button class="dchip" id="dfit">'+(fit ? '⤢ Fill' : '⤡ Fit')+'</button>' : '') +
@@ -2689,7 +2698,7 @@ function bindDemo(){
   var f = document.getElementById("ighero");
   if(f){
     if(d) d.classList.add("ighas");
-    if(appVisible()) loadIgHero();
+    if(appVisible()) scheduleIgHero();
     else unloadIgHero();
   }
   var b = document.getElementById("dfit");
@@ -3307,7 +3316,7 @@ function renderOverview(){
   var w = d.warmup;
   var wg = circuitPlan(d)[0];
   html += '<div class="section"><div class="h"><b>Warm-up</b><span>'+Math.round(wg.list.reduce(function(a, x){ return a + x.s; }, 0)/30)/2+' min · timed</span></div>';
-  html += '<div class="d" style="padding:0 4px 8px">'+esc(w.text)+' (Tap-through mode)</div>';
+  html += '<div class="d" style="padding:0 4px 8px">'+esc(warmText(d, w))+' (Tap-through mode)</div>';
   (wg.list || []).forEach(function(x, j){
     var nm = x.ex ? EX[x.ex].name : WU[x.wu].name;
     var thumb = x.ex ? picHtml(x.ex, "thumb") : '<div class="thumb ph"><div class="e">'+(WU[x.wu].icon||"🔥")+'</div></div>';
@@ -3381,9 +3390,10 @@ function renderStep(){
   } else if(st.type === "warmup"){
     var w = st.w;
     html += '<div class="datetag">'+esc(workoutTag(d))+'</div><div class="exlabel">Warm-up</div>' +
-      '<h2 class="exname">'+(w.ex?EX[w.ex].name:'Warm-up')+'</h2><p class="explain" style="margin-top:8px">'+esc(w.text)+'</p>';
+      '<h2 class="exname">'+(w.ex?EX[w.ex].name:'Warm-up')+'</h2><p class="explain" style="margin-top:8px">'+esc(warmText(d, w))+'</p>';
     if(w.ex) html += '<p class="note">'+esc(EX[w.ex].cue)+'</p>';
-    if(w.mins) html += '<button class="holdbtn" id="holdbtn" data-secs="'+(w.mins*60)+'">⏱ Start '+w.mins+'-min timer</button>';
+    var wm = warmMins(d, w);
+    if(wm) html += '<button class="holdbtn" id="holdbtn" data-secs="'+(wm*60)+'">⏱ Start '+wm+'-min timer</button>';
   } else {
     var p = st.p, b = st.block, e = EX[p.ex], fin = !!b.finisher;
     var key = state.step; var done = state.sets[key] || 0;
@@ -3416,7 +3426,16 @@ function renderStep(){
 
   document.getElementById("close").onclick = function(){ if(confirm("End this workout?")){ hideRest(true); stopHold(); stepClear(); go("#day="+d.key); } };
   document.getElementById("back").onclick = function(){ hideRest(); if(state.step===0) go("#day="+d.key); else go("#day="+d.key+"&step="+(state.step-1)); };
-  document.getElementById("next").onclick = function(){ hideRest(); if(isLast) go("#day="+d.key+"&done=1"); else go("#day="+d.key+"&step="+(state.step+1)); };
+  document.getElementById("next").onclick = function(){
+    // v6.53 tap-through: leaving the warm-up, show the same 40 s between-move rest (next move, thumbnail, +15 s, Skip) before the first exercise.
+    if(st.type === "warmup" && gymSetDay(d.key) && !isLast && steps[state.step + 1] && steps[state.step + 1].type === "ex"){
+      if(rest && rest.advance) return;
+      stopHold();
+      startRest(GYM_REST_SECS, "Rest", null, {advance:1, step:state.step, day:state.day, next:steps[state.step + 1]});
+      return;
+    }
+    hideRest(); if(isLast) go("#day="+d.key+"&done=1"); else go("#day="+d.key+"&step="+(state.step+1));
+  };
   app.querySelectorAll("[data-set]").forEach(function(btn){
     btn.onclick = function(){ unlockAudio(); toggleSet(+btn.dataset.set); if(st.type==="ex") commitWeight(st.p); };
   });
@@ -3448,12 +3467,13 @@ function toggleSet(i){
       } else {
         hideRest(true); stepPersist(true);
         var fromStep = state.step, fromDay = state.day;
-        setTimeout(function(){
+        // v6.53: go straight on to the next move (was a 550 ms pause).
+        (function(){
           var steps = buildSteps(ALLDAYS[state.day]);
           if(state.step !== fromStep || state.day !== fromDay || fromStep >= steps.length - 1) return;
           if((state.sets[fromStep] || 0) < p.sets) return;
           go("#day=" + ALLDAYS[state.day].key + "&step=" + (fromStep + 1));
-        }, 550);
+        })();
       }
     } else {
       startRest(gymRestSecs(ALLDAYS[state.day].key, st.block.rest), "Rest · set " + (state.sets[state.step]+1) + " next");
@@ -3504,15 +3524,12 @@ function restTick(){
   document.getElementById("sheetTime").textContent = fmt(left);
   document.getElementById("sheetBar").style.width = Math.max(0, Math.min(100, left/rest.total*100)) + "%";
   var whole = Math.ceil(left);
-  if(whole >= 1 && whole <= 3 && rest.total >= 6 && whole !== rest._cd){ rest._cd = whole; if(appVisible()) pulseCue("tick", whole, "Get ready"); }
   if(left <= 0){
-    var away = !appVisible();
-    if(!away) alertEnd();
-    document.getElementById("sheetLabel").textContent = "Rest over — let’s go! 💪";
+    // v6.53: instant transition — the next set / move starts the moment the rest ends (no 0.9 s / 1.8 s "Rest over" hold).
     if(rest.iv) clearInterval(rest.iv);
     rest.iv = null;
-    if(rest.advance){ var rAdv = rest; setTimeout(function(){ if(rest === rAdv) advanceAfterMoveRest(); }, away ? 0 : 900); return; }
-    setTimeout(function(){ hideRest(true); }, away ? 0 : 1800);
+    if(rest.advance){ advanceAfterMoveRest(); return; }
+    hideRest(true);
   }
 }
 // v6.50 tap-through: the between-move rest is over (or skipped) — go on to the next move by itself, no extra tap.
@@ -3602,7 +3619,7 @@ function resumeVisibleDemos(){
     var cur = f.getAttribute("src") || "";
     if(!cur || cur.indexOf("about:blank") >= 0) f.setAttribute("src", yt);
   }
-  loadIgHero();
+  scheduleIgHero();
 }
 function hushAudio(closeCtx){
   try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
@@ -3671,13 +3688,7 @@ function showBigCount(n, label){
 }
 function pulseCue(kind, num, label){
   try{ if(navigator.vibrate) navigator.vibrate(kind === "end" ? [200,100,200] : kind === "tick" ? 40 : 120); }catch(e){}
-  var fl = document.getElementById("flash");
-  if(fl){
-    fl.className = "on" + (kind === "go" ? " go" : "");
-    clearTimeout(pulseCue._t);
-    pulseCue._t = setTimeout(function(){ fl.className = ""; }, 280);
-  }
-  if(num != null || label) showBigCount(num, label || (kind === "go" ? "Go" : ""));
+  // v6.53: no full-screen 3-2-1 / GO countdown overlay any more (Press-play and tap-through). Vibration stays.
 }
 function alertEnd(){
   pulseCue("end", "GO", "Time!");
@@ -4899,7 +4910,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.52 Dec 9 meals";
+var APPVER = "6.53 40s everywhere";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -4999,6 +5010,10 @@ function liftGroup(m, opts){
 // Engine rule kept across monthly plan refreshes: 3-move warm-up; gym is one machine at a time (all sets, then the next). Home session data is archived and is not scheduled.
 // Engine rule: never attach a stretch cool-down. Gym sessions end with a treadmill walk that is not part of the lifting time.
 // Engine rule kept across monthly plan refreshes: the weekday schedule is morning gym only, plus an afternoon walk (20–30 min, stroller counts). Weekends are a walk or rest. Do not re-attach Afternoon · Home sessions.
+// v6.53: full gym-day warm-up is 3 x 40 s = 2 min (was described as 3 min / 3-min timer).
+function warmGymCapped(d){ return !!d && !d.home && !d.bonus && !isQ(d.ver); }
+function warmText(d, w){ var t = (w && w.text) || ""; return warmGymCapped(d) ? t.replace("about 3 minutes", "about 2 minutes") : t; }
+function warmMins(d, w){ var m = (w && w.mins) || 0; return (warmGymCapped(d) && m === 3) ? 2 : m; }
 function circuitPlan(d){
   var G = [], kind = dayKind(d), q = isQ(d.ver), home = !!d.home;
   var list0 = (q ? WARMQ : home ? WARMH : WARM)[kind] || [];
@@ -5008,6 +5023,8 @@ function circuitPlan(d){
     if(alt && alt.indexOf("wu:") === 0 && WU[alt.slice(3)]) o.wu = alt.slice(3);
     else if(alt && EX[alt] && (home || !gymForbidden(alt)) && (!home || homeOk(alt))) o.ex = alt;
     else { if(w.ex) o.ex = w.ex; if(w.wu) o.wu = w.wu; }
+    // v6.53: warm-up moves are capped at 40 s too on the scheduled gym days (full days were 60 s each).
+    if(!d.home && !d.bonus && o.s > GYM_SET_SECS_TO) o.s = GYM_SET_SECS_TO;
     return o;
   });
   G.push({k:"warm", title:"Warm-up", list:wlist});
@@ -5148,7 +5165,7 @@ function buildTimeline(d){
     if(g.k === "warm" || g.k === "cool"){
       var list = g.list.slice();
       if(g.walk) list.unshift({ex:"walk", s:g.walk.p.walkMins*60, walk:1});
-      list.forEach(function(w, j){ push({k:g.k, g:g, gi:gi, ex:w.ex, wu:w.wu, secs:w.s, half:w.half, round:j+1, rounds:list.length, walk:w.walk}); });
+      list.forEach(function(w, j){ push({k:g.k, g:g, gi:gi, ex:w.ex, wu:w.wu, secs:(g.k === "warm" && !d.home && !d.bonus) ? Math.min(w.s, GYM_SET_SECS_TO) : w.s, half:w.half, round:j+1, rounds:list.length, walk:w.walk}); });
       return;
     }
     if(g.k === "spin"){
@@ -5207,6 +5224,13 @@ function buildTimeline(d){
       if((nx.k === "work" && nx.g !== cur.g) || nx.k === "treadmill") out.push({k:"rest", g:cur.g, gi:cur.gi, secs:GYM_REST_SECS, round:cur.round, rounds:cur.rounds, setRest:1, moveRest:1});
     }
     S = out;
+    // v6.53: the same 40 s between-move rest after the LAST warm-up move, before the first exercise.
+    var out2 = [];
+    for(var i2 = 0; i2 < S.length; i2++){
+      var c2 = S[i2]; out2.push(c2);
+      if(c2.k === "warm" && S[i2+1] && S[i2+1].k === "work") out2.push({k:"rest", g:c2.g, gi:c2.gi, secs:GYM_REST_SECS, round:c2.round, rounds:c2.rounds, setRest:1, moveRest:1, warmRest:1});
+    }
+    S = out2;
   }
   // every rest/transition points at the move that comes next (Ladder shows it during the break)
   for(var i = S.length - 1, nx = null; i >= 0; i--){ S[i].nx = nx; if(S[i].k === "work" || S[i].k === "warm" || S[i].k === "cool" || S[i].k === "treadmill") nx = i; }
@@ -5320,6 +5344,13 @@ function plRestore(d){
   pl.chal = st.chal || null;
   pl.holdForWalk = !!st.holdForWalk;
   pl.walkTimer = +st.walkTimer || 0;
+  // v6.53: a workout saved by an older build (e.g. 60 s warm-ups) is clamped to the current 40 s cap, so a restored timer never shows 1:00.
+  var curSeg = pl.S[pl.i];
+  if(curSeg && curSeg.k !== "treadmill" && !pl.walkTimer && gymSetDay(d.key)){
+    var cap = (curSeg.secs || 0) + (pl.extra || 0);
+    if(pl.segTotal > cap) pl.segTotal = cap;
+    if(pl.left > pl.segTotal){ pl.left = pl.segTotal; if(!pl.paused) pl.endAt = Date.now() + pl.left * 1000; }
+  }
   return pl;
 }
 function plNeedsInput(s){
@@ -5493,7 +5524,6 @@ function plTick(){
   var left = (PL.endAt - now) / 1000, whole = Math.ceil(left);
   if(whole !== PL.lastWhole){
     PL.lastWhole = whole;
-    if(whole >= 1 && whole <= 3 && PL.segTotal >= 6){ beepTick(); pulseCue("tick", whole, "Get ready"); }
     if(s.half && !PL.halfDone && left <= PL.segTotal / 2 && left > 3){ PL.halfDone = true; tone(660, 0.18, 0.35); tone(990, 0.22, 0.35, 0.2); say("Switch sides."); }
   }
   if(left <= 0){
@@ -5589,7 +5619,6 @@ function plDemo(x){
 }
 function nx0Name(s){ var n = s && s.nx != null ? PL.S[s.nx] : null; return n ? moveName(n) : ""; }
 function plSegRender(){
-  unloadIgHero();
   var s = PL.S[PL.i], x = plDisplaySeg(), isBreak = x !== s;
   if(s && s.k === "treadmill"){
     PL.demoKey = "treadmill";
@@ -5927,6 +5956,15 @@ function checkUpdate(){
   fetch(location.pathname + "?v=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
     var m = /var BUILD = "([^"]+)"/.exec(t);
     if(m && m[1] !== BUILD && m[1].indexOf("__BUILD__") < 0 && !document.getElementById("updbar")){
+      // v6.53: if she is not in the middle of a workout, switch to the new build by itself (once per new build), so an installed
+      // home-screen app doesn't keep running an old cached copy. Mid-workout it only shows the tap-to-update bar.
+      var q = parseHash(), busy = !!(q.play || q.step !== undefined || (PL && PL.started) || rest || hold);
+      var tried = ""; try{ tried = sessionStorage.getItem("upd_auto_build") || ""; }catch(e){}
+      if(!busy && tried !== m[1]){
+        try{ sessionStorage.setItem("upd_auto_build", m[1]); }catch(e){}
+        location.replace(location.pathname + "?v=" + Date.now() + location.hash);
+        return;
+      }
       var b = document.createElement("button"); b.id = "updbar"; b.className = "updbar"; b.textContent = "✨ New version of the app is ready · tap to update";
       b.onclick = function(){ location.replace(location.pathname + "?v=" + Date.now() + location.hash); };
       document.body.appendChild(b);
