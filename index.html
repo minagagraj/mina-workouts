@@ -34,7 +34,7 @@
 }
 :root{
   --bg:#0E0E0E; --card:#1A1A1A; --ink:#FAFAFA; --muted:#BCBCBC; --line:#2A2A2A;
-  --accent:#E5FF00; --accent2:#F0FF66; --accent-soft:#242800; --good:#E5FF00; --good-soft:#1C2200;
+  --accent:#E6FF00; --accent2:#F0FF66; --accent-soft:#242800; --good:#E6FF00; --good-soft:#1C2200;
   --radius:22px; --shadow:0 0 0 1px #242424;
   --display:"Barlow Condensed","Arial Narrow","Helvetica Neue Condensed","Franklin Gothic Medium",Impact,sans-serif;
 }
@@ -678,7 +678,7 @@ h1,h2,.ftitle{font-weight:800;letter-spacing:.01em;line-height:1.05}
 .tcard.done .thero.has-photo,.tcard.walk .thero.has-photo{background-color:#111;background-position:center;background-size:cover}
 .thero .pills,.hero .pills{margin-top:10px}
 .pill{background:rgba(255,255,255,.14);color:#fff;font-weight:700}
-.thero .badge{background:rgba(229,255,0,.18);color:#E5FF00;border-radius:99px;padding:3px 8px;font-family:var(--display);letter-spacing:.08em}
+.thero .badge{background:rgba(230,255,0,.18);color:#E6FF00;border-radius:99px;padding:3px 8px;font-family:var(--display);letter-spacing:.08em}
 .thero .badge.good{background:var(--accent);color:#0E0E0E}
 .tmeta{font-size:15px;font-weight:700;color:#E1E1E1;margin-top:2px}
 .cta{background:var(--accent);color:#0E0E0E;border-radius:999px;font-size:18px;letter-spacing:.1em;box-shadow:none;font-weight:800}
@@ -843,6 +843,225 @@ h1,h2,.ftitle{font-weight:800;letter-spacing:.01em;line-height:1.05}
 .wkarrow{flex:0 0 32px;width:32px;height:32px;border-radius:10px;background:#1A1A1A;border:1px solid #2A2A2A;color:#FAFAFA;display:grid;place-items:center;font-size:22px;line-height:1;padding:0 0 2px;box-shadow:none}
 .wkarrow:disabled{opacity:.3}
 .wkback{display:inline-flex;align-items:center;margin:0 0 10px;background:#1A1A1A;border:1px solid #2A2A2A;color:var(--accent);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:.02em}
+
+/* ===================== v7.0 Ladder-style workout ===================== */
+:root{--lime:#E6FF00;--lbg:#0E0E0E;--lpanel:#1E1D1F;--lgrey:#2A292B}
+html,body{background:#0E0E0E}
+button{touch-action:manipulation}
+/* cover */
+.app.lpcov-on{padding-top:0}
+.lcov{position:relative;margin:0 -18px 14px;min-height:calc(100svh - 40px);min-height:calc(100vh - 40px);background:#141414 center/cover no-repeat;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.lcov .lc-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 38%,rgba(14,14,14,.82) 66%,#0E0E0E 100%);pointer-events:none}
+.lc-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 16px 0}
+.lc-ic{width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;border:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lc-tag{font-family:var(--display);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:#fff;background:rgba(0,0,0,.45);border-radius:99px;padding:6px 10px}
+.lc-bot{position:relative;z-index:1;padding:0 18px calc(env(safe-area-inset-bottom) + 14px);text-align:center}
+.lc-date{color:#E0E0E0;font-weight:600;font-size:14px;margin-bottom:6px}
+.lc-title{font-family:var(--display);font-weight:900;font-size:46px;line-height:.92;letter-spacing:.01em;text-transform:uppercase;color:#fff;margin:0 0 8px}
+.lc-eq{color:#BDBDBD;font-size:13px;font-weight:600;margin-bottom:12px}
+.lc-icons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.lc-icons .pill{background:rgba(255,255,255,.1);color:#F2F2F2;border:0;font-weight:700}
+.lc-start{display:block;width:100%;height:56px;border-radius:99px;background:var(--lime);color:#0E0E0E;border:0;font-family:var(--display);font-weight:900;font-size:19px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 30px rgba(230,255,0,.18)}
+.lc-start:active{transform:scale(.98)}
+.lc-man{display:block;margin:12px auto 0;background:none;border:0;color:#BDBDBD;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.lc-peek{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-family:var(--display);font-weight:800;font-size:16px;color:#fff;text-transform:uppercase;letter-spacing:.03em}
+.lc-peek b{color:var(--lime)}
+.lc-sticky{opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .15s,transform .15s}
+.lc-sticky.on{opacity:1;pointer-events:auto;transform:none}
+/* preview */
+.lpv-h{font-family:var(--display);font-weight:900;font-size:26px;text-transform:uppercase;color:#fff;margin:8px 2px 12px;letter-spacing:.01em}
+.lpv-b{background:transparent;border:0;padding:0;box-shadow:none;margin-bottom:18px}
+.lpv-b .h{padding:0 2px 8px;border-bottom:0}
+.lpv-b .h b{font-size:19px;color:#fff}
+.lpv-b .h .lpv-m{color:var(--lime);font-family:var(--display);font-weight:800;font-size:16px}
+.lpv-r{background:#1A1A1A;border-radius:16px;padding:10px;margin-bottom:8px;border:0;align-items:center}
+.lpv-r .thumb{width:58px;height:58px;border-radius:12px;flex:0 0 58px}
+.lpv-t{font-weight:800;font-size:15px;color:#fff;line-height:1.2}
+.lpv-t .lcnt{color:var(--lime);font-family:var(--display);font-weight:900;font-size:16px}
+.lpv-t .n{display:inline;font-weight:800;font-size:15px}
+.lpv-r .d{color:#9E9E9E;font-size:12.5px;margin-top:3px}
+.lpv-r .swapmini{width:36px;height:36px;padding:0;border-radius:50%;font-size:16px;flex:0 0 36px;display:grid;place-items:center}
+.lpv-r .thumb.ph,.jr-row .thumb.ph,.lp-ncard .thumb.ph{background:#262626 !important}
+.lpv-r .thumb.ph .e,.jr-row .thumb.ph .e,.lp-ncard .thumb.ph .e{font-size:26px}
+.lpv-rest{color:#8A8A8A;font-size:12px;font-weight:600;text-align:center;margin:2px 0 0}
+.lp-ready{margin:0 0 6px}
+/* player stage */
+body.lp-on{overflow:hidden;overscroll-behavior:none}
+body.lp-on .app{max-width:none;padding:0;margin:0}
+#pdemo.lp-stage{position:fixed;inset:0;z-index:0;background:#000;overflow:hidden}
+.lp-stage .lpm{position:absolute;inset:0;overflow:hidden;background:#000}
+.lp-stage .lpimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lp-stage .lpph{position:absolute;inset:0;display:grid;place-items:center;font-size:120px;background:radial-gradient(circle at 50% 40%,#2a2a2a,#0b0b0b)}
+.lp-stage .lpig{position:absolute;border:0;background:#000;opacity:0;transition:opacity .35s;pointer-events:auto}
+.lp-stage .lpig.on{opacity:1}
+.lp-stage .lpshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,0) 130px,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.92) 100%)}
+.lp-stage .lpdim{position:absolute;inset:0;pointer-events:none;background:rgba(0,0,0,0);transition:background .2s}
+.lp-stage.dim .lpdim{background:rgba(0,0,0,.55)}
+.lp-stage.pz .lpdim{background:rgba(0,0,0,.66)}
+#pbody.lp{position:fixed;inset:0;z-index:2;pointer-events:none;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
+#pbody.lp > *{pointer-events:auto}
+#pbody.lp .lpg{position:absolute;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.lp-sr{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;pointer-events:none !important}
+.lp-hid{display:none !important}
+.lp-top{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 10px) 16px 0;pointer-events:none}
+.lp-top > *{pointer-events:auto}
+.lp-st{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.02em;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.lp-st i{font-style:normal;margin:0 6px;opacity:.8}
+.lp-tools{display:flex;gap:8px}
+.lp-ic{width:38px;height:38px;border-radius:12px;background:rgba(30,29,31,.72);color:#fff;border:1px solid rgba(255,255,255,.08);font-size:17px;display:grid;place-items:center;padding:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lp-prog{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 56px);z-index:4;pointer-events:none}
+.lp-prog .progress.segs{display:flex;gap:4px;height:3px;background:transparent;margin:0}
+.lp-prog .seg{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:visible;position:relative}
+.lp-prog .seg i{display:block;height:100%;border-radius:2px;background:#fff;position:relative}
+.lp-prog .seg.cur i::after{content:"";position:absolute;right:-4px;top:-2.5px;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+/* work: gauge + bar */
+.lp-low{position:absolute;left:0;right:0;bottom:0;z-index:3}
+.lp-g{display:flex;align-items:flex-end;justify-content:space-between;padding:0 14px 8px}
+.lp-side{width:92px;text-align:center;padding-bottom:16px}
+.lp-side b{display:block;font-family:var(--display);font-weight:900;font-size:34px;line-height:1;color:#fff}
+.lp-side small{display:block;color:#C4C4C4;font-size:13px;margin-top:3px}
+.lp-w{display:flex;align-items:baseline;justify-content:center;gap:3px}
+.lp-w input{width:66px;background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.3);color:#fff;font-family:var(--display);font-weight:900;font-size:34px;line-height:1;text-align:right;padding:0;margin:0;border-radius:0;-moz-appearance:textfield;appearance:textfield}
+.lp-w input::-webkit-outer-spin-button,.lp-w input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.lp-w input:focus{outline:none;border-bottom-color:var(--lime)}
+.lp-w span{font-family:var(--display);font-weight:800;font-size:16px;color:#fff}
+.lp-wok{color:var(--lime);font-weight:800}
+.lp-gauge{position:relative;width:200px;height:127px;flex:0 0 200px}
+.lp-gsvg{position:absolute;inset:0;width:100%;height:100%}
+.lp-gsvg .tk{stroke:#4A4A4A;stroke-width:5.5}
+.lp-gsvg .tk.on{stroke:var(--lime)}
+.lp-dig{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-family:var(--display);font-weight:900;font-size:50px;line-height:1;letter-spacing:.01em;color:#fff;font-variant-numeric:tabular-nums}
+.lp-half{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:11px;color:var(--lime);font-weight:700}
+.lp-bar{position:relative;margin:0 8px calc(env(safe-area-inset-bottom) + 8px);background:rgba(30,29,31,.96);border-radius:22px;min-height:62px;display:flex;align-items:center;justify-content:space-between;padding:12px 20px 10px;gap:10px;touch-action:none;-webkit-user-select:none;user-select:none}
+.lp-bar .hdl{position:absolute;left:50%;top:6px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:#5A5A5A}
+.lp-bar .pname{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;font-weight:700;font-size:17px;text-transform:none;letter-spacing:0;line-height:1.2;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.lp-bar .pset{font-size:16px;color:#fff;white-space:nowrap}
+.lp-bar .pset b{color:var(--lime)}
+.lp-bar .lb-l{font-weight:700;font-size:16px}
+.lp-bar .lb-r{color:var(--lime);font-weight:700;font-size:15px}
+.lp-low,.lp-rest{pointer-events:none !important}
+.lp-low .lp-side.r,.lp-low .lp-bar,.lp-rest .lp-skip{pointer-events:auto}
+/* rest */
+.lp-ncard{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 72px);z-index:4;background:rgba(58,57,60,.82);border-radius:16px;padding:10px;display:flex;align-items:center;gap:12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lp-ncard .thumb{width:56px;height:56px;border-radius:10px;flex:0 0 56px;overflow:hidden}
+.lp-ncard .nm{flex:1;min-width:0}
+.lp-ncard .nk{color:var(--lime);font-weight:700;font-size:14px}
+.lp-ncard .nk b{font-weight:800}
+.lp-ncard .nn{font-weight:800;font-size:18px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.lp-ncard .nn b{color:var(--lime);font-family:var(--display);font-weight:900;font-size:19px}
+.lp-ncard .nn .pname{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;font-size:18px;font-weight:800;text-transform:none;letter-spacing:0}
+.lp-plus{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;border:0;font-weight:800;font-size:15px;flex:0 0 46px}
+.lp-chal{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 150px);z-index:4}
+.lp-rest{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:3;text-align:center}
+.lr-k{font-family:var(--display);font-weight:900;font-size:34px;letter-spacing:.04em;color:#fff}
+.lr-t{display:block;font-family:var(--display);font-weight:900;font-size:120px;line-height:.95;color:#fff;font-variant-numeric:tabular-nums}
+.lp-skip{margin-top:10px;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:99px;padding:9px 18px;font-weight:700;font-size:14px}
+#pbody.is-rest .lp-bar{position:absolute;left:0;right:0;bottom:0;z-index:3}
+/* paused */
+.lp-pz{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px}
+.lp-exit{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 76px);background:transparent;color:#FF5A5A;border:1.5px solid #FF5A5A;border-radius:99px;padding:7px 14px;font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.06em}
+.lp-exit.inl{position:static;display:block;margin:16px auto 0}
+.lp-pinfo{position:absolute;left:18px;right:150px;top:calc(env(safe-area-inset-top) + 76px)}
+.lp-pinfo .ps{color:#B7C24A;font-weight:700;font-size:15px}
+.lp-pinfo .pn{font-family:var(--display);font-weight:900;font-size:26px;line-height:1.05;color:#fff;text-transform:uppercase;margin-top:2px}
+.lp-pinfo .pn b{color:var(--lime)}
+.lp-pinfo .pcue{color:#CFCFCF;font-size:13px;margin-top:8px;line-height:1.35}
+.lp-pc{text-align:center}
+.lp-pc .pt{font-family:var(--display);font-weight:900;font-size:30px;margin-bottom:14px}
+.lp-play{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;border:0;display:grid;place-items:center;margin:0 auto;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lp-play svg{transform:translateX(3px)}
+.lp-pc .pl{margin-top:8px;font-weight:600;font-size:15px}
+.lp-prow{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 100px);display:flex;justify-content:center;gap:14px}
+.lp-prow.on{position:static;margin-top:18px}
+.lp-pb{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;padding:10px 0;border-radius:16px;background:rgba(255,255,255,.1);color:#fff;border:0;font-size:12px;font-weight:700}
+.lp-pb svg{width:22px;height:22px}
+.lp-pb em{font-style:normal;font-size:20px;line-height:22px}
+.lp-iglink{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 176px);color:#DADADA;font-size:13px;font-weight:600}
+#pbody.is-paused .lp-bar{position:absolute;left:0;right:0;bottom:0;z-index:4}
+/* treadmill */
+.lp-tread{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 74px);bottom:0;overflow:auto;padding:0 16px calc(env(safe-area-inset-bottom) + 20px);-webkit-overflow-scrolling:touch}
+.lp-tread .section{background:rgba(26,26,26,.94)}
+.lp-tk{text-align:center;color:var(--lime);font-weight:700;margin:20px 0 4px}
+.lp-gauge.big{margin:0 auto;width:260px;height:165px}
+.lp-gauge.big .lp-dig{font-size:64px}
+.lp-gauge.big small{position:absolute;left:0;right:0;bottom:0;text-align:center;color:#BDBDBD}
+.lp-tn{text-align:center;color:#fff}
+/* journal */
+.jr{position:fixed;inset:0;z-index:30;pointer-events:none}
+.jr.show{pointer-events:auto;background:rgba(0,0,0,.45)}
+.jr-in{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top) + 40px);background:#141414;border-radius:24px 24px 0 0;display:flex;flex-direction:column;color:#fff;animation:jrUp .18s ease-out}
+@keyframes jrUp{from{transform:translateY(40%)}to{transform:none}}
+.jr-hdl{height:18px;display:flex;justify-content:center;align-items:center;touch-action:none}
+.jr-hdl i{width:40px;height:4px;border-radius:2px;background:#555}
+.jr-hd{display:flex;align-items:center;justify-content:space-between;padding:0 14px 8px;touch-action:none}
+.jr-hd b{font-weight:800;font-size:17px}
+.jr-x{width:38px;height:38px;border-radius:50%;background:transparent;border:0;color:#fff;font-size:20px}
+.jr-ok{width:38px;height:38px;border-radius:50%;background:var(--lime);border:0;color:#0E0E0E;font-size:18px;font-weight:900}
+.jr-cur{padding:6px 16px 12px;border-bottom:1px solid #262626}
+.jr-cn{font-family:var(--display);font-weight:900;font-size:20px;text-transform:uppercase;margin-bottom:8px}
+.jr-pills{display:flex;gap:8px;flex-wrap:wrap}
+.jp{min-width:52px;height:38px;padding:0 12px;border-radius:99px;background:#262626;color:#fff;border:0;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.jp b{font-weight:800}
+.jp.ck{width:38px;min-width:38px;padding:0;border:2px solid #555;background:transparent;font-weight:900}
+.jp.ck.on{background:var(--lime);border-color:var(--lime);color:#0E0E0E}
+.jr-prev{color:#9A9A9A;font-size:12.5px;margin-top:8px}
+.jr-list{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 16px 0}
+.jr-bt{font-family:var(--display);font-weight:900;font-size:19px;text-transform:uppercase;margin:16px 0 8px}
+.jr-row{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px}
+.jr-row.sel{background:#232619}
+.jr-row .thumb{width:52px;height:52px;border-radius:10px;flex:0 0 52px;overflow:hidden}
+.jr-m{flex:1;min-width:0}
+.jr-n{font-weight:700;font-size:15px}
+.jr-lw{color:var(--lime);font-weight:800;font-size:13px}
+.jr-cs{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.jc{width:26px;height:26px;border-radius:50%;border:1.5px solid #5A5A5A;background:transparent;color:#CFCFCF;font-size:12px;font-weight:700;padding:0;display:grid;place-items:center}
+.jc.cur{border-color:var(--lime);color:var(--lime)}
+.jc.on{background:var(--lime);border-color:var(--lime);color:#0E0E0E;font-weight:900}
+.jr-sw{width:34px;height:34px;border-radius:50%;background:#262626;color:#fff;border:0;font-size:15px;flex:0 0 34px}
+.jr-kp{position:absolute;left:0;right:0;bottom:0;background:#1C1C1E;border-radius:18px 18px 0 0;padding:10px 8px calc(env(safe-area-inset-bottom) + 10px);z-index:2}
+.jr-kp[hidden]{display:none}
+.kp-hd{display:flex;align-items:center;justify-content:space-between;padding:4px 10px 10px}
+.kp-u{color:#BDBDBD;font-weight:700;font-size:14px}
+.kp-hd b{font-family:var(--display);font-weight:900;font-size:32px;color:#fff}
+.kp-hd b.ph{color:#777}
+.kp-done{background:transparent;border:0;color:var(--lime);font-weight:800;font-size:16px}
+.kp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.kp-g button{height:48px;border-radius:9px;background:#3A3A3C;color:#fff;border:0;font-size:24px;font-weight:500}
+.kp-g button:active{background:#555}
+/* summary */
+.lsum{text-align:center;padding-top:10px}
+.ls-badge{width:180px;height:180px;margin:6px auto 4px}
+.ls-svg{width:100%;height:100%}
+.ls-cap{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.ls-h1{font-family:var(--display);font-weight:900;font-size:30px;text-transform:uppercase;margin:4px 0 14px}
+.ls-streak{background:#1A1A1A;border-radius:18px;padding:14px 16px;text-align:left;margin:0 0 16px}
+.ls-streak .lk{font-weight:800;font-size:16px}
+.ls-streak .lt{color:#CFCFCF;font-size:14px;margin:4px 0 10px}
+.ls-streak .lt b{color:var(--lime)}
+.ls-streak .lbar{display:flex;gap:6px}
+.ls-streak .lbar i{flex:1;height:6px;border-radius:3px;background:#333}
+.ls-streak .lbar i.on{background:var(--lime)}
+.ls-meta{color:#BDBDBD;font-weight:700;font-size:13px;text-align:left}
+.ls-title{font-family:var(--display);font-weight:900;font-size:36px;line-height:1;text-transform:uppercase;text-align:left;margin:4px 0 14px;color:#fff}
+.ls-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;text-align:left;margin:0 0 16px;background:none;border:0;padding:0}
+.ls-grid div{display:flex;flex-direction:column}
+.ls-grid b{font-family:var(--display);font-weight:900;font-size:28px;line-height:1;color:#fff}
+.ls-grid span{color:#9E9E9E;font-size:12px;margin-top:4px}
+.ls-rate .ls-rk{color:#9E9E9E;font-size:13px;font-weight:700;margin:10px 0 6px;text-align:left}
+.ls-cont{display:block;width:100%;height:54px;border-radius:99px;background:transparent;border:1.5px solid #FAFAFA;color:#fff;font-family:var(--display);font-weight:900;font-size:17px;letter-spacing:.08em;text-transform:uppercase}
+/* tap-through rest: Ladder rest screen */
+.sheet{top:0 !important;bottom:0 !important;left:0;right:0;transform:none !important;transition:opacity .12s !important;opacity:0}
+.sheet.show{opacity:1}
+.sheet .in{position:absolute;inset:0;max-width:none;border-radius:0 !important;background:rgba(10,10,10,.94) !important;box-shadow:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 18px calc(env(safe-area-inset-bottom) + 28px) !important}
+.sheet .sheetnx{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 20px);margin:0;background:rgba(58,57,60,.92);border-radius:16px;padding:10px;justify-content:flex-start;color:var(--lime)}
+.sheet .sheetnx .nxn{color:#fff}
+.sheet .l{font-family:var(--display) !important;font-weight:900;font-size:34px !important;letter-spacing:.04em !important;opacity:1 !important;color:#fff;text-transform:uppercase}
+.sheet .t{font-family:var(--display) !important;font-weight:900;font-size:120px !important;line-height:.95;letter-spacing:0 !important;color:#fff;margin:0 0 18px !important}
+.sheet .bar{width:100%;max-width:420px;height:4px !important;background:rgba(255,255,255,.15)}
+.sheet .bar i{background:var(--lime) !important}
+.sheet .btns{width:100%;max-width:420px}
+.sheet .btns button{border-radius:99px !important;background:rgba(255,255,255,.12) !important;color:#fff !important}
+.sheet .btns .skip{background:var(--lime) !important;color:#0E0E0E !important}
 
 </style>
 </head>
@@ -2551,7 +2770,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 9, 2026 11:14 PM ET";
+var BUILD = "Dec 10, 2026 12:08 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -2750,6 +2969,7 @@ function render(){
   if(parseHash().step !== undefined && ALLDAYS[state.day] && (rest || hold || (state.sets && Object.keys(state.sets).length))) stepPersist(true);
   stopHold(); hideRest(); closeModal(); closeIgSheet();
   stopPlayer(); window.scrollTo(0,0);
+  document.body.classList.remove("lp-on"); app.classList.remove("lpcov-on"); window.onscroll = null; try{ lpJournalClose(); }catch(e){}
   document.querySelectorAll(".confetti").forEach(function(c){ c.remove(); });
   var q = parseHash();
   syncBrowse();
@@ -3304,76 +3524,7 @@ function renderCredits(){
   document.getElementById("back").onclick = function(){ go("#settings"); };
 }
 
-function renderOverview(){
-  var d = ALLDAYS[state.day];
-  var nEx = d.blocks.reduce(function(a,b){ return a + b.items.length; }, 0);
-  var html = '<div class="topbar"><button class="iconbtn" id="home" aria-label="Back">‹</button><div></div><div style="width:44px"></div></div>' +
-     (function(){ var poster = firstSessionPoster(sessionMoves(d)); return '<div class="hero'+(poster?' has-photo':'')+'"'+(poster?' style="background-image:url('+poster+')"':'')+'>'; })() + '<div class="k">'+workoutTag(d)+(doneThisWeek(d.base)?' · ✓ Done this week':'')+'</div><h1>'+d.title+'</h1><div class="tmeta">'+planMinutes(d)+' min · '+esc(d.focus||'')+'</div>' +
-    '<div class="pills"><span class="pill">⏱ ~'+planMinutes(d)+' min'+(d.home ? '' : isQ(d.ver) ? ' · walk optional' : ' incl. walk')+'</span><span class="pill">'+nEx+' exercises</span><span class="pill">'+d.focus+'</span></div></div>' +
-    (d.bonus ? '<div class="tip bonus">⭐ Optional bonus day. It doesn’t change your Mon–Fri plan or weekly count.</div>' : verSwitchHtml(d)) +
-    (d.home ? '<div class="tip">🏡 Afternoon burn circuit: 40s on / 15s off, a Burnout on the last round, a short Finisher, then a 4-round spin. Last round: 0–1 reps in the tank.</div>' : '<div class="tip">💡 Finish every set of a machine, then move on. Last set: go until you have 0–1 reps left in the tank.</div>') +
-    (d.inspired ? '<p class="inspired">Workout inspired by <a href="'+esc(d.inspired.url)+'" target="_blank" rel="noopener">@'+esc(d.inspired.handle)+'</a></p>' : '');
-  var w = d.warmup;
-  var wg = circuitPlan(d)[0];
-  html += '<div class="section"><div class="h"><b>Warm-up</b><span>'+Math.round(wg.list.reduce(function(a, x){ return a + x.s; }, 0)/30)/2+' min · timed</span></div>';
-  html += '<div class="d" style="padding:0 4px 8px">'+esc(warmText(d, w))+' (Tap-through mode)</div>';
-  (wg.list || []).forEach(function(x, j){
-    var nm = x.ex ? EX[x.ex].name : WU[x.wu].name;
-    var thumb = x.ex ? picHtml(x.ex, "thumb") : '<div class="thumb ph"><div class="e">'+(WU[x.wu].icon||"🔥")+'</div></div>';
-    html += '<div class="row peekrow">'+thumb+'<div style="flex:1;min-width:0"><div class="n">'+esc(nm)+'</div><div class="d">'+x.s+'s</div></div>' +
-      (x.ex ? igChipHtml(x.ex) : '') +
-      '<button class="swapmini" data-swap="warm:'+j+'" aria-label="Swap exercise">⇄ Swap</button></div>';
-  });
-  html += '</div>';
-  circuitPlan(d).forEach(function(g){
-    if(g.k === "warm" || g.k === "cool" || g.k === "treadmill") return;
-    var right = g.meta;
-    var headBadge = g.k==='circuit' ? ' <span class="badge-circ">40s / 15s</span>' : '';
-    html += '<div class="section"><div class="h"><b>'+esc(g.title)+headBadge+'</b><span>'+right+'</span></div>';
-    g.items.forEach(function(x, j){
-      var p = x.p, p0 = x.p0 || p;
-      if(!p || !p.ex) return;
-      if(g.k === "spin"){
-        html += '<div class="row"><div class="thumb">🚴</div><div style="flex:1;min-width:0"><div class="n">Spin bike</div><div class="d">'+esc(g.meta || (g.rounds + " rounds"))+'</div></div></div>';
-        return;
-      }
-      var lw = showWeight(p) ? lastLift(p.ex) : null;
-      var secs = g.pumpSecs ? g.pumpSecs : ((g.k === "finisher") ? workSecs(p, 1, g.q) : gymSetSecs(d.key, setSecs(p)));
-      var what = g.pumpSecs ? (g.pumpSecs + 's pump') : (p.hold ? p.hold + ' sec hold' + (p.each ? ' / ' + p.each : '') : (d.asWritten && p.scheme && p.scheme.length ? schemeLabel(p) : 'aim ' + p.reps + ' reps') + (p.each ? ' / ' + p.each : ''));
-      var badges = (g.burnout ? ' <span class="badge-burn">Burnout</span>' : '') + (g.pumpSecs ? ' <span class="badge-fin">Finisher</span>' : '');
-      var bits = (g.pumpSecs ? (g.pumpSecs + 's pump') : (g.rounds + ' sets · ' + secs + 's · ' + what));
-      if(p.tag) bits += ' · ' + p.tag;
-      if(p.wt) bits += ' · try ' + p.wt;
-      if(lw) bits += ' · last ' + lw.w + ' lbs';
-      if(g.challenge) bits += ' · 🎯 Challenge set';
-      if(p.burnout) bits += ' · ' + burnLabel(p);
-      if(p.isoHold) bits += ' · last set +' + p.isoHold + 's hold';
-      html += '<div class="row peekrow" data-ovpeek="'+x.bi+':'+x.i+'" role="button">'+picHtml(p.ex, "thumb")+'<div style="flex:1;min-width:0"><div class="n">'+esc(exName(p))+badges+'</div><div class="d">'+esc(bits)+'</div><div class="feel">Feel it here · '+esc(feelLine(p.ex))+'</div>'+(p.orig ? '<div class="swapped">⇄ Swapped from '+esc(EX[p.orig].name)+'</div>' : '')+'</div>' +
-        (p.ex ? igChipHtml(p.ex) : '') +
-        '<button class="swapmini" data-swap="'+x.bi+':'+x.i+'" aria-label="Swap exercise">⇄ Swap</button></div>';
-    });
-    html += '</div>';
-  });
-  if(!d.home) html += treadmillCardHtml();
-  html += goalsHtml() + foodHtml();
-  html += '<div class="sticky"><button class="cta play" id="play">Start workout</button><button class="manual" id="start">or tap through sets at my own pace</button></div>';
-  app.innerHTML = html;
-  document.getElementById("home").onclick = function(){ go(homeHash()); };
-  document.getElementById("start").onclick = function(){ state.sets = {}; requestWake(); go(withWk("#day="+d.key+"&step=0")); };
-  document.getElementById("play").onclick = function(){ PL = null; go(withWk("#day="+d.key+"&play=1")); };
-  bindGoals(); bindFood();
-  app.querySelectorAll("[data-ver]").forEach(function(b){ b.onclick = function(){ go(withWk("#day=" + b.dataset.ver)); }; });
-  bindSwapButtons(app, d.key);
-  bindIgButtons(app);
-  bindTreadmill(function(){ if(PL && !PL.started) renderPlayReady(); else if(!(PL && PL.started)) renderOverview(); });
-  app.querySelectorAll("[data-ovpeek]").forEach(function(b){
-    b.onclick = function(){
-      var a = b.dataset.ovpeek.split(":"), moves = sessionMoves(d), mi = -1;
-      moves.forEach(function(m, i){ if(m.x.bi === +a[0] && m.x.i === +a[1]) mi = i; });
-      if(mi >= 0) openPeek(d, mi);
-    };
-  });
-}
+/* v7.0: renderOverview moved to the v7 block */
 
 // ---- STEP ----
 function renderStep(){
@@ -3725,39 +3876,7 @@ function onAppVisible(){
 }
 
 // ---- FINISH ----
-function renderFinish(){
-  var d = ALLDAYS[state.day]; markDone(d.base);
-  stepClear();
-  releaseWake();
-  var sess = load("mw_last_session", null);
-  if(!sess || sess.key !== d.key || sess.date !== ymd() || Date.now() - (sess.at || 0) > 6*3600e3) sess = null;
-  var strip = DAYS.map(function(x){ return '<span class="'+(doneThisWeek(x.key)?'on':'')+'">'+(doneThisWeek(x.key)?'✓':x.short)+'</span>'; }).join("");
-  var n = DAYS.filter(function(x){ return doneThisWeek(x.key); }).length;
-  var nEx = d.blocks.reduce(function(a,b){ return a + b.items.length; }, 0);
-  var st = workoutStreak(), ch = chalNow();
-  var cheer = CHEERS[(new Date().getDate() + d.base.length) % CHEERS.length];
-  var stats = '<div class="fstats"><div><b>'+(sess ? fmt(sess.secs) : '✓')+'</b><span>'+(sess ? 'time' : 'done')+'</span></div><div><b>'+(sess ? (sess.sets || sess.moves) : nEx)+'</b><span>sets done</span></div><div><b>🔥 '+st.weeks+'</b><span>week streak</span></div></div>';
-  var chalBox = "";
-  if(sess && sess.chal){
-    var beat = sess.chal.reps >= sess.chal.target, pr = sess.chal.isBest;
-    chalBox = '<div class="fchal'+(beat||pr ? ' won' : '')+'"><div class="fk">'+(pr ? "🎉 New best!" : beat ? "🎯 Challenge beaten" : "🎯 Challenge set")+'</div><b>'+sess.chal.reps+' reps</b><div class="sub">Target '+sess.chal.target+(sess.chal.bestBefore ? " · previous best "+sess.chal.bestBefore : "")+' · '+esc(sess.chal.name || "Challenge")+'</div></div>';
-  } else if(sess && !sess.partial){
-    var cg = circuitPlan(d).filter(function(g){ return g.challenge; })[0];
-    if(cg && cg.items && cg.items[0]) chalBox = '<div class="fchal"><div class="fk">🎯 Challenge set</div><div class="sub">You finished the session — log your '+esc(EX[cg.items[0].p.ex].name)+' reps next time to start a best.</div></div>';
-  }
-  var chal = '<div class="chal mini'+(ch.beat ? ' won' : '')+'"><div class="ch"><span>🏅 '+esc(ch.c.t)+'</span><span>'+ch.v+' / '+ch.g.target+' '+ch.c.unit+'</span></div><div class="pbar'+(ch.beat ? ' full' : '')+'"><i style="width:'+Math.min(100, ch.v/ch.g.target*100)+'%"></i></div>' +
-    '<div class="cs">'+(ch.beat ? '🎉 You beat this week’s challenge!' : (ch.c.auto ? 'Challenge update: '+Math.max(0, ch.g.target - ch.v)+' more '+unitN(ch.c.unit, Math.max(0, ch.g.target - ch.v))+' to beat it. You’re getting there.' : 'Try the challenge from the home screen whenever you have a minute.'))+'</div></div>';
-  var html = '<div class="finish"><div class="trophy">🏆</div><h1>'+(sess && sess.partial ? 'Nice work, that counts!' : "You did it!")+'</h1><p class="sub">'+d.day+' · '+(d.home ? 'Afternoon home · ' : '')+d.title+'</p>' + stats + chalBox +
-    '<p class="cheer">'+esc(cheer)+'</p>' + chal +
-    '<div class="weekstrip">'+strip+'</div><p class="sub" style="margin-bottom:8px">'+n+' of 5 this week · so proud of you 💛</p></div>' +
-    pumpHtml(d) +
-    goalsHtml() + '<div style="margin-top:14px"><button class="cta" id="home">Back to my week</button></div>';
-  app.innerHTML = html;
-  document.getElementById("home").onclick = function(){ go(homeHash()); };
-  bindGoals();
-  bindPump(d);
-  if(!chalCelebrate()) confettiBurst();
-}
+/* v7.0: renderFinish moved to the v7 block */
 function pumpKey(d){ return ymd() + "|" + d.key; }
 function pumpHtml(d){
   var all = load("mw_pump", {}) || {};
@@ -4377,14 +4496,14 @@ function bwList(){
 function fmtLbs(x){ return (Math.round(x*10)/10) + ""; }
 function chg(x){ x = Math.round(x*10)/10; return (x > 0 ? "+" : x < 0 ? "−" : "±") + Math.abs(x) + " lbs"; }
 function spark(l, w, h, big){
-  if(l.length < 2) return '<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><line x1="4" y1="'+(h/2)+'" x2="'+(w-4)+'" y2="'+(h/2)+'" stroke="#2A2A2A" stroke-width="3" stroke-linecap="round"/>'+(l.length ? '<circle cx="'+(w/2)+'" cy="'+(h/2)+'" r="'+(big?5:4)+'" fill="#E5FF00"/>' : '')+'</svg>';
+  if(l.length < 2) return '<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><line x1="4" y1="'+(h/2)+'" x2="'+(w-4)+'" y2="'+(h/2)+'" stroke="#2A2A2A" stroke-width="3" stroke-linecap="round"/>'+(l.length ? '<circle cx="'+(w/2)+'" cy="'+(h/2)+'" r="'+(big?5:4)+'" fill="#E6FF00"/>' : '')+'</svg>';
   var ts = l.map(function(x){ var a = x.d.split("-"); return new Date(+a[0], +a[1]-1, +a[2]).getTime(); });
   var t0 = ts[0], t1 = ts[ts.length-1], ws = l.map(function(x){ return +x.w; });
   var lo = Math.min.apply(null, ws) - 1, hi = Math.max.apply(null, ws) + 1, pad = big ? 14 : 5;
   var padL = big ? 44 : pad;
   var pts = l.map(function(x, i){ var X = padL + (t1 > t0 ? (ts[i]-t0)/(t1-t0) : i/(l.length-1)) * (w - padL - pad); var Y = pad + (hi - ws[i]) / (hi - lo) * (h - 2*pad); return [Math.round(X*10)/10, Math.round(Y*10)/10]; });
   var path = pts.map(function(q, i){ return (i ? "L" : "M") + q[0] + " " + q[1]; }).join(" ");
-  var dots = big ? pts.map(function(q){ return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4" fill="#E5FF00"/>'; }).join("") : '<circle cx="'+pts[pts.length-1][0]+'" cy="'+pts[pts.length-1][1]+'" r="4" fill="#E5FF00"/>';
+  var dots = big ? pts.map(function(q){ return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4" fill="#E6FF00"/>'; }).join("") : '<circle cx="'+pts[pts.length-1][0]+'" cy="'+pts[pts.length-1][1]+'" r="4" fill="#E6FF00"/>';
   var mx = Math.max.apply(null, ws), mn = Math.min.apply(null, ws), yOf = function(v){ return Math.round((pad + (hi - v) / (hi - lo) * (h - 2*pad))*10)/10; };
   var ylab = big ? '<line x1="'+padL+'" x2="'+(w-pad)+'" y1="'+yOf(mx)+'" y2="'+yOf(mx)+'" stroke="#2A2A2A" stroke-dasharray="3 4"/><text x="2" y="'+(yOf(mx)+4)+'" font-size="11" font-weight="700" fill="#8a7068">'+fmtLbs(mx)+'</text>' +
     (mn < mx ? '<line x1="'+padL+'" x2="'+(w-pad)+'" y1="'+yOf(mn)+'" y2="'+yOf(mn)+'" stroke="#2A2A2A" stroke-dasharray="3 4"/><text x="2" y="'+(yOf(mn)+4)+'" font-size="11" font-weight="700" fill="#8a7068">'+fmtLbs(mn)+'</text>' : '') : '';
@@ -4910,7 +5029,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "6.53 40s everywhere";
+var APPVER = "7.0 Ladder redesign";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -5210,7 +5329,7 @@ function buildTimeline(d){
       }
     });
   });
-  S.unshift({k:"ready", g:G[0], gi:0, secs:10});
+  /* v7.0: no 10 s "Get ready" segment: the workout starts on the first warm-up move */
   // v6.50: scheduled gym — after the LAST set of each move, a 40 s rest before the next move begins (and before the treadmill walk).
   // It is a normal rest segment (same rest screen, +15 s / skip), flagged moveRest so the header says "Rest · next move".
   if(!d.home && !d.bonus){
@@ -5320,7 +5439,7 @@ function plPersist(force){
   var now = Date.now();
   if(!force && now - _plSaved < 800) return;
   _plSaved = now;
-  save(PL_STORE, {v:1, key:PL.key, i:PL.i, started:true, paused:!!PL.paused, holdForInput:!!PL.holdForInput, holdForWalk:!!PL.holdForWalk, walkTimer:PL.walkTimer||0, startedAt:PL.startedAt, endAt:PL.endAt, left:PL.left, segTotal:PL.segTotal, extra:PL.extra||0, done:PL.done, exDone:PL.exDone, logged:PL.logged||{}, moves:PL.moves||0, active:PL.active||0, chal:PL.chal||null});
+  save(PL_STORE, {v:2, reps:PL.reps||{}, key:PL.key, i:PL.i, started:true, paused:!!PL.paused, holdForInput:!!PL.holdForInput, holdForWalk:!!PL.holdForWalk, walkTimer:PL.walkTimer||0, startedAt:PL.startedAt, endAt:PL.endAt, left:PL.left, segTotal:PL.segTotal, extra:PL.extra||0, done:PL.done, exDone:PL.exDone, logged:PL.logged||{}, moves:PL.moves||0, active:PL.active||0, chal:PL.chal||null});
 }
 function plRestore(d){
   var st = load(PL_STORE, null);
@@ -5328,7 +5447,9 @@ function plRestore(d){
   if(!st.startedAt || Date.now() - st.startedAt > 4*3600*1000){ plClearPlay(); return null; }
   var pl = plNew(d);
   pl.started = true;
-  pl.i = Math.max(0, Math.min(pl.S.length - 1, +st.i || 0));
+  // v7.0: builds before 7.0 had a 10 s get-ready segment at index 0, so an older save is shifted back by one
+  pl.i = Math.max(0, Math.min(pl.S.length - 1, (+st.i || 0) - (st.v === 2 ? 0 : 1)));
+  pl.reps = st.reps && typeof st.reps === "object" ? st.reps : {};
   pl.paused = !!st.paused;
   pl.holdForInput = false;
   pl.startedAt = st.startedAt;
@@ -5385,16 +5506,7 @@ function plCatchUp(quiet){
   plPersist(true);
   return moved;
 }
-function renderPlayer(){
-  var d = ALLDAYS[state.day];
-  if(!PL || PL.key !== d.key) PL = plRestore(d) || plNew(d);
-  if(!PL.started) return renderPlayReady();
-  if(!PL.paused) plCatchUp(true);
-  if(!PL) return;
-  PL.demoKey = null; app.innerHTML = '<div id="pdemo"></div><div id="pbody"></div>';
-  plSegRender(); plUpdate(true);
-  if(!PL.paused) plRun();
-}
+/* v7.0: renderPlayer moved to the v7 block */
 function togglesHtml(){
   return '<div class="ptoggles"><button class="ptog'+(soundOn() ? '' : ' off')+'" id="tgSound">'+(soundOn() ? '🔔 Sound cues on' : '🔇 Sound cues off')+'</button></div>' +
     (soundOn() ? '<p class="sub small" style="text-align:center;margin:0 0 8px">Short beeps play alongside your music. Nothing plays while you\'re in another app.</p>' : '');
@@ -5436,42 +5548,7 @@ function planListHtml(d){
     return '<div class="pgl"><div class="pgt"><b>'+esc(g.title)+'</b><span>'+esc(meta||"")+'</span></div>'+body+'</div>';
   }).join("");
 }
-function renderPlayReady(){
-  var d = ALLDAYS[state.day], mins = planMinutes(d);
-  var nEx = d.blocks.reduce(function(a,b){ return a + b.items.length; }, 0);
-  var html = '<div class="topbar"><button class="iconbtn" id="pback" aria-label="Back">‹</button><div class="ftitle">Press play</div><div style="width:44px"></div></div>' +
-    '<div class="hero play"><div class="k">'+esc(workoutTag(d))+'</div><h1>'+esc(d.title)+'</h1>' +
-    '<div class="pills"><span class="pill">⏱ ~'+mins+' min'+(d.home ? '' : isQ(d.ver) ? ' · walk optional' : ' incl. walk')+'</span><span class="pill">'+nEx+' exercises</span><span class="pill">Hands-free</span></div></div>' +
-    '<p class="sub" style="margin:0 2px 10px">One tap and it runs the whole thing: warm-up, every lift and rests. Follow the video and the on-screen countdown. Gym days end with an optional treadmill walk, not a stretch cool-down. Your music keeps playing unless you turn Sound cues on.</p>' +
-    '<div class="section plan">'+planListHtml(d)+'</div>' +
-    togglesHtml() +
-    '<button class="bigplay" id="pgo" aria-label="Start follow-along workout"><span>▶</span></button><div class="bigplayl">Start workout</div>' +
-    '<p class="sub small" style="text-align:center;margin:8px 0 0">The screen stays awake while it runs.</p>' +
-    '<button class="linkbtn" id="pmanual" style="display:block;margin:10px auto 0">Rather tap through sets at your own pace ›</button>';
-  app.innerHTML = html;
-  bindSwapButtons(app, d.key);
-  bindTreadmill(function(){ if(PL && !PL.started) renderPlayReady(); else if(!(PL && PL.started)) renderOverview(); });
-  document.getElementById("pback").onclick = function(){ PL = null; go("#day=" + d.key); };
-  document.getElementById("pmanual").onclick = function(){
-    PL = null; plClearPlay();
-    var saved = load(STEP_STORE, null);
-    if(saved && saved.key === d.key && Date.now() - (saved.at || saved.startedAt || 0) < 4*3600*1000){
-      state.sets = saved.sets || {};
-      requestWake();
-      return go("#day=" + d.key + "&step=" + (saved.step || 0));
-    }
-    state.sets = {}; requestWake(); go("#day=" + d.key + "&step=0");
-  };
-  bindToggles();
-  document.getElementById("pgo").onclick = function(){
-    stepClear();
-    primeAudio(); say("Let's go! " + d.title + ". Get ready."); requestWake();
-    PL.started = true; PL.paused = false; PL.startedAt = Date.now();
-    plSetSeg(0, false, true);
-    PL.demoKey = null; app.innerHTML = '<div id="pdemo"></div><div id="pbody"></div>'; window.scrollTo(0,0);
-    plSegRender(); plUpdate(); plRun();
-  };
-}
+/* v7.0: renderPlayReady moved to the v7 block */
 function plRun(){ stopPlayer(); PL.lastT = Date.now(); PL.iv = setInterval(plTick, 200); }
 function plSetSeg(i, carry, quiet){
   var s = PL.S[i], now = Date.now();
@@ -5524,6 +5601,7 @@ function plTick(){
   var left = (PL.endAt - now) / 1000, whole = Math.ceil(left);
   if(whole !== PL.lastWhole){
     PL.lastWhole = whole;
+    if(whole === 10 && PL.segTotal >= 20 && s && (s.k === "work" || s.k === "warm" || s.k === "rest" || s.k === "cool" || s.k === "trans")) lpTenCue(s);
     if(s.half && !PL.halfDone && left <= PL.segTotal / 2 && left > 3){ PL.halfDone = true; tone(660, 0.18, 0.35); tone(990, 0.22, 0.35, 0.2); say("Switch sides."); }
   }
   if(left <= 0){
@@ -5556,24 +5634,8 @@ function plBack(){
   plSetSeg(target, false); if(PL.paused){ PL.left = PL.S[target].secs; }
   plSegRender(); plUpdate();
 }
-function plPause(){
-  if(!PL || PL.paused) return;
-  PL.left = Math.max(0, (PL.endAt - Date.now()) / 1000); PL.paused = true; stopPlayer();
-  try{ if(soundOn() && window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
-  plPersist(true); plUpdate(true);
-}
-function plResume(){
-  if(!PL || !PL.paused) return;
-  if(PL.S[PL.i] && PL.S[PL.i].k === "treadmill" && !PL.walkTimer) return;
-  primeAudio(); requestWake();
-  var m = document.getElementById("pmsg"); if(m) m.remove();
-  if(PL.holdForInput && PL.left <= 0){
-    PL.holdForInput = false; PL.paused = false; PL.endAt = Date.now();
-    plAdvance(false); plPersist(true); return;
-  }
-  PL.holdForInput = false; PL.paused = false; PL.endAt = Date.now() + PL.left * 1000;
-  plPersist(true); plRun(); plUpdate(true);
-}
+/* v7.0: plPause moved to the v7 block */
+/* v7.0: plResume moved to the v7 block */
 function plSegKind(s){ if(s.chal) return "Challenge"; if(s.sprint) return "All-out"; if(s.easy) return "Easy spin"; if(s.burn) return "AMRAP"; if(s.k === "treadmill" || (s.g && s.g.k === "treadmill")) return "Treadmill"; if(s.g && s.g.k === "finisher" && s.k === "work") return "Finisher"; return {ready:"Get ready", warm:"Warm-up", work:"Work", rest:"Rest", trans:"Next up", cool:"Cool-down", spin:"Spin"}[s.k]; }
 function plLiftCounts(){
   var groups = [];
@@ -5618,134 +5680,9 @@ function plDemo(x){
   return '<div class="demo wu" id="demo"><div class="dposter ph"><div class="e">'+w.icon+'</div><div class="t">'+esc(w.name)+'</div></div><div class="dshade"></div><div class="dtop">'+top+'</div></div>';
 }
 function nx0Name(s){ var n = s && s.nx != null ? PL.S[s.nx] : null; return n ? moveName(n) : ""; }
-function plSegRender(){
-  var s = PL.S[PL.i], x = plDisplaySeg(), isBreak = x !== s;
-  if(s && s.k === "treadmill"){
-    PL.demoKey = "treadmill";
-    document.getElementById("pdemo").innerHTML = plTopHtml();
-    document.getElementById("pclose").onclick = plClose;
-    var html;
-    if(PL.walkTimer){
-      html = '<div class="pmeta"><span class="pkind">Treadmill</span><span class="pgrp">Your pace · '+PL.walkTimer+' min incline</span></div>' +
-        '<div class="pmain"><div class="ring" id="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52"/></svg>' +
-        '<div class="rt"><div><b id="ringT">0:00</b><small id="ringL">left</small></div></div></div>' +
-        '<div class="pinfo"><h2 class="pname">Treadmill walk</h2><div class="paim">Incline, your pace. When the timer ends we’ll add it toward today’s walk goal.</div></div></div>' +
-        '<div class="pctl"><button class="pcb" id="pprev" aria-label="Back">'+ICO.prev+'</button><button class="pcb pp" id="ppause" aria-label="Pause">'+ICO.pause+'</button><button class="pcb" id="pskip" aria-label="Skip">'+ICO.next+'</button></div>' +
-        togglesHtml();
-    } else {
-      html = treadmillCardHtml({play:1}) + togglesHtml();
-    }
-    document.getElementById("pbody").innerHTML = html;
-    if(PL.walkTimer){
-      document.getElementById("ppause").onclick = function(){ if(PL.paused) plResume(); else plPause(); };
-      document.getElementById("pskip").onclick = function(){
-        var ran = Math.round(((PL.segTotal || 0) - (PL.left || 0)) / 60);
-        if(ran > 0) logWalkMins(ran);
-        PL.walkTimer = 0; plFinish(false);
-      };
-      document.getElementById("pprev").onclick = function(){ PL.walkTimer = 0; PL.holdForWalk = true; PL.paused = true; stopPlayer(); plSegRender(); };
-    } else {
-      bindTreadmill(function(){ plSegRender(); }, function(){ plFinish(false); });
-    }
-    bindToggles();
-    return;
-  }
-  // keep the looping demo playing if the move didn't change (rest → same move, or next set)
-  var dk = (x.ex || "") + "|" + (x.wu || "");
-  // v6.44: commit the typed weight before this re-render rebuilds the box (replacing a focused input does not always fire blur on iPhone).
-  var act = document.activeElement;
-  if(act && act.id === "wIn"){ try{ act.dispatchEvent(new Event("change")); }catch(e){} act.blur(); }
-  if(dk !== PL.demoKey){ PL.demoKey = dk; document.getElementById("pdemo").innerHTML = plDemo(x); bindDemo(); document.getElementById("pclose").onclick = plClose; }
-  var g = s.g, grp = g.title + (s.rounds && g.k !== "warm" && g.k !== "cool" ? " · Set " + (s.k === "rest" ? Math.min(s.rounds, s.round + 1) : s.round) + " of " + s.rounds : "");
-  if(s.k === "ready") grp = "Starting with: " + g.title;
-  if(s.groupStart) grp = "Next: " + g.title + (g.rounds ? " · " + g.rounds + " sets" : "");
-  if(s.k === "rest" && s.moveRest) grp = nx0Name(s) ? "Next: " + nx0Name(s) : "Next move";
-  var cue = x.ex && EX[x.ex] ? EX[x.ex].cue : (WU[x.wu] || {}).cue || "";
-  var aim = aimText(x);
-  var kindCls = s.chal ? "chal" : (s.g && s.g.k === "finisher" && s.k === "work" ? "fin" : s.k);
-  var html = '<div class="pmeta"><span class="pkind k-'+kindCls+'">'+plSegKind(s)+'</span><span class="pgrp">'+esc(grp)+'</span></div>' +
-    '<div class="pmain"><div class="ring k-'+kindCls+'" id="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52"/></svg>' +
-    '<div class="rt"><div><b id="ringT">0:00</b><small id="ringL">'+(isBreak ? "rest" : "left")+'</small></div></div></div>' +
-    '<div class="pinfo">'+(isBreak ? '<div class="pnx">Up next</div>' : '')+'<h2 class="pname">'+esc(moveName(x))+'</h2><div class="paim">'+esc(aim)+'</div>' +
-    (x.p && x.p.orig ? '<div class="swapped">⇄ Swapped from '+esc(EX[x.p.orig].name)+'</div>' : '') +
-    (function(){
-      var ref = swapRefFromSeg(x);
-      return ref ? '<button class="pswap" id="pswap" aria-label="Swap exercise">⇄ Swap</button>' : '';
-    })() +
-    '</div></div>' +
-    '<div class="pctl"><button class="pcb" id="pprev" aria-label="Back">'+ICO.prev+'</button><button class="pcb pp" id="ppause" aria-label="Pause">'+ICO.pause+'</button><button class="pcb" id="pskip" aria-label="Skip">'+ICO.next+'</button></div>' +
-    ((s.k === "rest" || s.k === "trans") ? '<button class="padd" id="padd">+15 sec</button>' : '') +
-    (function(){
-      var prev = PL.S[PL.i-1];
-      if(!(prev && prev.chal && (s.k === "rest" || s.k === "trans") && !PL.chal)) return "";
-      var tgt = challengeTarget(prev.p), best = prBest(prev.p.ex);
-      PL._chalAsk = prev;
-      return '<div class="challog" id="challog"><div class="cl">Challenge set</div><div class="ct">How many clean reps? Beat '+tgt+(best ? " · best "+best : "")+'</div><div class="chalstep"><button type="button" id="chalMinus" aria-label="Less">−</button><b id="chalN">'+tgt+'</b><button type="button" id="chalPlus" aria-label="More">+</button></div><button class="cta" id="chalSave">Save my reps</button></div>';
-    })() +
-    (effortCue(x) && !(s.k === "rest" && s.moveRest) ? '<p class="note effort">'+esc(effortCue(x))+'</p>' : '') + (cue ? '<p class="note">'+esc(cue)+'</p>' : '');
-  // Ladder-style "up next" (what comes after the move on screen)
-  var after = null;
-  for(var j = (isBreak ? s.nx : PL.i) + 1; j < PL.S.length; j++){ var k = PL.S[j].k; if(k === "work" || k === "warm" || k === "cool" || k === "treadmill"){ after = PL.S[j]; break; } }
-  html += after ? '<div class="upnext">' + (after.ex && EX[after.ex] ? picHtml(after.ex, "thumb") : '<div class="thumb ph"><div class="e">'+((WU[after.wu]||{}).icon||"🔥")+'</div></div>') +
-      '<div class="um"><div class="uk">'+(isBreak ? 'After that' : 'Up next')+'</div><div class="un">'+esc(moveName(after))+'</div><div class="ud">'+esc(after.g.title + (after.k === "work" ? " · set " + after.round + " of " + after.rounds : "") + " · " + secWords(after.secs))+'</div></div>' +
-      (swapRefFromSeg(after) ? '<button class="swapmini" id="pswapNext" aria-label="Swap next exercise">⇄ Swap</button>' : '') +
-      '</div>'
-    : '<div class="upnext"><div class="thumb ph"><div class="e">🏁</div></div><div class="um"><div class="uk">Up next</div><div class="un">Finish 🎉</div></div></div>';
-  if(x.p && showWeight(x.p) && x.k === "work" && !x.drop) html += '<div style="height:10px"></div>' + weightHtml(x.p);
-  html += togglesHtml() + '<div style="height:18px"></div>';
-  document.getElementById("pbody").innerHTML = html;
-  if(x.p && showWeight(x.p) && x.k === "work" && !x.drop) bindWeight(x.p);
-  document.getElementById("ppause").onclick = function(){ if(PL.paused) plResume(); else plPause(); };
-  document.getElementById("pskip").onclick = function(){ primeAudio(); var wasP = PL.paused; plAdvance(false); if(wasP){ PL.left = PL.S[PL.i].secs; plUpdate(true); } };
-  document.getElementById("pprev").onclick = function(){ primeAudio(); plBack(); };
-  var psw = document.getElementById("pswap");
-  if(psw) psw.onclick = function(e){ e.stopPropagation(); var ref = swapRefFromSeg(x); if(ref) openSwap(PL.key, ref); };
-  var psn = document.getElementById("pswapNext");
-  if(psn) psn.onclick = function(e){ e.stopPropagation(); var ref = swapRefFromSeg(after); if(ref) openSwap(PL.key, ref); };
-  var add = document.getElementById("padd"); if(add) add.onclick = function(){ PL.endAt += 15000; PL.segTotal += 15; PL.extra += 15; if(PL.paused) PL.left += 15; plPersist(true); plUpdate(true); };
-  var cSave = document.getElementById("chalSave");
-  if(cSave){
-    var nEl = document.getElementById("chalN");
-    var n = parseInt(nEl && nEl.textContent, 10) || 10;
-    var minus = document.getElementById("chalMinus"), plus = document.getElementById("chalPlus");
-    if(minus) minus.onclick = function(){ n = Math.max(0, n - 1); nEl.textContent = n; };
-    if(plus) plus.onclick = function(){ n = n + 1; nEl.textContent = n; };
-    cSave.onclick = function(){
-      var prev = PL._chalAsk; if(!prev || !prev.p) return;
-      var tgt = challengeTarget(prev.p), bestBefore = prBest(prev.p.ex);
-      var rec = savePr(prev.p.ex, n);
-      PL.chal = {ex:prev.p.ex, name:(EX[prev.p.ex]||{}).name, reps:n, target:tgt, bestBefore:bestBefore, isBest:!!rec.isBest};
-      var box = document.getElementById("challog");
-      if(box){ var msg = rec.isBest ? "🎉 New best!" : "Saved"; box.innerHTML = '<div class="cl">' + msg + '</div><div class="ct">' + n + ' reps' + (n >= tgt ? ' — you beat it!' : '') + '</div>'; }
-      plPersist(true);
-    };
-  }
-  bindToggles();
-  if(PL.paused && (PL.holdForInput || PL.autoPaused)) plPausedMsg();
-}
-function plPausedMsg(){
-  if(document.getElementById("pmsg")) return;
-  var m = document.createElement("div"); m.id = "pmsg"; m.className = "pmsg";
-  m.textContent = PL.holdForInput ? "Log the weight you used, then tap ▶ to keep going." : "Paused. Tap ▶ when you’re ready.";
-  var c = document.querySelector(".pctl"); if(c) c.parentNode.insertBefore(m, c);
-}
-function plUpdate(full){
-  if(!PL) return;
-  var s = PL.S[PL.i], left = PL.paused ? PL.left : Math.max(0, (PL.endAt - Date.now()) / 1000);
-  var before = 0; for(var i = 0; i < PL.i; i++) before += PL.S[i].secs;
-  var total = tlSecs(PL.S) + PL.extra, el = before + (PL.segTotal - left);
-  var t = document.getElementById("ringT"); if(t) t.textContent = fmt(left);
-  var fg = document.getElementById("ringFg"); if(fg){ var C = 2 * Math.PI * 52; fg.style.strokeDasharray = C; fg.style.strokeDashoffset = C * (1 - Math.max(0, Math.min(1, left / PL.segTotal))); }
-  var pr = document.getElementById("plProg"); if(pr) pr.style.width = Math.min(100, el / total * 100) + "%";
-  plFillSegs();
-  var pl = document.getElementById("plLeft"); if(pl) pl.textContent = fmt(Math.max(0, total - el)) + " left";
-  var pc = document.getElementById("plCnt");
-  if(pc){
-    var c = plLiftCounts();
-    pc.textContent = c.spin ? "Spin" : (c.move >= 1 ? ("Move "+c.move+"/"+c.moves+(c.sets ? " · Set "+c.set+"/"+c.sets : "")) : (s.k==="treadmill" ? "Treadmill walk" : s.k==="warm" || s.k==="ready" ? "Warm-up" : ""));
-  }
-  var pp = document.getElementById("ppause"); if(pp && (full || pp.dataset.p !== String(PL.paused))){ pp.dataset.p = String(PL.paused); pp.innerHTML = PL.paused ? ICO.play : ICO.pause; pp.setAttribute("aria-label", PL.paused ? "Play" : "Pause"); pp.classList.toggle("paused", PL.paused); var r = document.getElementById("ring"); if(r) r.classList.toggle("paused", PL.paused); var rl = document.getElementById("ringL"); if(rl) rl.textContent = PL.paused ? "paused" : (plDisplaySeg() !== s ? "rest" : "left"); }
-}
+/* v7.0: plSegRender moved to the v7 block */
+/* v7.0: plPausedMsg moved to the v7 block */
+/* v7.0: plUpdate moved to the v7 block */
 function plClose(){
   if(!PL) return;
   var wasRunning = !PL.paused; plPause();
@@ -5754,15 +5691,7 @@ function plClose(){
   } else if(confirm("Leave this workout?")){ var k = PL.key; PL = null; plClearPlay(); return go("#day=" + k); }
   if(wasRunning) plResume();
 }
-function plFinish(partial){
-  var d = PL.d, works = PL.S.filter(function(s){ return s.k === "work"; }).length;
-  var setsDone = PL.S.filter(function(s){ return s.k === "work" && s.g && s.g.k !== "spin"; }).filter(function(s, i, a){ /* counted via PL.moves */ return true; }).length;
-  var sess = {date:ymd(), day:d.base, key:d.key, title:d.title, secs:Math.round(PL.active/1000), moves:PL.moves, of:works, sets:PL.moves, ex:Object.keys(PL.exDone).length, partial:!!partial, at:Date.now(), chal:PL.chal || null};
-  var l = load("mw_sessions", []); if(!Array.isArray(l)) l = []; l.push(sess); save("mw_sessions", l.slice(-150)); save("mw_last_session", sess);
-  stopPlayer(); PL = null; plClearPlay(); stepClear();
-  say(partial ? "Nice work. That counts." : "You did it! What a workout.");
-  go("#day=" + d.key + "&done=1");
-}
+/* v7.0: plFinish moved to the v7 block */
 function plOnBackground(){ if(PL && PL.started) plPersist(true); }
 function plOnForeground(quiet){
   if(!PL || !PL.started) return;
@@ -5774,6 +5703,626 @@ function plOnForeground(quiet){
     plUpdate(true);
     if(!PL.paused) plRun();
   } else { plUpdate(true); }
+}
+
+// =================== v7.0 LADDER-STYLE WORKOUT: cover, preview, full-bleed player, rest, paused, journal, summary ===================
+function $id(id){ return document.getElementById(id); }
+var LP_N = 31;
+function lpTicksSvg(){
+  var h = '<svg class="lp-gsvg" viewBox="0 0 240 152" aria-hidden="true">';
+  for(var i = 0; i < LP_N; i++){
+    var a = (200 - i * 220 / (LP_N - 1)) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    h += '<line class="tk" x1="'+(120+86*c).toFixed(1)+'" y1="'+(112-86*s).toFixed(1)+'" x2="'+(120+106*c).toFixed(1)+'" y2="'+(112-106*s).toFixed(1)+'"/>';
+  }
+  return h + '</svg>';
+}
+function lpBlockEmoji(g){ return ({warm:"🔥", strength:"💪", sets:"💥", finisher:"⚡", circuit:"🔁", spin:"🚴", treadmill:"🚶‍♀️", cool:"🧘‍♀️"})[g && g.k] || "💪"; }
+function lpBlockTitle(g){ if(!g) return ""; return (g.k === "warm" ? "Warm-up" : g.k === "treadmill" ? "Treadmill walk" : g.k === "cool" ? "Cool-down" : (g.title || "Block")) + " " + lpBlockEmoji(g); }
+function lpBlockMins(g, d){
+  if(!g) return "";
+  if(g.k === "treadmill") return "10 min";
+  if(g.k === "warm" || g.k === "cool"){ var t = (g.list || []).reduce(function(a, w){ return a + ((g.k === "warm" && !d.home && !d.bonus) ? Math.min(w.s, GYM_SET_SECS_TO) : w.s); }, 0); return Math.max(1, Math.round(t / 60 * 2) / 2) + " min"; }
+  try{ var S = buildTimeline(d).filter(function(s){ return s.g === g; }); var t2 = tlSecs(S); if(t2) return Math.max(1, Math.round(t2 / 60)) + " min"; }catch(e){}
+  return g.meta || "";
+}
+function lpRepInfo(x){
+  if(!x || !x.p || x.k !== "work") return null;
+  var p = x.p;
+  if(x.sprint || x.easy || p.spin) return null;
+  if(p.hold) return {n: p.hold + "s", l: "hold" + (p.each ? " / " + p.each : "")};
+  if(x.burn || x.amrap || x.chal) return {n: "MAX", l: "reps"};
+  var r0 = setReps(p, x.round), m = /\d+/.exec(r0 == null ? "" : String(r0));
+  if(!m) return null;
+  return {n: m[0], l: "reps" + (p.each ? " / " + p.each : "")};
+}
+function lpCountTxt(x){
+  if(!x) return "";
+  if(x.k === "work"){ var r = lpRepInfo(x); if(!r) return ""; return /^\d+$/.test(r.n) ? r.n + "x" : r.n; }
+  if(x.k === "warm" || x.k === "cool") return x.secs + "s";
+  return "";
+}
+function lpSetTxt(x){
+  if(!x) return "";
+  if(x.k === "treadmill") return "";
+  if(x.rounds) return (x.round || 1) + " of " + x.rounds;
+  return "1 of 1";
+}
+function lpSetWord(x){ return !x ? "" : x.k === "treadmill" ? "Treadmill walk" : (x.k === "warm" ? "Warm-up " : x.k === "cool" ? "Cool-down " : "Set ") + lpSetTxt(x); }
+function lpIgSrc(ex){ var d = igDemoForEx(ex), s = d ? igShort(d.url) : ""; return s ? "https://www.instagram.com/p/" + s + "/embed/" : ""; }
+function lpThumb(x){
+  if(x && x.ex && EX[x.ex]) return picHtml(x.ex, "thumb");
+  return '<div class="thumb ph"><div class="e">'+(x && x.k === "treadmill" ? "🚶‍♀️" : ((WU[x && x.wu] || {}).icon || "🔥"))+'</div></div>';
+}
+
+// ---- full-bleed demo stage ----
+function lpStageHtml(x){
+  var ex = x && x.ex && EX[x.ex] ? x.ex : null;
+  var a = ex ? demoAsset(ex) : null, ig = ex ? lpIgSrc(ex) : "";
+  var icon = ex ? EX[ex].icon : (x && x.k === "treadmill" ? "🚶‍♀️" : ((WU[x && x.wu] || {}).icon || "🔥"));
+  var h = '<div class="lpm'+(ig ? ' ighas' : '')+'" id="demo">';
+  h += a ? '<img class="lpimg" src="'+a.urls[0]+'" alt="" decoding="async" draggable="false" onerror="this.style.display=\'none\'">' : '<div class="lpph">'+icon+'</div>';
+  if(ig) h += '<iframe id="ighero" class="lpig" title="'+esc(EX[ex].name)+' demo" data-ig="'+ig+'" scrolling="no" allow="encrypted-media; fullscreen; autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  return h + '</div><div class="lpshade"></div><div class="lpdim"></div>';
+}
+// Instagram's embed = 54 px header + a 4:5 media box (+ footer). Scale it so the media box covers the whole screen and the header/footer sit off-screen.
+function lpFitIg(){
+  var f = $id("ighero"); if(!f || !f.classList.contains("lpig")) return;
+  var vw = window.innerWidth || 390, vh = window.innerHeight || 844, mh = Math.max(vh, vw * 16 / 9, vw * 1.2513), W = mh / 1.2513; /* reels sit 9:16 inside the 4:5 box, so the video itself must also cover the width */
+  f.style.width = Math.ceil(W) + "px"; f.style.height = Math.ceil(54 + mh + 260) + "px";
+  f.style.left = Math.round((vw - W) / 2) + "px"; f.style.top = Math.round(-54 - (mh - vh) / 2) + "px";
+}
+window.addEventListener("resize", function(){ lpFitIg(); });
+function lpBindStage(){
+  var f = $id("ighero");
+  if(!f) return;
+  lpFitIg();
+  f.addEventListener("load", function(){ if((f.getAttribute("src") || "").indexOf("instagram.com") >= 0) f.classList.add("on"); });
+  if(appVisible()) scheduleIgHero();
+}
+
+// ---- player screens ----
+function lpTopHtml(x){
+  var ref = x ? swapRefFromSeg(x) : null;
+  return '<div class="lp-top"><div class="lp-st"><b id="plEl">0:00</b><i>·</i><b id="plPct">0%</b></div><div class="lp-tools">' +
+    '<button class="lp-ic" id="psound" aria-label="'+(soundOn() ? 'Sound cues on' : 'Sound cues off')+'">'+(soundOn() ? '🔔' : '🔇')+'</button>' +
+    (ref ? '<button class="lp-ic" id="pswap" aria-label="Swap exercise">⇄</button>' : '') + '</div></div>' +
+    '<div class="lp-prog"><div class="progress segs" id="plSegs"></div></div>';
+}
+function lpGestHtml(hole){
+  if(!hole) return '<div class="lpg" style="inset:0"></div>';
+  // leave the centre free so a tap there reaches Instagram's own play button
+  return '<div class="lpg" style="left:0;right:0;top:0;bottom:calc(50% + 62px)"></div><div class="lpg" style="left:0;right:0;top:calc(50% + 62px);bottom:0"></div>' +
+    '<div class="lpg" style="left:0;width:calc(50% - 62px);top:calc(50% - 62px);height:124px"></div><div class="lpg" style="right:0;width:calc(50% - 62px);top:calc(50% - 62px);height:124px"></div>';
+}
+function lpWeightHtml(p){
+  var today = lifts(p.ex).filter(function(x){ return x.d === ymd(); })[0], prev = lastLift(p.ex, true);
+  var val = today ? today.w : (prev ? prev.w : "");
+  return '<label class="lp-w"><input id="wIn" type="number" inputmode="decimal" enterkeyhint="done" min="0" step="any" placeholder="–" value="'+val+'" aria-label="Weight used in pounds"><span>lbs</span></label><small>weight<span class="lp-wok" id="wOk">'+(today ? ' ✓' : '')+'</span></small>';
+}
+function lpBarHtml(x, rest){
+  if(rest) return '<div class="lp-bar jr-open" id="pbar" role="button" aria-label="Open journal"><i class="hdl"></i><span class="lb-l">📓 Journal</span><span class="lb-r">Track Progress ⌃</span></div>';
+  return '<div class="lp-bar" id="pbar" role="button" aria-label="Open journal"><i class="hdl"></i><span class="pname">'+esc(moveName(x))+'</span><span class="pset">'+(x.k === "treadmill" ? "" : esc(lpSetWord(x).replace(/ \d+ of \d+$/, "")) + ' <b>'+esc(lpSetTxt(x))+'</b>')+'</span></div>';
+}
+function lpGrpTxt(s){
+  var g = s.g || {}, grp = (g.title || "") + (s.rounds && g.k !== "warm" && g.k !== "cool" ? " · Set " + (s.k === "rest" ? Math.min(s.rounds, s.round + 1) : s.round) + " of " + s.rounds : "");
+  if(s.groupStart) grp = "Next: " + g.title + (g.rounds ? " · " + g.rounds + " sets" : "");
+  if(s.k === "rest" && s.moveRest) grp = nx0Name(s) ? "Next: " + nx0Name(s) : "Next move";
+  return grp;
+}
+function lpChalHtml(s){
+  var prev = PL.S[PL.i-1];
+  if(!(prev && prev.chal && (s.k === "rest" || s.k === "trans") && !PL.chal)) return "";
+  var tgt = challengeTarget(prev.p), best = prBest(prev.p.ex);
+  PL._chalAsk = prev;
+  return '<div class="challog lp-chal" id="challog"><div class="cl">Challenge set</div><div class="ct">How many clean reps? Beat '+tgt+(best ? " · best "+best : "")+'</div><div class="chalstep"><button type="button" id="chalMinus" aria-label="Less">−</button><b id="chalN">'+tgt+'</b><button type="button" id="chalPlus" aria-label="More">+</button></div><button class="cta" id="chalSave">Save my reps</button></div>';
+}
+function lpPausedHtml(s, x, isBreak){
+  var ref = swapRefFromSeg(x), cue = x.ex && EX[x.ex] ? EX[x.ex].cue : ((WU[x.wu] || {}).cue || "");
+  var watch = x.ex ? igWatchUrl(x.ex) : "", cnt = lpCountTxt(x);
+  return '<div class="lp-pz" id="ppz">' +
+    '<button class="lp-exit" id="pclose">EXIT WORKOUT</button>' +
+    '<div class="lp-pinfo"><div class="ps">'+(isBreak ? 'Rest · next ' : '')+esc(lpSetWord(x))+'</div><div class="pn">'+(cnt ? '<b>'+esc(cnt)+'</b> ' : '')+esc(moveName(x))+'</div>'+(cue ? '<div class="pcue">'+esc(cue)+'</div>' : '')+'</div>' +
+    '<div class="lp-pc"><div class="pt">Paused</div><button class="lp-play" id="ppause" aria-label="Play">'+ICO.play+'</button><div class="pl">Play</div></div>' +
+    '<div class="lp-prow"><button class="lp-pb" id="pprev" aria-label="Back">'+ICO.prev+'<span>Back</span></button><button class="lp-pb" id="pskip" aria-label="Skip">'+ICO.next+'<span>Skip</span></button>' +
+    (ref ? '<button class="lp-pb" id="pswapP" aria-label="Swap exercise"><em>⇄</em><span>Swap</span></button>' : '') + '</div>' +
+    (watch ? '<a class="lp-iglink" id="iwatch" href="'+watch+'" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>' : '') +
+    '</div>';
+}
+function plSegRender(){
+  if(!PL) return;
+  var s = PL.S[PL.i], x = plDisplaySeg(), isBreak = x !== s;
+  var pd = $id("pdemo"), pb = $id("pbody");
+  if(!pd || !pb) return;
+  document.body.classList.add("lp-on");
+  if(s && s.k === "treadmill") return lpTreadRender();
+  var act = document.activeElement;
+  if(act && act.id === "wIn"){ try{ act.dispatchEvent(new Event("change")); }catch(e){} act.blur(); }
+  var dk = (x.ex || "") + "|" + (x.wu || "") + "|" + x.k;
+  if(dk !== PL.demoKey){ PL.demoKey = dk; pd.innerHTML = lpStageHtml(x); lpBindStage(); }
+  pd.className = "lp-stage" + (isBreak ? " dim" : "") + (PL.paused ? " pz" : "");
+  var kindCls = s.chal ? "chal" : (s.g && s.g.k === "finisher" && s.k === "work" ? "fin" : s.k);
+  var hasIg = !!$id("ighero");
+  var html = '<div class="lp-sr" aria-hidden="true"><span class="pkind k-'+kindCls+'">'+esc(plSegKind(s) || "")+'</span><span class="pgrp">'+esc(lpGrpTxt(s))+'</span>'+(isBreak ? '<span class="pnx">Up next</span>' : '')+'<span id="plCnt"></span><span id="plLeft"></span></div>';
+  html += lpTopHtml(x);
+  if(PL.paused){
+    html += lpPausedHtml(s, x, isBreak) + lpBarHtml(x, isBreak);
+  } else {
+    html += lpGestHtml(hasIg);
+    html += '<div class="lp-hid"><button id="pclose" tabindex="-1">End</button><button id="pprev" tabindex="-1">Back</button><button id="ppause" tabindex="-1">Pause</button>'+(isBreak ? '' : '<button id="pskip" tabindex="-1">Skip</button>')+'</div>';
+    if(isBreak){
+      var cnt = lpCountTxt(x);
+      html += '<div class="lp-ncard">'+lpThumb(x)+'<div class="nm"><div class="nk">Next → <b>'+esc(lpSetWord(x))+'</b></div><div class="nn">'+(cnt ? '<b>'+esc(cnt)+'</b> ' : '')+'<span class="pname">'+esc(moveName(x))+'</span></div></div>' +
+        ((s.k === "rest" || s.k === "trans") ? '<button class="lp-plus" id="padd" aria-label="Add 15 seconds">+15</button>' : '') + '</div>' + lpChalHtml(s) +
+        '<div class="lp-rest"><div class="lr-k">REST</div><b class="lr-t" id="ringT">0:00</b><button class="lp-skip" id="pskip">Skip ›</button></div>' + lpBarHtml(x, true);
+    } else {
+      var ri = lpRepInfo(x), wOk = x.p && showWeight(x.p) && x.k === "work" && !x.drop;
+      html += '<div class="lp-low"><div class="lp-g">' +
+        '<div class="lp-side l">'+(ri ? '<b>'+esc(ri.n)+'</b><small>'+esc(ri.l)+'</small>' : '')+'</div>' +
+        '<div class="lp-gauge" id="ring">'+lpTicksSvg()+'<b class="lp-dig" id="ringT">0:00</b>'+(x.half ? '<small class="lp-half" id="ringL">switch sides halfway</small>' : '')+'</div>' +
+        '<div class="lp-side r">'+(wOk ? lpWeightHtml(x.p) : '')+'</div>' +
+        '</div>' + lpBarHtml(x, false) + '</div>';
+    }
+  }
+  pb.className = "lp" + (isBreak ? " is-rest" : " is-work") + (PL.paused ? " is-paused" : "");
+  pb.innerHTML = html;
+  PL._lit = -1;
+  lpBind(s, x, isBreak);
+  if(PL.jrOpen) lpJournalRender(true);
+}
+function lpTreadRender(){
+  var pd = $id("pdemo"), pb = $id("pbody");
+  if(PL.demoKey !== "treadmill"){ PL.demoKey = "treadmill"; pd.innerHTML = lpStageHtml({k:"treadmill"}); }
+  pd.className = "lp-stage dim";
+  var html = lpTopHtml(null) + '<div class="lp-tread">';
+  if(PL.walkTimer){
+    html += '<div class="lp-tk">Treadmill walk · your pace · '+PL.walkTimer+' min incline</div>' +
+      '<div class="lp-gauge big" id="ring">'+lpTicksSvg()+'<b class="lp-dig" id="ringT">0:00</b><small id="ringL">left</small></div>' +
+      '<h2 class="pname lp-tn">Treadmill walk</h2><div class="pmeta lp-sr"><span class="pkind">Treadmill</span><span class="pgrp">Your pace · '+PL.walkTimer+' min incline</span></div>' +
+      '<div class="lp-prow on"><button class="lp-pb" id="pprev" aria-label="Back">'+ICO.prev+'<span>Back</span></button><button class="lp-pb" id="ppause" aria-label="Pause">'+ICO.pause+'<span>Pause</span></button><button class="lp-pb" id="pskip" aria-label="Skip">'+ICO.next+'<span>Finish</span></button></div>';
+  } else {
+    html += '<div class="lp-sr"><span class="pkind">Treadmill</span><span class="pgrp">Treadmill walk</span></div>' + treadmillCardHtml({play:1});
+  }
+  html += togglesHtml() + '<button class="lp-exit inl" id="pclose">EXIT WORKOUT</button></div>';
+  pb.className = "lp is-tread"; pb.innerHTML = html;
+  $id("pclose").onclick = plClose;
+  if(PL.walkTimer){
+    $id("ppause").onclick = function(){ if(PL.paused) plResume(); else plPause(); };
+    $id("pskip").onclick = function(){
+      var ran = Math.round(((PL.segTotal || 0) - (PL.left || 0)) / 60);
+      if(ran > 0) logWalkMins(ran);
+      PL.walkTimer = 0; plFinish(false);
+    };
+    $id("pprev").onclick = function(){ PL.walkTimer = 0; PL.holdForWalk = true; PL.paused = true; stopPlayer(); plSegRender(); };
+  } else {
+    bindTreadmill(function(){ plSegRender(); }, function(){ plFinish(false); });
+  }
+  bindToggles(); lpBindSound();
+  if(PL.jrOpen) lpJournalClose();
+}
+function lpNext(){ if(!PL) return; primeAudio(); var wasP = PL.paused; plAdvance(false); if(PL && wasP){ PL.left = PL.S[PL.i].secs; plUpdate(true); } }
+function lpBack(){ if(!PL) return; primeAudio(); plBack(); }
+function lpTogglePause(){ if(!PL) return; if(PL.paused) plResume(); else plPause(); }
+function lpReplay(){
+  if(!PL) return; var s = PL.S[PL.i]; if(!s || s.k === "treadmill") return;
+  PL.left = PL.segTotal; PL.endAt = Date.now() + PL.segTotal * 1000; PL.halfDone = false; PL.lastWhole = null;
+  var f = $id("ighero"); if(f && f.getAttribute("src")){ f.classList.remove("on"); f.setAttribute("src", f.getAttribute("data-ig")); }
+  toast("↺ Replaying this " + (s.k === "rest" ? "rest" : "move"));
+  plPersist(true); plUpdate(true);
+}
+function lpBindSound(){
+  var b = $id("psound"); if(!b) return;
+  b.onclick = function(e){ e.stopPropagation(); setSound(!soundOn()); if(soundOn()){ primeAudio(); beepTick(); } b.textContent = soundOn() ? "🔔" : "🔇"; b.setAttribute("aria-label", soundOn() ? "Sound cues on" : "Sound cues off"); toast(soundOn() ? "🔔 Sound cues on" : "🔇 Sound cues off · your music keeps playing"); };
+}
+function lpBindGestures(root){
+  var st = null, lastTap = 0, tapT = null;
+  var down = function(e){ st = {x:e.clientX, y:e.clientY, t:Date.now()}; try{ e.target.setPointerCapture(e.pointerId); }catch(x){} };
+  var up = function(e){
+    if(!st) return; var dx = e.clientX - st.x, dy = e.clientY - st.y, dt = Date.now() - st.t; st = null;
+    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3){ if(tapT){ clearTimeout(tapT); tapT = null; } return dx < 0 ? lpNext() : lpBack(); }
+    if(dy < -60 && Math.abs(dy) > Math.abs(dx) * 1.3){ if(tapT){ clearTimeout(tapT); tapT = null; } return lpJournalOpen(); }
+    if(Math.abs(dx) < 14 && Math.abs(dy) < 14 && dt < 600){
+      var now = Date.now();
+      if(tapT && now - lastTap < 320){ clearTimeout(tapT); tapT = null; lastTap = 0; return lpReplay(); }
+      lastTap = now;
+      tapT = setTimeout(function(){ tapT = null; lpTogglePause(); }, 320);
+    }
+  };
+  root.querySelectorAll(".lpg").forEach(function(el){
+    el.addEventListener("pointerdown", down); el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", function(){ st = null; });
+  });
+}
+function lpBindBar(){
+  var b = $id("pbar"); if(!b) return;
+  var st = null;
+  b.addEventListener("pointerdown", function(e){ st = {x:e.clientX, y:e.clientY}; try{ b.setPointerCapture(e.pointerId); }catch(x){} });
+  b.addEventListener("pointerup", function(e){ if(!st) return; var dy = e.clientY - st.y, dx = e.clientX - st.x; st = null; if(dy < -24 || (Math.abs(dy) < 14 && Math.abs(dx) < 14)) lpJournalOpen(); });
+  b.addEventListener("pointercancel", function(){ st = null; });
+}
+function lpBind(s, x, isBreak){
+  var pp = $id("ppause"); if(pp) pp.onclick = function(e){ if(e) e.stopPropagation(); lpTogglePause(); };
+  var sk = $id("pskip"); if(sk) sk.onclick = function(e){ if(e) e.stopPropagation(); lpNext(); };
+  var pv = $id("pprev"); if(pv) pv.onclick = function(e){ if(e) e.stopPropagation(); lpBack(); };
+  var pc = $id("pclose"); if(pc) pc.onclick = function(e){ if(e) e.stopPropagation(); plClose(); };
+  ["pswap", "pswapP"].forEach(function(id){ var b = $id(id); if(b) b.onclick = function(e){ e.stopPropagation(); var ref = swapRefFromSeg(x); if(ref){ lpJournalClose(); openSwap(PL.key, ref); } }; });
+  var add = $id("padd"); if(add) add.onclick = function(e){ e.stopPropagation(); PL.endAt += 15000; PL.segTotal += 15; PL.extra += 15; if(PL.paused) PL.left += 15; plPersist(true); plUpdate(true); };
+  lpBindSound();
+  var pz = $id("ppz"); if(pz) pz.addEventListener("click", function(e){ if(e.target === pz) lpTogglePause(); });
+  lpBindGestures($id("pbody"));
+  lpBindBar();
+  if(x.p && showWeight(x.p) && x.k === "work" && !x.drop && $id("wIn")){
+    var inp = $id("wIn");
+    // typing replaces the pre-filled weight (shown as the placeholder while editing) instead of appending to it; leaving it empty keeps the old number
+    inp.addEventListener("focus", function(){ if(inp.value !== ""){ inp.dataset.prev = inp.value; inp.placeholder = inp.value; inp.value = ""; } });
+    inp.addEventListener("blur", function(){ if(inp.value === "" && inp.dataset.prev){ inp.value = inp.dataset.prev; } inp.placeholder = "–"; delete inp.dataset.prev; });
+    bindWeight(x.p);
+    inp.addEventListener("input", function(){ if(num(inp.value) > 0) PL.logged[x.p.ex] = 1; var ok = $id("wOk"); if(ok) ok.textContent = num(inp.value) > 0 ? " ✓" : ""; });
+    inp.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+  }
+  var cSave = $id("chalSave");
+  if(cSave){
+    var nEl = $id("chalN"), n = parseInt(nEl && nEl.textContent, 10) || 10;
+    var minus = $id("chalMinus"), plus = $id("chalPlus");
+    if(minus) minus.onclick = function(){ n = Math.max(0, n - 1); nEl.textContent = n; };
+    if(plus) plus.onclick = function(){ n = n + 1; nEl.textContent = n; };
+    cSave.onclick = function(){
+      var prev = PL._chalAsk; if(!prev || !prev.p) return;
+      var tgt = challengeTarget(prev.p), bestBefore = prBest(prev.p.ex), rec = savePr(prev.p.ex, n);
+      PL.chal = {ex:prev.p.ex, name:(EX[prev.p.ex]||{}).name, reps:n, target:tgt, bestBefore:bestBefore, isBest:!!rec.isBest};
+      var box = $id("challog"); if(box) box.innerHTML = '<div class="cl">' + (rec.isBest ? "🎉 New best!" : "Saved") + '</div><div class="ct">' + n + ' reps' + (n >= tgt ? ' — you beat it!' : '') + '</div>';
+      plPersist(true);
+    };
+  }
+}
+function plPausedMsg(){ /* v7.0: the Ladder-style paused screen replaces the old banner */ }
+function plUpdate(full){
+  if(!PL) return;
+  var s = PL.S[PL.i], left = PL.paused ? PL.left : Math.max(0, (PL.endAt - Date.now()) / 1000);
+  var before = 0; for(var i = 0; i < PL.i; i++) before += PL.S[i].secs;
+  var total = tlSecs(PL.S) + PL.extra, el = before + (PL.segTotal - left);
+  var t = $id("ringT"); if(t){ var ft = fmt(left); if(t.textContent !== ft) t.textContent = ft; }
+  var ticks = document.querySelectorAll("#ring .tk");
+  if(ticks.length){
+    var fr = PL.segTotal > 0 ? 1 - Math.max(0, Math.min(1, left / PL.segTotal)) : 0, lit = Math.round(fr * ticks.length);
+    if(full || lit !== PL._lit){ PL._lit = lit; for(var k = 0; k < ticks.length; k++) ticks[k].classList.toggle("on", k < lit); }
+  }
+  var e1 = $id("plEl"); if(e1) e1.textContent = fmt((PL.active || 0) / 1000);
+  var pc0 = $id("plPct"); if(pc0) pc0.textContent = Math.max(0, Math.min(100, Math.round(el / Math.max(1, total) * 100))) + "%";
+  plFillSegs();
+  var pl = $id("plLeft"); if(pl) pl.textContent = fmt(Math.max(0, total - el)) + " left";
+  var pc = $id("plCnt");
+  if(pc){
+    var c = plLiftCounts();
+    pc.textContent = c.spin ? "Spin" : (c.move >= 1 ? ("Move "+c.move+"/"+c.moves+(c.sets ? " · Set "+c.set+"/"+c.sets : "")) : (s.k === "treadmill" ? "Treadmill walk" : s.k === "warm" ? "Warm-up" : ""));
+  }
+  if(s && s.k === "treadmill"){
+    var pp = $id("ppause"); if(pp && (full || pp.dataset.p !== String(PL.paused))){ pp.dataset.p = String(PL.paused); pp.innerHTML = (PL.paused ? ICO.play : ICO.pause) + '<span>'+(PL.paused ? 'Play' : 'Pause')+'</span>'; pp.setAttribute("aria-label", PL.paused ? "Play" : "Pause"); }
+  }
+}
+function plPause(){
+  if(!PL || PL.paused) return;
+  PL.left = Math.max(0, (PL.endAt - Date.now()) / 1000); PL.paused = true; stopPlayer();
+  try{ if(soundOn() && window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  plPersist(true);
+  if($id("pbody")) plSegRender();
+  plUpdate(true);
+}
+function plResume(){
+  if(!PL || !PL.paused) return;
+  if(PL.S[PL.i] && PL.S[PL.i].k === "treadmill" && !PL.walkTimer) return;
+  primeAudio(); requestWake();
+  if(PL.holdForInput && PL.left <= 0){
+    PL.holdForInput = false; PL.paused = false; PL.endAt = Date.now();
+    plAdvance(false); plPersist(true); return;
+  }
+  PL.holdForInput = false; PL.autoPaused = false; PL.paused = false; PL.endAt = Date.now() + PL.left * 1000;
+  plPersist(true); plRun();
+  if($id("pbody")) plSegRender();
+  plUpdate(true);
+}
+function lpTenCue(s){
+  if(!soundOn() || !appVisible()) return;
+  tone(988, 0.12, 0.3); tone(988, 0.12, 0.3, 0.2);
+  try{ if(navigator.vibrate) navigator.vibrate(60); }catch(e){}
+}
+
+// ---- journal (pull-up sheet) ----
+function lpMoves(){
+  var out = [], map = {};
+  PL.S.forEach(function(s, i){
+    if(s.k !== "work" && s.k !== "warm" && s.k !== "cool") return;
+    if(s.burnExtra || (s.g && s.g.k === "spin")) return;
+    var key = s.gi + "|" + (s.ex || s.wu || "") + (s.k === "work" ? "" : "|" + s.round);
+    var m = map[key];
+    if(!m){ m = map[key] = {key:key, g:s.g, gi:s.gi, ex:s.ex, wu:s.wu, p:s.p, x:s, segs:[]}; out.push(m); }
+    m.segs.push(i);
+  });
+  return out;
+}
+function lpJournalOpen(){ if(!PL || !PL.started) return; PL.jrOpen = 1; PL.jrSel = null; lpJournalRender(); }
+function lpJournalClose(){ if(PL) PL.jrOpen = 0; var j = $id("pjr"); if(j){ j.classList.remove("show"); j.innerHTML = ""; } }
+function lpSetLiftN(ex, n){
+  var m = load("mw_lifts", {}) || {}, l = Array.isArray(m[ex]) ? m[ex] : [], t = ymd();
+  for(var i = l.length - 1; i >= 0; i--){ if(l[i].d === t){ l[i].n = n; m[ex] = l; save("mw_lifts", m); return; } }
+}
+function lpJournalRender(fromSeg){
+  var j = $id("pjr"); if(!j || !PL) return;
+  var kp = $id("jrKp"); if(fromSeg && kp && !kp.hidden) return;
+  var keepScroll = (j.querySelector(".jr-list") || {}).scrollTop || 0;
+  var ms = lpMoves(), curSeg = plDisplaySeg(), curIdx = PL.S.indexOf(curSeg), cur = null;
+  if(PL.jrSel != null) cur = ms.filter(function(m){ return m.key === PL.jrSel; })[0] || null;
+  if(!cur) cur = ms.filter(function(m){ return m.segs.indexOf(curIdx) >= 0; })[0] || ms[0];
+  if(!cur){ return; }
+  var p = cur.p, wOk = !!(p && showWeight(p) && !cur.x.drop);
+  var today = p && EX[p.ex] ? lifts(p.ex).filter(function(x){ return x.d === ymd(); })[0] : null, prev = p && EX[p.ex] ? lastLift(p.ex, true) : null;
+  var w = today ? today.w : (prev ? prev.w : ""), ri = lpRepInfo(cur.x);
+  var reps = (PL.reps && PL.reps[cur.ex]) || (today && today.n) || (ri ? ri.n : "");
+  var doneAll = cur.segs.every(function(i){ return PL.done[i]; });
+  var h = '<div class="jr-in"><div class="jr-hdl" id="jrHdl"><i></i></div><div class="jr-hd"><button class="jr-x" id="jrX" aria-label="Close journal">✕</button><b>'+esc(PL.d.title)+'</b><button class="jr-ok" id="jrOk" aria-label="Done">✓</button></div>' +
+    '<div class="jr-cur"><div class="jr-cn">'+esc(moveName(cur.x))+'</div><div class="jr-pills">' +
+    '<button class="jp ck'+(doneAll ? ' on' : '')+'" id="jrCheck" aria-label="Mark sets done">✓</button>' +
+    '<span class="jp">'+(cur.x.secs || 0)+' s</span>' +
+    (ri ? '<button class="jp" id="jrReps" data-kp="reps"><b>'+esc(reps)+'</b> reps</button>' : '') +
+    (wOk ? '<button class="jp" id="jrW" data-kp="w"><b>'+esc(w === "" ? "–" : w)+'</b> lb</button>' : '') +
+    '</div>' + (wOk ? '<div class="jr-prev">'+(prev ? 'Last time '+prev.w+' lb × '+esc(prev.r)+' · '+esc(niceDate(prev.d)) : (p && p.wt ? 'Suggested: '+esc(p.wt) : 'First time: pick a weight where the last 2 reps are a real fight.'))+'</div>' : '') + '</div><div class="jr-list">';
+  var lastG = null;
+  ms.forEach(function(m){
+    if(m.g !== lastG){ lastG = m.g; h += '<div class="jr-bt">'+esc(lpBlockTitle(m.g))+'</div>'; }
+    var circles = m.segs.map(function(si, k){ var on = !!PL.done[si], c = si === curIdx; return '<button class="jc'+(on ? ' on' : '')+(c ? ' cur' : '')+'" data-jset="'+si+'" aria-label="Set '+(k+1)+(on ? ' done' : '')+'">'+(on ? '✓' : (k+1))+'</button>'; }).join("");
+    var lw = m.p && EX[m.p.ex] && showWeight(m.p) ? lifts(m.p.ex).filter(function(x){ return x.d === ymd(); })[0] : null;
+    h += '<div class="jr-row'+(m === cur ? ' sel' : '')+'" data-jmove="'+esc(m.key)+'">'+lpThumb(m.x)+'<div class="jr-m"><div class="jr-n">'+esc(moveName(m.x))+(lw ? ' <span class="jr-lw">'+lw.w+' lb</span>' : '')+'</div><div class="jr-cs">'+circles+'</div></div>' +
+      (swapRefFromSeg(m.x) ? '<button class="jr-sw" data-jswap="'+m.segs[0]+'" aria-label="Swap exercise">⇄</button>' : '') + '</div>';
+  });
+  h += '<div style="height:24px"></div></div></div><div class="jr-kp" id="jrKp" hidden></div>';
+  j.innerHTML = h; j.classList.add("show");
+  var lst = j.querySelector(".jr-list"); if(lst) lst.scrollTop = keepScroll;
+  $id("jrX").onclick = lpJournalClose; $id("jrOk").onclick = lpJournalClose;
+  var hd = $id("jrHdl"), st = null;
+  [hd, j.querySelector(".jr-hd")].forEach(function(el){ if(!el) return;
+    el.addEventListener("pointerdown", function(e){ st = e.clientY; });
+    el.addEventListener("pointerup", function(e){ if(st != null && e.clientY - st > 40) lpJournalClose(); st = null; });
+  });
+  $id("jrCheck").onclick = function(){
+    var all = cur.segs.every(function(i){ return PL.done[i]; });
+    cur.segs.forEach(function(i){ if(all){ if(PL.done[i]){ delete PL.done[i]; PL.moves = Math.max(0, PL.moves - 1); } } else if(!PL.done[i]){ PL.done[i] = 1; PL.moves++; if(cur.ex) PL.exDone[cur.ex] = 1; } });
+    plPersist(true); lpJournalRender();
+  };
+  j.querySelectorAll("[data-jset]").forEach(function(b){ b.onclick = function(e){
+    e.stopPropagation(); var si = +b.dataset.jset, sx = PL.S[si];
+    if(PL.done[si]){ delete PL.done[si]; PL.moves = Math.max(0, PL.moves - 1); } else { PL.done[si] = 1; PL.moves++; if(sx && sx.ex) PL.exDone[sx.ex] = 1; }
+    plPersist(true); lpJournalRender();
+  }; });
+  j.querySelectorAll("[data-jmove]").forEach(function(r){ r.onclick = function(){ PL.jrSel = r.dataset.jmove; lpJournalRender(); }; });
+  j.querySelectorAll("[data-jswap]").forEach(function(b){ b.onclick = function(e){ e.stopPropagation(); var ref = swapRefFromSeg(PL.S[+b.dataset.jswap]); if(ref){ lpJournalClose(); openSwap(PL.key, ref); } }; });
+  j.querySelectorAll("[data-kp]").forEach(function(b){ b.onclick = function(){ lpKeypad(b.dataset.kp, cur, curIdx); }; });
+}
+function lpKeypad(kind, cur, curIdx){
+  var kp = $id("jrKp"); if(!kp) return;
+  var val = "", ph = kind === "w" ? (($id("jrW") || {}).textContent || "").replace(/[^\d.]/g, "") : (($id("jrReps") || {}).textContent || "").replace(/[^\d]/g, "");
+  var keys = ["1","2","3","4","5","6","7","8","9", kind === "w" ? "." : "", "0", "⌫"];
+  kp.innerHTML = '<div class="kp-hd"><span class="kp-u">'+(kind === "w" ? "Weight · lb" : "Reps")+'</span><b id="kpV" class="ph">'+esc(ph || "0")+'</b><button class="kp-done" id="kpDone">Done</button></div><div class="kp-g">' +
+    keys.map(function(k){ return k ? '<button data-k="'+k+'">'+k+'</button>' : '<span></span>'; }).join("") + '</div>';
+  kp.hidden = false;
+  var show = function(){ var v = $id("kpV"); v.textContent = val || ph || "0"; v.classList.toggle("ph", !val); };
+  kp.querySelectorAll("[data-k]").forEach(function(b){ b.onclick = function(){
+    var k = b.dataset.k;
+    if(k === "⌫") val = val.slice(0, -1);
+    else if(k === "."){ if(val.indexOf(".") < 0) val = (val || "0") + "."; }
+    else if(val.length < 5) val = (val === "0" ? "" : val) + k;
+    show();
+  }; });
+  $id("kpDone").onclick = function(){
+    var n = parseFloat(val);
+    if(val !== "" && isFinite(n) && n >= 0 && cur.p && EX[cur.p.ex]){
+      if(kind === "w"){
+        saveLift(cur.p, n); if(n > 0) PL.logged[cur.p.ex] = 1;
+        if(PL.reps && PL.reps[cur.ex]) lpSetLiftN(cur.p.ex, PL.reps[cur.ex]);
+        var inp = $id("wIn"), sNow = plDisplaySeg(); if(inp && sNow && sNow.ex === cur.ex){ inp.value = n; var ok = $id("wOk"); if(ok) ok.textContent = n > 0 ? " ✓" : ""; }
+      } else {
+        PL.reps = PL.reps || {}; PL.reps[cur.ex] = Math.round(n); lpSetLiftN(cur.p.ex, Math.round(n));
+      }
+      plPersist(true);
+    }
+    kp.hidden = true; lpJournalRender();
+  };
+}
+
+// ---- cover + movement preview ----
+function lpPreviewHtml(d){
+  var html = '<div class="lpv"><div class="lpv-h">Preview every movement</div>';
+  circuitPlan(d).forEach(function(g){
+    if(g.k === "cool") return;
+    html += '<div class="section lpv-b"><div class="h"><b>'+esc(lpBlockTitle(g))+'</b><span class="lpv-m">'+esc(lpBlockMins(g, d))+'</span></div>';
+    if(g.k === "treadmill"){ html += '<div class="row lpv-r"><div class="thumb ph"><div class="e">🚶‍♀️</div></div><div style="flex:1;min-width:0"><div class="lpv-t"><span class="lcnt">10</span> <span class="n">Treadmill walk</span></div><div class="d">10 min · incline, your pace · counts toward today’s walk</div></div></div></div>'; return; }
+    if(g.k === "warm"){
+      (g.list || []).forEach(function(x, j){
+        var nm = x.ex ? EX[x.ex].name : WU[x.wu].name;
+        var secs = (!d.home && !d.bonus) ? Math.min(x.s, GYM_SET_SECS_TO) : x.s;
+        html += '<div class="row lpv-r peekrow">'+(x.ex ? picHtml(x.ex, "thumb") : '<div class="thumb ph"><div class="e">'+(WU[x.wu].icon || "🔥")+'</div></div>')+'<div style="flex:1;min-width:0"><div class="lpv-t"><span class="lcnt">1x</span> <span class="n">'+esc(nm)+'</span></div><div class="d">'+secs+' sec'+(x.half ? ' · switch sides halfway' : '')+'</div></div>' +
+          (x.ex ? igChipHtml(x.ex) : '') + '<button class="swapmini" data-swap="warm:'+j+'" aria-label="Swap exercise">⇄</button></div>';
+      });
+      html += '<div class="lpv-rest">40 sec rest, then the first exercise</div></div>';
+      return;
+    }
+    (g.items || []).forEach(function(x){
+      var p = x.p; if(!p || !p.ex) return;
+      if(g.k === "spin"){ html += '<div class="row lpv-r"><div class="thumb">🚴</div><div style="flex:1;min-width:0"><div class="lpv-t"><span class="n">Spin bike</span></div><div class="d">'+esc(g.meta || (g.rounds + " rounds"))+'</div></div></div>'; return; }
+      var lw = showWeight(p) ? lastLift(p.ex) : null;
+      var secs = g.pumpSecs ? g.pumpSecs : ((g.k === "finisher") ? workSecs(p, 1, g.q) : gymSetSecs(d.key, setSecs(p)));
+      var repsList = []; for(var r = 1; r <= (g.rounds || 1); r++){ var rr = setReps(p, r); repsList.push(p.hold ? p.hold + "s" : rr); }
+      var what = p.hold ? p.hold + ' sec hold' + (p.each ? ' / ' + p.each : '') : 'Reps ' + repsList.join(", ") + (p.each ? ' / ' + p.each : '');
+      var bits = g.rounds + ' sets · ' + secs + 's · ' + what;
+      if(p.tag) bits += ' · ' + p.tag;
+      if(p.wt) bits += ' · try ' + p.wt;
+      if(lw) bits += ' · last ' + lw.w + ' lbs';
+      html += '<div class="row lpv-r peekrow" data-ovpeek="'+x.bi+':'+x.i+'" role="button">'+picHtml(p.ex, "thumb")+'<div style="flex:1;min-width:0"><div class="lpv-t"><span class="lcnt">'+(g.rounds || 1)+'x</span> <span class="n">'+esc(exName(p))+'</span></div><div class="d">'+esc(bits)+'</div>'+(p.orig ? '<div class="swapped">⇄ Swapped from '+esc(EX[p.orig].name)+'</div>' : '')+'</div>' +
+        igChipHtml(p.ex) + '<button class="swapmini" data-swap="'+x.bi+':'+x.i+'" aria-label="Swap exercise">⇄</button></div>';
+    });
+    if(!d.home && !d.bonus) html += '<div class="lpv-rest">40 sec rest between sets and before the next move</div>';
+    html += '</div>';
+  });
+  return html + '</div>';
+}
+function lpCoverHtml(d, ids){
+  var poster = firstSessionPoster(sessionMoves(d));
+  var dt = dayDate(d.gymBase || d.base, viewMonday());
+  var dateTxt = d.bonus ? workoutTag(d) : dt.toLocaleDateString([], {weekday:"long", month:"long", day:"numeric"});
+  var first = circuitPlan(d)[0];
+  var nEx = d.blocks.reduce(function(a, b){ return a + b.items.length; }, 0);
+  var mins = planMinutes(d);
+  return '<div class="lcov'+(poster ? ' has-photo' : '')+'"'+(poster ? ' style="background-image:url('+poster+')"' : '')+'><div class="lc-sh"></div>' +
+    '<div class="lc-top"><button class="lc-ic" id="'+ids.back+'" aria-label="Back">‹</button><span class="lc-tag">'+esc(workoutTag(d))+(doneThisWeek(d.base) ? ' · ✓ Done' : '')+'</span></div>' +
+    '<div class="lc-bot"><div class="lc-date">'+esc(dateTxt)+'</div><h1 class="lc-title">'+esc(d.title)+'</h1>' +
+    '<div class="lc-eq">'+esc(d.focus || '')+(d.home ? '' : ' · Machines, dumbbells & Smith')+'</div>' +
+    '<div class="lc-icons"><span class="pill">⏱ ~'+mins+' min'+(d.home ? '' : isQ(d.ver) ? ' · walk optional' : ' incl. walk')+'</span><span class="pill">'+nEx+' exercises</span><span class="pill">40s sets · 40s rests</span></div>' +
+    '<button class="lc-start" id="'+ids.start+'">START WORKOUT</button>' +
+    (ids.manual ? '<button class="lc-man" id="'+ids.manual+'">or tap through sets at my own pace</button>' : '') +
+    '<div class="lc-peek"><span>'+esc(lpBlockTitle(first))+'</span><b>'+esc(lpBlockMins(first, d))+'</b></div></div></div>';
+}
+function renderOverview(){
+  var d = ALLDAYS[state.day];
+  var html = lpCoverHtml(d, {back:"home", start:"play", manual:"start"}) +
+    (d.bonus ? '<div class="tip bonus">⭐ Optional bonus day. It doesn’t change your Mon–Fri plan or weekly count.</div>' : verSwitchHtml(d)) +
+    (d.home ? '<div class="tip">🏡 Afternoon burn circuit: 40s on / 15s off, then a 4-round spin.</div>' : '<div class="tip">💡 It runs by itself: 40s sets, 40s rests, every set of a machine, then the next one. Last set: 0–1 reps left in the tank.</div>') +
+    (d.inspired ? '<p class="inspired">Workout inspired by <a href="'+esc(d.inspired.url)+'" target="_blank" rel="noopener">@'+esc(d.inspired.handle)+'</a></p>' : '') +
+    lpPreviewHtml(d);
+  if(!d.home) html += treadmillCardHtml();
+  html += goalsHtml() + foodHtml();
+  html += '<div class="sticky lc-sticky"><button class="lc-start" id="play2">START WORKOUT</button></div>';
+  app.innerHTML = html;
+  app.classList.add("lpcov-on");
+  var startPlay = function(){ PL = null; primeAudio(); requestWake(); window._plAuto = 1; go(withWk("#day="+d.key+"&play=1")); };
+  $id("home").onclick = function(){ go(homeHash()); };
+  $id("start").onclick = function(){ state.sets = {}; requestWake(); go(withWk("#day="+d.key+"&step=0")); };
+  $id("play").onclick = startPlay; $id("play2").onclick = startPlay;
+  bindGoals(); bindFood();
+  app.querySelectorAll("[data-ver]").forEach(function(b){ b.onclick = function(){ go(withWk("#day=" + b.dataset.ver)); }; });
+  bindSwapButtons(app, d.key);
+  bindIgButtons(app);
+  bindTreadmill(function(){ if(PL && !PL.started) renderPlayReady(); else if(!(PL && PL.started)) renderOverview(); });
+  app.querySelectorAll("[data-ovpeek]").forEach(function(b){
+    b.onclick = function(){
+      var a = b.dataset.ovpeek.split(":"), moves = sessionMoves(d), mi = -1;
+      moves.forEach(function(m, i){ if(m.x.bi === +a[0] && m.x.i === +a[1]) mi = i; });
+      if(mi >= 0) openPeek(d, mi);
+    };
+  });
+  lpStickyWatch();
+}
+function lpStickyWatch(){
+  var main = $id("play") || $id("pgo"), st = app.querySelector(".lc-sticky");
+  if(!main || !st) return;
+  var upd = function(){ var r = main.getBoundingClientRect(); st.classList.toggle("on", r.bottom < 0); };
+  upd(); window.onscroll = upd;
+}
+function renderPlayReady(){
+  var d = ALLDAYS[state.day];
+  var html = lpCoverHtml(d, {back:"pback", start:"pgo", manual:"pmanual"}) +
+    '<div class="lp-ready">' + togglesHtml() + '<p class="sub small" style="text-align:center;margin:0 0 8px">It runs by itself and the screen stays awake. Tap to pause · swipe left for next · swipe right for back · double-tap to replay · swipe up for the journal.</p></div>' +
+    lpPreviewHtml(d) +
+    '<div class="sticky lc-sticky"><button class="lc-start" id="pgo2">START WORKOUT</button></div>';
+  app.innerHTML = html;
+  app.classList.add("lpcov-on");
+  bindSwapButtons(app, d.key);
+  bindIgButtons(app);
+  $id("pback").onclick = function(){ PL = null; go("#day=" + d.key); };
+  $id("pmanual").onclick = function(){
+    PL = null; plClearPlay();
+    var saved = load(STEP_STORE, null);
+    if(saved && saved.key === d.key && Date.now() - (saved.at || saved.startedAt || 0) < 4*3600*1000){
+      state.sets = saved.sets || {}; requestWake();
+      return go("#day=" + d.key + "&step=" + (saved.step || 0));
+    }
+    state.sets = {}; requestWake(); go("#day=" + d.key + "&step=0");
+  };
+  bindToggles();
+  $id("pgo").onclick = function(){ plStart(d); };
+  $id("pgo2").onclick = function(){ plStart(d); };
+  lpStickyWatch();
+}
+function plStart(d){
+  stepClear();
+  primeAudio(); requestWake();
+  if(!PL || PL.key !== d.key) PL = plNew(d);
+  PL.started = true; PL.paused = false; PL.startedAt = Date.now();
+  plSetSeg(0, false, true);
+  var s0 = PL.S[0];
+  say("Let's go! " + d.title + ". " + (s0 && (s0.k === "warm" || s0.k === "cool") ? "Warm-up. " + moveName(s0) + ", " + secWords(s0.secs) + "." : ""));
+  window.onscroll = null; app.classList.remove("lpcov-on");
+  PL.demoKey = null; app.innerHTML = '<div id="pdemo"></div><div id="pbody"></div><div id="pjr" class="jr"></div>'; window.scrollTo(0,0);
+  plSegRender(); plUpdate(true); plRun();
+}
+function renderPlayer(){
+  var d = ALLDAYS[state.day];
+  if(!PL || PL.key !== d.key) PL = plRestore(d) || plNew(d);
+  if(!PL.started){ if(window._plAuto){ window._plAuto = 0; return plStart(d); } return renderPlayReady(); }
+  window._plAuto = 0;
+  if(!PL.paused) plCatchUp(true);
+  if(!PL) return;
+  PL.demoKey = null; app.innerHTML = '<div id="pdemo"></div><div id="pbody"></div><div id="pjr" class="jr"></div>';
+  plSegRender(); plUpdate(true);
+  if(!PL.paused) plRun();
+}
+
+// ---- summary ----
+function plFinish(partial){
+  var d = PL.d, works = PL.S.filter(function(s){ return s.k === "work"; }).length;
+  var vol = 0, reps = 0, t = ymd();
+  PL.S.forEach(function(s, i){
+    if(s.k !== "work" || !PL.done[i] || !s.p || s.p.spin || !EX[s.p.ex]) return;
+    var ri = lpRepInfo(s), n = (PL.reps && PL.reps[s.ex]) || (ri && /^\d+$/.test(ri.n) ? +ri.n : 0);
+    reps += n;
+    if(showWeight(s.p) && !s.drop){ var lt = lifts(s.p.ex).filter(function(x){ return x.d === t; })[0]; if(lt && lt.w > 0) vol += lt.w * n; }
+  });
+  var sess = {date:ymd(), day:d.base, key:d.key, title:d.title, secs:Math.round(PL.active/1000), moves:PL.moves, of:works, sets:PL.moves, ex:Object.keys(PL.exDone).length, partial:!!partial, at:Date.now(), chal:PL.chal || null, vol:Math.round(vol), reps:reps, walk:todayWalkMins()};
+  var l = load("mw_sessions", []); if(!Array.isArray(l)) l = []; l.push(sess); save("mw_sessions", l.slice(-150)); save("mw_last_session", sess);
+  stopPlayer(); PL = null; plClearPlay(); stepClear();
+  say(partial ? "Nice work. That counts." : "You did it! What a workout.");
+  go("#day=" + d.key + "&done=1");
+}
+function lpBadgeSvg(n){
+  return '<svg viewBox="0 0 200 200" class="ls-svg" aria-hidden="true"><defs><linearGradient id="lsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F4F4"/><stop offset=".5" stop-color="#9A9A9A"/><stop offset="1" stop-color="#E2E2E2"/></linearGradient>' +
+    '<path id="lsa" d="M40,100 a60,60 0 0,1 120,0"/><path id="lsb" d="M44,104 a56,56 0 0,0 112,0"/></defs>' +
+    '<circle cx="100" cy="100" r="92" fill="url(#lsg)"/><circle cx="100" cy="100" r="78" fill="#2A2A2A"/><circle cx="100" cy="100" r="66" fill="none" stroke="#E6FF00" stroke-width="12"/>' +
+    '<circle cx="100" cy="100" r="52" fill="url(#lsg)"/><text x="100" y="116" text-anchor="middle" font-size="46" font-weight="900" fill="#3A3A3A" font-family="Barlow Condensed, sans-serif">'+n+'</text>' +
+    '<text font-size="13" font-weight="900" fill="#1A1A1A" letter-spacing="3" font-family="Barlow Condensed, sans-serif"><textPath href="#lsa" startOffset="50%" text-anchor="middle">STRONG</textPath></text></svg>';
+}
+function renderFinish(){
+  var d = ALLDAYS[state.day]; markDone(d.base);
+  stepClear(); releaseWake();
+  var sess = load("mw_last_session", null);
+  if(!sess || sess.key !== d.key || sess.date !== ymd() || Date.now() - (sess.at || 0) > 6*3600e3) sess = null;
+  var strip = DAYS.map(function(x){ return '<span class="'+(doneThisWeek(x.key)?'on':'')+'">'+(doneThisWeek(x.key)?'✓':x.short)+'</span>'; }).join("");
+  var n = DAYS.filter(function(x){ return doneThisWeek(x.key); }).length;
+  var nEx = d.blocks.reduce(function(a,b){ return a + b.items.length; }, 0);
+  var st = workoutStreak(), ch = chalNow();
+  var cheer = CHEERS[(new Date().getDate() + d.base.length) % CHEERS.length];
+  var vol = sess && sess.vol ? (sess.vol >= 1000 ? (Math.round(sess.vol / 100) / 10) + "K" : String(sess.vol)) : "–";
+  var walk = sess ? (sess.walk || 0) : todayWalkMins();
+  var stat = function(v, l){ return '<div><b>'+esc(String(v))+'</b><span>'+esc(l)+'</span></div>'; };
+  var stats = '<div class="ls-grid fstats">' + stat(sess ? fmt(sess.secs) : '✓', sess ? 'Total time' : 'Done') + stat(sess ? (sess.sets || sess.moves) : nEx, 'Sets done') + stat(vol, 'Volume lb') +
+    stat(walk ? walk + ' min' : '–', 'Walk') + stat(sess && sess.reps ? sess.reps : '–', 'Total reps') + stat('🔥 ' + st.weeks, 'Week streak') + '</div>';
+  var chalBox = "";
+  if(sess && sess.chal){
+    var beat = sess.chal.reps >= sess.chal.target, pr = sess.chal.isBest;
+    chalBox = '<div class="fchal'+(beat||pr ? ' won' : '')+'"><div class="fk">'+(pr ? "🎉 New best!" : beat ? "🎯 Challenge beaten" : "🎯 Challenge set")+'</div><b>'+sess.chal.reps+' reps</b><div class="sub">Target '+sess.chal.target+(sess.chal.bestBefore ? " · previous best "+sess.chal.bestBefore : "")+' · '+esc(sess.chal.name || "Challenge")+'</div></div>';
+  }
+  var chal = '<div class="chal mini'+(ch.beat ? ' won' : '')+'"><div class="ch"><span>🏅 '+esc(ch.c.t)+'</span><span>'+ch.v+' / '+ch.g.target+' '+ch.c.unit+'</span></div><div class="pbar'+(ch.beat ? ' full' : '')+'"><i style="width:'+Math.min(100, ch.v/ch.g.target*100)+'%"></i></div>' +
+    '<div class="cs">'+(ch.beat ? '🎉 You beat this week’s challenge!' : (ch.c.auto ? 'Challenge update: '+Math.max(0, ch.g.target - ch.v)+' more '+unitN(ch.c.unit, Math.max(0, ch.g.target - ch.v))+' to beat it. You’re getting there.' : 'Try the challenge from the home screen whenever you have a minute.'))+'</div></div>';
+  var left = Math.max(0, 5 - n), bars = [0,1,2,3,4].map(function(i){ return '<i class="'+(i < n ? 'on' : '')+'"></i>'; }).join("");
+  var html = '<div class="lsum finish">' +
+    '<div class="ls-badge">'+lpBadgeSvg(n)+'</div><div class="ls-cap">'+(sess && sess.partial ? 'Nice work, that counts!' : 'Workout complete')+'</div><h1 class="ls-h1">'+(sess && sess.partial ? 'Nice work, that counts!' : 'You did it!')+'</h1>' +
+    '<div class="ls-streak"><div class="lk">⚡ Weekly streak</div><div class="lt">'+(left ? 'Complete <b>'+left+'</b> more workout'+(left === 1 ? '' : 's')+' this week!' : 'All 5 done this week!')+'</div><div class="lbar">'+bars+'</div></div>' +
+    '<div class="ls-meta"># '+esc(workoutTag(d))+'</div><div class="ls-title">'+esc(d.title)+'</div>' + stats + chalBox +
+    '<p class="cheer">'+esc(cheer)+'</p>' + chal +
+    '<div class="weekstrip">'+strip+'</div><p class="sub" style="margin-bottom:8px">'+n+' of 5 this week · so proud of you 💛</p></div>' +
+    '<div class="ls-rate"><div class="ls-rk">Rate it (optional)</div>' + pumpHtml(d) + '</div>' +
+    goalsHtml() + '<div style="margin-top:14px"><button class="ls-cont" id="home">Continue</button></div>';
+  app.innerHTML = html;
+  $id("home").onclick = function(){ go(homeHash()); };
+  bindGoals();
+  bindPump(d);
+  if(!chalCelebrate()) confettiBurst();
 }
 
 // =================== WEEKLY CHALLENGE + STREAK ===================
@@ -5857,7 +6406,7 @@ function bindChal(rerender){
 }
 function confettiBurst(){
   var c = document.createElement("div"); c.className = "confetti";
-  var cols = ["#E5FF00","#FAFAFA","#7CFF6B","#FFD166","#8FC1FF","#BCBCBC"];
+  var cols = ["#E6FF00","#FAFAFA","#7CFF6B","#FFD166","#8FC1FF","#BCBCBC"];
   for(var i = 0; i < 70; i++){ var p = document.createElement("i"); p.style.left = Math.random()*100 + "%"; p.style.background = cols[i % cols.length]; p.style.animationDuration = (2 + Math.random()*2.5) + "s"; p.style.animationDelay = (Math.random()*0.8) + "s"; c.appendChild(p); }
   document.body.appendChild(c); setTimeout(function(){ c.remove(); }, 5200);
 }
