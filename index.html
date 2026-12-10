@@ -1063,6 +1063,145 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .sheet .btns button{border-radius:99px !important;background:rgba(255,255,255,.12) !important;color:#fff !important}
 .sheet .btns .skip{background:var(--lime) !important;color:#0E0E0E !important}
 
+
+/* v7.01 */
+.lp-bar .lb-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.lp-bar .lb-mid{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.lp-bar .pcue1{font-size:12.5px;line-height:1.2;color:#cfcfcf;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lp-demotop{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-size:15px}.lp-demotop small{font-size:9px;font-weight:800;margin-top:2px}
+.lp-demo{flex:0 0 auto;border:0;border-radius:999px;background:var(--lime);color:#0b0b0b;font-weight:800;font-size:14px;padding:8px 12px;min-height:36px}
+.lp-ncard .ncue{font-size:13px;line-height:1.3;color:#d8d8d8;margin-top:3px}
+.lp-demobig{margin-top:14px;border:0;border-radius:999px;background:var(--lime);color:#0b0b0b;font-weight:800;font-size:17px;padding:12px 26px}
+.lp-skipwrap{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 62px);z-index:5;display:flex;justify-content:flex-start;pointer-events:none}
+#pbody.is-rest .lp-skipwrap{top:calc(env(safe-area-inset-top) + 196px);bottom:auto}
+.lp-skipchip{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;border:1px solid #ffb020;border-radius:999px;background:rgba(20,20,20,.86);color:#ffc95c;font-weight:700;font-size:14px;padding:8px 14px}
+.lp-demohint{position:absolute;left:50%;top:calc(50% - 150px);transform:translateX(-50%);z-index:6;pointer-events:none;background:rgba(20,20,20,.88);border:1px solid var(--lime);color:#fff;border-radius:14px;padding:8px 14px;font-size:14px;text-align:center;max-width:86%;animation:lphint .3s ease}
+.lp-demohint .ar{display:block;color:var(--lime);font-size:22px;line-height:1}
+@keyframes lphint{from{opacity:0;transform:translateX(-50%) translateY(6px)}to{opacity:1}}
+.jr-go{flex:0 0 auto;border:0;border-radius:999px;background:var(--lime);color:#0b0b0b;font-weight:800;font-size:14px;padding:7px 12px;min-height:34px}
+.jr-st-l{margin:2px 0 4px}
+.jr-st{font-size:12px;font-weight:700;color:#9a9a9a}
+.jr-st.now{color:var(--lime)}
+.jr-st.ok{color:#7fd38a}
+.jr-st.sk{color:#ffc95c}
+.jr-row.skipped{box-shadow:inset 0 0 0 1px rgba(255,176,32,.55)}
+.lpv-cue{font-size:13px;color:#c9c9c9;margin-top:2px;line-height:1.3}
+.ttwu{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.ttwu .row{display:flex;align-items:center;gap:12px}
+.ttwu .n{font-weight:700;font-size:17px}
+/* ===== v7.1 Ladder match ===== */
+.lp-top .lp-more{font-size:15px;letter-spacing:1px;font-weight:900}
+.lp-bar{margin:0 6% calc(env(safe-area-inset-bottom) + 10px) !important;border-radius:999px !important;background:rgba(28,28,28,.92) !important;border:1px solid #333;min-height:64px}
+.lp-bar .lb-ck{flex:0 0 30px;width:30px;height:30px;color:#d8d8d8;display:grid;place-items:center}
+.lp-bar .lb-ck svg{width:28px;height:28px}
+.lp-bar .lb-ck.on{color:var(--lime)}
+.lp-bar .lb-col{flex:1;min-width:0}
+.lp-bar .pname{font-size:18px !important;white-space:normal !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lp-bar .pset{font-family:var(--display);font-weight:800;font-size:22px}
+.lp-jpill{justify-content:space-between !important;padding:0 26px !important}
+.lp-jpill .jp-ico{opacity:.9;margin-right:6px}
+.lp-jpill .jp-ch{font-size:11px;letter-spacing:-2px;display:inline-block;animation:jpch 1.6s ease-in-out infinite}
+@keyframes jpch{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2px)}}
+.lp-dig,.lr-t,.si-t,.lp-st b{font-family:var(--display) !important;font-weight:800 !important;font-stretch:condensed}
+.lp-dig{font-size:58px !important}
+.lr-t{font-size:150px !important;letter-spacing:-.01em}
+.lp-rest{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 130px);display:flex;flex-direction:column;align-items:center;pointer-events:none !important}
+.lp-rest .lr-k{font-weight:900;font-size:28px;letter-spacing:.02em;margin-bottom:6px}
+/* paused ghost */
+.lp-pz2{background:rgba(0,0,0,.35) !important;display:block !important;z-index:6 !important}
+#pbody.is-paused:not(.is-intro) .lp-low,#pbody.is-paused:not(.is-intro) .lp-rest,#pbody.is-paused:not(.is-intro) .lp-ncard{opacity:.16}
+#pbody.is-paused .lp-bar{opacity:.35}
+.lp-pz2 .lp-pc{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
+.lp-pz2 .pt{font-size:34px;font-weight:900;margin-bottom:18px}
+.lp-pz2 .lp-play{width:104px;height:104px;border-radius:50%;background:rgba(90,90,90,.45);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center}
+.lp-pz2 .pl{margin-top:12px;font-size:18px;font-weight:600}
+.pz-hint{position:absolute;top:46%;display:flex;flex-direction:column;gap:2px}
+.pz-hint.l{left:16px;align-items:flex-start}
+.pz-hint.r{right:16px;align-items:flex-end}
+.pz-hint b,.pz-replay b{font-size:15px;font-weight:800;letter-spacing:.02em}
+.pz-hint span,.pz-replay span{color:var(--lime);font-weight:800;font-size:15px;letter-spacing:1px}
+.pz-replay{position:absolute;left:16px;top:62%;display:flex;flex-direction:column}
+/* section intro */
+.lp-intro{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 104px);bottom:calc(env(safe-area-inset-bottom) + 74px);z-index:3;display:flex;flex-direction:column;pointer-events:auto}
+.lp-stage.intro .lpdim{background:rgba(0,0,0,.45)}
+.si-head{display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.si-title{font-size:34px;font-weight:900;letter-spacing:-.01em}
+.si-skip{pointer-events:auto;min-width:52px;height:auto;border-radius:14px;border:0;background:rgba(40,40,40,.75);color:#fff;font-size:15px;font-weight:700;line-height:1.15;padding:8px 10px;text-align:center;white-space:nowrap}
+.si-tag{align-self:flex-start;margin:10px 24px 18px;background:rgba(30,30,30,.85);border-radius:8px;padding:5px 10px;font-size:14px;font-weight:600;color:#e6e6e6}
+.si-list{overflow-y:auto;pointer-events:none;flex:0 1 auto}
+.si-row{position:relative;padding:9px 24px 9px 26px}
+.si-row .si-n{font-size:21px;font-weight:800}
+.si-row .si-x{color:var(--lime);font-weight:800;margin-right:4px}
+.si-row .si-s{font-size:15px;color:#a8a8a8;margin-top:3px;line-height:1.3}
+.si-row.cur{background:rgba(230,255,0,.12)}
+.si-row.cur::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--lime)}
+.si-bottom{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;padding:0 24px}
+.si-t{font-size:64px;line-height:.9;color:#fff}
+.si-go{pointer-events:auto;border:0;border-radius:999px;background:var(--lime);color:#0b0b0b;font-weight:900;font-size:17px;padding:12px 22px}
+/* menus */
+.lp-menu{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 62px);z-index:20;width:250px;background:rgba(38,38,40,.97);border-radius:18px;padding:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lp-menu .mrow3{display:flex;justify-content:space-around;padding:6px 0 10px;border-bottom:1px solid #3a3a3c}
+.lp-menu .m3{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;width:72px}
+.lp-menu .m3 i{font-style:normal;font-size:22px}
+.lp-menu .mi{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:#fff;font-size:16px;font-weight:600;padding:13px 10px;text-align:left;border-bottom:1px solid #3a3a3c}
+.lp-menu .mi:last-child{border-bottom:0}
+.lp-menu .mi.red{color:#ff453a}
+.lp-menu .mi i{font-style:normal;width:22px;text-align:center}
+.lp-dlg{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:24px}
+.lp-dlg .card{position:relative;width:100%;max-width:340px;background:#1f1f21;border-radius:22px;padding:34px 22px 22px;text-align:center}
+.lp-dlg h3{font-size:28px;font-weight:900;margin:0 0 10px}
+.lp-dlg p{color:#bdbdbd;font-size:16px;line-height:1.35;margin:0 0 22px}
+.lp-dlg .db{display:block;width:100%;border-radius:999px;background:transparent;font-weight:800;font-size:16px;padding:15px;margin-top:12px}
+.lp-dlg .db.lose{border:1.5px solid #ff453a;color:#ff453a}
+.lp-dlg .db.keep{border:1.5px solid #fff;color:#fff}
+.lp-dlg .dx{position:absolute;right:14px;top:12px;background:none;border:0;color:#aaa;font-size:22px}
+.lp-dlg .exp{color:#9a9a9a;font-size:13px;margin-top:12px}
+/* how-to card */
+.lp-howto{position:fixed;inset:0;z-index:80;background:rgba(8,8,8,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 40px) 34px calc(env(safe-area-inset-bottom) + 28px)}
+.lp-howto{overflow:hidden}.lp-howto h2{font-family:var(--display);font-weight:800;font-size:60px;line-height:.92;margin:0 0 16px;text-transform:uppercase}
+.lp-howto .sub{font-size:20px;color:#cfcfcf;text-align:center;margin:0 auto 40px;max-width:300px}
+.lp-howto h2{text-align:center;align-self:center}
+.lp-howto .hr{display:flex;align-items:center;gap:22px;margin:0 0 22px;font-size:21px}
+.lp-howto .hr i{font-style:normal;font-size:34px;width:44px;text-align:center;color:#ddd}
+.lp-howto .hr b{color:var(--lime)}
+.lp-howto .hc{margin-top:auto;border:0;border-radius:999px;background:var(--lime);color:#0b0b0b;font-weight:900;font-size:18px;padding:18px;letter-spacing:.04em}
+.jr-restrow{display:flex;gap:10px;align-items:center;margin:2px 8px 6px 64px;padding:7px 12px;border-radius:10px;background:#1c1c1c;color:#9a9a9a;font-size:14px}
+.jr-restrow .jr-rx{color:#cfcfcf;font-weight:700}
+.jr-restrow.cur{box-shadow:inset 3px 0 0 var(--lime)}
+.jr-sec{display:flex;justify-content:space-between;align-items:center}
+.jr-secgo{border:0;border-radius:50%;width:34px;height:34px;background:#2a2a2a;color:#fff;font-size:14px}
+.jr-swchip{width:auto !important;border-radius:999px !important;padding:0 12px;font-size:13px;font-weight:700}
+.lpv-restrow{margin:4px 0 6px 64px;padding:7px 12px;border-radius:10px;background:#1c1c1c;color:#9a9a9a;font-size:14px}
+.jr-hd2{display:flex;justify-content:space-between;align-items:center;padding:4px 20px 12px !important;border-bottom:1px solid #333;font-size:19px;font-weight:800}
+.jr-hd2 .jr-hr{color:var(--lime);font-size:16px}
+.jr-foot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:12px 18px calc(env(safe-area-inset-bottom) + 12px);background:rgba(24,24,26,.97);border-top:1px solid #333}
+.jr-fc{text-align:center}
+.jr-fc b{display:block;font-size:16px}
+.jr-fc span{color:var(--lime);font-weight:700;font-size:14px}
+.jr-fx{width:50px;height:50px;border-radius:50%;border:0;background:var(--lime);color:#0b0b0b;font-size:22px;font-weight:900}
+.jr .jr-in{position:relative}
+.si-bottom{position:relative;margin-top:auto;padding:10px 20px 0 24px;justify-content:space-between !important;align-items:flex-end}
+.si-timer{font-family:var(--display);font-weight:800;font-size:80px;line-height:.85;color:#fff;letter-spacing:-1px}
+.si-list{padding-bottom:12px;min-height:0}
+.jr-row.sel{background:rgba(230,255,0,.10);box-shadow:inset 6px 0 0 var(--lime)}
+.lp-stage .lpclip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent;opacity:0;transition:opacity .18s linear}
+.lp-stage .lpclip.ready{opacity:1}
+.lp-stage .lpm{opacity:0;transition:opacity .26s ease-out;will-change:opacity}
+.lp-stage .lpm.on{opacity:1}
+.lp-stage .lpm.xin{opacity:0}
+.lp-stage .lpm.xout{opacity:0;transition:opacity .26s ease-in}
+.lp-stage .lpposter{z-index:0}
+.lp-stage .lpclip{z-index:1}
+#pdemo,#pbody{transition:transform .24s cubic-bezier(.22,.8,.3,1)}
+#pdemo.drag,#pbody.drag{transition:none}
+@media (prefers-reduced-motion: reduce){.lp-stage .lpm{transition:none}}
+#pbody.lp > .lp-ncard,#pbody.lp > .lp-skipwrap{pointer-events:none}
+.lp-skipchip{pointer-events:auto}
+.lp-intro{touch-action:none}
+.lp-skipwrap{top:calc(env(safe-area-inset-top) + 196px) !important;bottom:auto !important;justify-content:center}
+#pbody.is-rest .lp-skipwrap{bottom:calc(env(safe-area-inset-bottom) + 112px) !important}
+/* v7.1: skipped chip sits just above the gauge/bottom pill so it never covers the demo */
+.lp-skipwrap{top:auto !important;bottom:calc(env(safe-area-inset-bottom) + 262px) !important}
+#pbody.is-rest .lp-skipwrap{top:auto !important;bottom:calc(env(safe-area-inset-bottom) + 262px) !important}
 </style>
 </head>
 <body>
@@ -1110,258 +1249,481 @@ var DEMO_CREDITS = [
 
 
 var IG_DEMOS = {
-  "Hip thrust machine": {
-    "url": "https://www.instagram.com/reel/C_xPZm7iPjw/",
-    "handle": "themovementep"
-  },
-  "Standing hip thrust machine": {
-    "url": "https://www.instagram.com/reel/C928wGNvQKI/",
-    "handle": "hybridstrengthathletics"
-  },
-  "Smith machine hip thrust": {
-    "url": "https://www.instagram.com/reel/DEKmNjYxnW9/",
-    "handle": "bodybykb_"
-  },
-  "Hip thrust": {
-    "url": "https://www.instagram.com/reel/C4_qsRuOHcs/",
-    "handle": "bretcontreras1"
-  },
-  "Hip abduction machine": {
-    "url": "https://www.instagram.com/reel/C-jBklhSfhO/",
-    "handle": "bretcontreras1"
-  },
-  "Hip extension machine": {
-    "url": "https://www.instagram.com/reel/DHd-Oj9OJ3K/",
-    "handle": "anytimefitnessdallastx"
-  },
-  "Smith machine Romanian deadlift": {
-    "url": "https://www.instagram.com/reel/DEaOvnIxhNB/",
-    "handle": "bodybykb_"
-  },
-  "45-degree back extension": {
-    "url": "https://www.instagram.com/reel/CuFfiyBsk1D/",
-    "handle": "bretcontreras1"
-  },
-  "Step-ups": {
-    "url": "https://www.instagram.com/reel/C1NwGVcOwlo/",
-    "handle": "bretcontreras1"
-  },
-  "Walking lunges": {
-    "url": "https://www.instagram.com/reel/C5osmXEAV-R/",
-    "handle": "strongerbythedayapp"
-  },
-  "Dumbbell Romanian deadlift": {
-    "url": "https://www.instagram.com/reel/DBhG4LnS1aZ/",
-    "handle": "feisty_womens_performance"
-  },
-  "Romanian deadlift": {
-    "url": "https://www.instagram.com/reel/C7iaratMBtB/",
-    "handle": "athleanx"
-  },
-  "Belt squat": {
-    "url": "https://www.instagram.com/reel/DLkUy93qTvi/",
-    "handle": "drmikeclips"
-  },
-  "Hack squat": {
-    "url": "https://www.instagram.com/reel/C5J9fO-LliG/",
-    "handle": "drmikeclips"
-  },
-  "Leg press": {
-    "url": "https://www.instagram.com/reel/DLcL1cKJplV/",
-    "handle": "drmikeclips"
-  },
-  "Reverse lunge": {
-    "url": "https://www.instagram.com/reel/Cw8AtwCOGmF/",
-    "handle": "austincurrent_"
-  },
-  "Dumbbell curtsy lunge": {
-    "url": "https://www.instagram.com/reel/DOjOUjHCHvS/",
-    "handle": "kimia_fit_gym"
-  },
-  "Single-leg hip thrust": {
-    "url": "https://www.instagram.com/reel/DFE-R9YRp-u/",
-    "handle": "sporathletica"
-  },
-  "Bulgarian split squat": {
-    "url": "https://www.instagram.com/reel/C0SJlQEAHRw/",
-    "handle": "squat_university"
-  },
-  "Split squat": {
-    "url": "https://www.instagram.com/reel/CybP7Q5MLnU/",
-    "handle": "shane_skulpt"
-  },
-  "Smith machine split squat": {
-    "url": "https://www.instagram.com/reel/C3PKc5orzHg/",
-    "handle": "willhanson_coach"
-  },
-  "Lying leg curl": {
-    "url": "https://www.instagram.com/reel/DDsLR1wANF7/",
-    "handle": "goalsgymcastlebar"
-  },
-  "Seated leg curl": {
-    "url": "https://www.instagram.com/reel/Cr8bcpFuANO/",
-    "handle": "jlfitnessandnutrition"
-  },
-  "Single-leg RDL": {
-    "url": "https://www.instagram.com/reel/DDPeNnKOGH9/",
-    "handle": "squat_university"
-  },
-  "Single-leg glute bridge": {
-    "url": "https://www.instagram.com/reel/DEqJYxeP5Fq/",
-    "handle": "squat_university"
-  },
-  "Donkey kicks": {
-    "url": "https://www.instagram.com/reel/DHCLMi7Jq5D/",
-    "handle": "transformbyfitaz"
-  },
-  "Dumbbell goblet squat": {
-    "url": "https://www.instagram.com/reel/C5qjoP6rOuH/",
-    "handle": "megmo_fit"
-  },
-  "Dumbbell sumo squat": {
-    "url": "https://www.instagram.com/reel/DB1m86DSq_h/",
-    "handle": "lukekindofwarm"
-  },
-  "Leg extension": {
-    "url": "https://www.instagram.com/reel/DIwti_CTs2u/",
-    "handle": "bretcontreras1"
-  },
-  "Adductor machine": {
-    "url": "https://www.instagram.com/reel/C47ZTrPImOv/",
-    "handle": "fixeeserfitness"
-  },
-  "Machine chest press": {
-    "url": "https://www.instagram.com/reel/DHnwy9Ev95s/",
-    "handle": "drmikeclips"
-  },
-  "Lat pulldown": {
-    "url": "https://www.instagram.com/reel/C4D1zxvLjfm/",
-    "handle": "drmikeclips"
-  },
-  "Seated chest-supported machine row": {
-    "url": "https://www.instagram.com/reel/Cxx7cAeoTZ_/",
-    "handle": "richard_gitau"
-  },
-  "Hammer curl": {
-    "url": "https://www.instagram.com/reel/Ctg76rZAn01/",
-    "handle": "petermiljak"
-  },
-  "Seated dip machine": {
-    "url": "https://www.instagram.com/reel/Cr3ehF_g_-u/",
-    "handle": "petermiljak"
-  },
-  "Machine shoulder press": {
-    "url": "https://www.instagram.com/reel/DILuEpvhWf5/",
-    "handle": "puregymcannockorbital"
-  },
-  "Incline chest press machine": {
-    "url": "https://www.instagram.com/reel/DE4Zls6OpKU/",
-    "handle": "showcasestrengthandfitness"
-  },
-  "High row machine": {
-    "url": "https://www.instagram.com/reel/DLnJ2l4iTEr/",
-    "handle": "thecharlesglass"
-  },
-  "Tricep extension machine": {
-    "url": "https://www.instagram.com/reel/DAQvyzwuZ55/",
-    "handle": "pathradecha"
-  },
-  "Reverse pec deck": {
-    "url": "https://www.instagram.com/reel/Cz86WsCMZp_/",
-    "handle": "coach_raedharasis"
-  },
-  "Assisted pull-up": {
-    "url": "https://www.instagram.com/reel/DIoZIyOJFgZ/",
-    "handle": "drmikeclips"
-  },
-  "Lateral raise machine": {
-    "url": "https://www.instagram.com/reel/DLkmP36zW2x/",
-    "handle": "getfitaf_satish"
-  },
-  "Machine preacher curl": {
-    "url": "https://www.instagram.com/reel/CwaQW_NA_GM/",
-    "handle": "petermiljak"
-  },
-  "Chest-supported row": {
-    "url": "https://www.instagram.com/reel/Cqsx8GxgFot/",
-    "handle": "samtoptraining"
-  },
-  "Single-arm dumbbell row": {
-    "url": "https://www.instagram.com/reel/C8pMEdDxA5M/",
-    "handle": "workoutwithgina"
-  },
-  "Dumbbell bench press": {
-    "url": "https://www.instagram.com/reel/DG00qHsMH6y/",
-    "handle": "imchriskidd"
-  },
-  "Incline dumbbell press": {
-    "url": "https://www.instagram.com/reel/DJONtpyysMo/",
-    "handle": "akshat_xesthetix"
-  },
-  "Seated dumbbell shoulder press": {
-    "url": "https://www.instagram.com/reel/C1rowRauvWM/",
-    "handle": "petermiljak"
-  },
-  "Lateral raise": {
-    "url": "https://www.instagram.com/reel/DKtzdizy7Vo/",
-    "handle": "drmikeclips"
-  },
-  "Push-ups": {
-    "url": "https://www.instagram.com/reel/DIXeSELgG16/",
-    "handle": "squat_university"
-  },
-  "Overhead dumbbell tricep extension": {
-    "url": "https://www.instagram.com/reel/CTspjprFEYt/",
-    "handle": "_starkfitness"
-  },
-  "Plank": {
-    "url": "https://www.instagram.com/reel/DJHTwexueCz/",
-    "handle": "pierreseliteperformance"
-  },
-  "Dead bug": {
-    "url": "https://www.instagram.com/reel/ChDPoHkJFHE/",
-    "handle": "skillofstrength"
-  },
-  "Machine sumo squat": {
-    "url": "https://www.instagram.com/reel/C-FTo-sRrsf/",
-    "handle": "ironuniversity"
-  },
-  "Split squat machine": {
-    "url": "https://www.instagram.com/reel/C3PKc5orzHg/",
-    "handle": "willhanson_coach"
-  },
-  "Smith low-bar sumo squat": {
-    "url": "https://www.instagram.com/reel/C-FTo-sRrsf/",
-    "handle": "ironuniversity"
-  },
-  "Glute bridge": {
-    "url": "https://www.instagram.com/reel/C13FGzRvr_x/",
-    "handle": "bootybybretofficial"
-  },
-  "Frog pumps": {
-    "url": "https://www.instagram.com/p/BRja9BmAXhj/",
-    "handle": "bretcontreras1"
-  },
-  "Smith machine upright row": {
-    "url": "https://www.instagram.com/reel/DJAwddmvXBC/",
-    "handle": "renshawspt"
-  },
-  "Plate Russian twist": {
-    "url": "https://www.instagram.com/reel/C4Z6MVnOG4J/",
-    "handle": "fittechstudios"
-  },
-  "Decline bench crunch": {
-    "url": "https://www.instagram.com/reel/DIQpvs7xoBu/",
-    "handle": "jackhallowsfitness"
-  },
-  "Bird dog": {
-    "url": "https://www.instagram.com/reel/C6yilIirr4g/",
-    "handle": "dr.matt.barle"
-  },
-  "Deadlift machine": {
-    "url": "https://www.instagram.com/reel/DCnF0V1yJ4k/",
-    "handle": "alexpicc_"
-  }
+ "Hip thrust machine": {
+  "url": "https://www.instagram.com/reel/C_xPZm7iPjw/",
+  "creator_handle": "themovementep",
+  "note": "How-to for the Nautilus Glute Drive (seated hip thrust machine): belt on hips, feet at ~90°, drive through heels, tuck and squeeze at the top. Matches her hip-thrust-machine setup.",
+  "confidence": "high"
+ },
+ "Standing hip thrust machine": {
+  "url": "https://www.instagram.com/reel/C928wGNvQKI/",
+  "creator_handle": "hybridstrengthathletics",
+  "note": "Step-by-step Booty Builder standing hip thrust machine setup: load, sit, feet on pads, lower the thigh pad, then drive the hips forward. Matches her standing-hip-thrust machine.",
+  "confidence": "high"
+ },
+ "Smith machine hip thrust": {
+  "url": "https://www.instagram.com/reel/DEKmNjYxnW9/",
+  "creator_handle": "bodybykb_",
+  "note": "Setup guide for Smith machine hip thrusts from online coach Kylie Balis (@bodybykb_). Clear technique demo, not a dance edit.",
+  "confidence": "high"
+ },
+ "Hip thrust": {
+  "url": "https://www.instagram.com/reel/C4_qsRuOHcs/",
+  "creator_handle": "bretcontreras1",
+  "note": "Bret Contreras (PhD, CSCS) on eccentric-focused barbell hip thrusts: lower under control into the stretch instead of dropping. Shows standard hip-thrust form plus the tempo cue. Athlete @jackie_jaramillo_.",
+  "confidence": "high"
+ },
+ "Hip abduction machine": {
+  "url": "https://www.instagram.com/reel/C-jBklhSfhO/",
+  "creator_handle": "bretcontreras1",
+  "note": "Bret Contreras on seated hip abduction: bridge up to target glute medius (side booty); lean forward to bias glute max. Directly useful for her abduction finisher.",
+  "confidence": "high"
+ },
+ "Hip extension machine": {
+  "url": "https://www.instagram.com/reel/DHd-Oj9OJ3K/",
+  "creator_handle": "anytimefitnessdallastx",
+  "note": "Gym tutorial for the standing multi-hip machine, hip flexion/extension setup. Matches her cue (pad behind the working thigh, drive the leg back). Not a celebrity glute coach, but a clear machine how-to.",
+  "confidence": "high"
+ },
+ "Smith machine Romanian deadlift": {
+  "url": "https://www.instagram.com/reel/DEaOvnIxhNB/",
+  "creator_handle": "bodybykb_",
+  "note": "Setup guide for Smith machine RDLs, including a pelvic-tuck cue and using a bumper plate if the Smith lacks full range. Matches her Wednesday smithRdl.",
+  "confidence": "high"
+ },
+ "45-degree back extension": {
+  "url": "https://www.instagram.com/reel/CuFfiyBsk1D/",
+  "creator_handle": "bretcontreras1",
+  "note": "Bret Contreras on using the 45-degree hyper to target glutes (not just the lower back). Athlete @nicoleosoria_. Matches her back-extension cue: squeeze glutes, don't arch past neutral.",
+  "confidence": "high"
+ },
+ "Step-ups": {
+  "url": "https://www.instagram.com/reel/C1NwGVcOwlo/",
+  "creator_handle": "bretcontreras1",
+  "note": "Bret Contreras 'Glute Dominant Step Ups': sit back, keep the front shin vertical, lean forward, reach the rear leg back, slow descent and tap. Athlete @jamiederevere.",
+  "confidence": "high"
+ },
+ "Walking lunges": {
+  "url": "https://www.instagram.com/reel/C5osmXEAV-R/",
+  "creator_handle": "strongerbythedayapp",
+  "note": "Stephanie Sanzo's Stronger by the Day app: glute-focused walking lunges (torso lean, vertical shin, 'escalator') vs quad-focused ('elevator'). Use the glute version.",
+  "confidence": "high"
+ },
+ "Dumbbell Romanian deadlift": {
+  "url": "https://www.instagram.com/reel/DBhG4LnS1aZ/",
+  "creator_handle": "feisty_womens_performance",
+  "note": "HOW TO: Romanian deadlift with dumbbells, from Feisty Women's Performance. Clear women's lifting how-to. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Romanian deadlift": {
+  "url": "https://www.instagram.com/reel/C7iaratMBtB/",
+  "creator_handle": "athleanx",
+  "note": "Jeff Cavaliere, MSPT, CSCS: a proper barbell RDL is hip extension, not lifting the bar up and down. Keep the bar close; don't let it drift. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Belt squat": {
+  "url": "https://www.instagram.com/reel/DLkUy93qTvi/",
+  "creator_handle": "drmikeclips",
+  "note": "Dr. Mike Israetel (Renaissance Periodization) belt-squat tips, posted on @drmikeclips: find a comfortable stance, squat down slowly and pause at the bottom, keep weight through the whole foot. His cues bias quads (down, not back); her Friday note still has her sit the hips back and squeeze glutes. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Hack squat": {
+  "url": "https://www.instagram.com/reel/C5J9fO-LliG/",
+  "creator_handle": "drmikeclips",
+  "note": "Dr. Mike Israetel hack-squat tips on @drmikeclips: foot height for knee flexion plus heel stability, knees forward and out, control the bottom half of the descent. For more glute, place feet higher than his quad-oriented cue. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Leg press": {
+  "url": "https://www.instagram.com/reel/DLcL1cKJplV/",
+  "creator_handle": "drmikeclips",
+  "note": "Dr. Mike Israetel leg-press tips on @drmikeclips: feet low enough for a deep knee bend but high enough to press through the heels; don't let the lower back peel off the pad. For a glute bias (her Saturday note), place feet higher and wider. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Reverse lunge": {
+  "url": "https://www.instagram.com/reel/Cw8AtwCOGmF/",
+  "creator_handle": "austincurrent_",
+  "note": "Austin Current on dumbbell reverse lunges for glute growth: the reverse step loads a large hip-flexion stretch. Matches her Monday reverse lunge with dumbbells at her sides. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Bulgarian split squat": {
+  "url": "https://www.instagram.com/reel/C0SJlQEAHRw/",
+  "creator_handle": "squat_university",
+  "note": "Dr. Aaron Horschig (Squat University) on Bulgarian split squat technique and simple modifications. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Split squat": {
+  "url": "https://www.instagram.com/reel/CybP7Q5MLnU/",
+  "creator_handle": "shane_skulpt",
+  "note": "Shane (SKULPT): quad vs glute bias on a regular split squat. For glutes, hinge the torso slightly forward and step the front foot farther forward. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Smith machine split squat": {
+  "url": "https://www.instagram.com/reel/C3PKc5orzHg/",
+  "creator_handle": "willhanson_coach",
+  "note": "Will Hanson on Smith machine split squats for stability and glute tension. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Lying leg curl": {
+  "url": "https://www.instagram.com/reel/DDsLR1wANF7/",
+  "creator_handle": "goalsgymcastlebar",
+  "note": "Goals Gym Castlebar Technique Tuesday: lying hamstring curl setup — knees just off the pad, hips driven into the pad, curl heels toward the glutes, lower slowly. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Seated leg curl": {
+  "url": "https://www.instagram.com/reel/Cr8bcpFuANO/",
+  "creator_handle": "jlfitnessandnutrition",
+  "note": "How to use the seated hamstring curl machine properly. Captioned embed verified. Smaller local-trainer account, but the post is a direct machine how-to.",
+  "confidence": "high"
+ },
+ "Single-leg RDL": {
+  "url": "https://www.instagram.com/reel/DDPeNnKOGH9/",
+  "creator_handle": "squat_university",
+  "note": "Squat University tips for single-leg RDL technique. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Single-leg glute bridge": {
+  "url": "https://www.instagram.com/reel/DEqJYxeP5Fq/",
+  "creator_handle": "squat_university",
+  "note": "Squat University: variations of the single-leg glute bridge. Replaced an earlier candidate (DEp2uwhpQCh) that Instagram returned as removed. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Donkey kicks": {
+  "url": "https://www.instagram.com/reel/DHCLMi7Jq5D/",
+  "creator_handle": "transformbyfitaz",
+  "note": "Straight-leg donkey kicks: engage the core, keep a neutral spine, lift slowly, squeeze at the top, keep the hips steady. Don't arch or swing. Bodyweight version that matches her kickMachine swap. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Dumbbell goblet squat": {
+  "url": "https://www.instagram.com/reel/C5qjoP6rOuH/",
+  "creator_handle": "megmo_fit",
+  "note": "Megan Morat on goblet squat form so the lower back doesn't take over: torso upright, weight close to the chest, sit down at hips and knees, brace the core. Standard goblet squat, not heel-elevated. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Dumbbell sumo squat": {
+  "url": "https://www.instagram.com/reel/DB1m86DSq_h/",
+  "creator_handle": "lukekindofwarm",
+  "note": "Luke: dumbbell sumo squat for glutes — stance outside shoulder width, toes slightly out, hinge, weight on the heels, deep stretch. He also mentions standing on plates for a deficit, which is close to her deficit-sumo swap, but this post is the standard DB sumo. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Leg extension": {
+  "url": "https://www.instagram.com/reel/DIwti_CTs2u/",
+  "creator_handle": "bretcontreras1",
+  "note": "Bret Contreras: lean back and use a full ROM on leg extensions (research-backed rectus femoris emphasis). Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Adductor machine": {
+  "url": "https://www.instagram.com/reel/C47ZTrPImOv/",
+  "creator_handle": "fixeeserfitness",
+  "note": "Portuguese-language post specifically about the seated adductor machine (cadeira adutora): muscles worked and why not to go too heavy. Captioned embed verified, but it is more anatomy than a short English form demo. Pads on the insides of the knees, squeeze thighs together.",
+  "confidence": "medium"
+ },
+ "Machine chest press": {
+  "url": "https://www.instagram.com/reel/DHnwy9Ev95s/",
+  "creator_handle": "drmikeclips",
+  "note": "Dr. Mike Israetel machine chest press tips (posted on @drmikeclips): seat height so handles sit just below the shoulders, big chest at the bottom, deep stretch. Embed confirmed.",
+  "confidence": "high"
+ },
+ "Lat pulldown": {
+  "url": "https://www.instagram.com/reel/C4D1zxvLjfm/",
+  "creator_handle": "drmikeclips",
+  "note": "Dr. Mike Israetel lat pulldown tips: pick a consistent bottom position (he likes touching the chest), stretch at the top, don't swing, control the eccentric. Embed confirmed. Matches her pulldown cue.",
+  "confidence": "high"
+ },
+ "Seated chest-supported machine row": {
+  "url": "https://www.instagram.com/reel/Cxx7cAeoTZ_/",
+  "creator_handle": "richard_gitau",
+  "note": "How to use a chest-supported row machine to hit mid-back and lats. Embed confirmed. Matches her seated chest-supported machine row.",
+  "confidence": "high"
+ },
+ "Hammer curl": {
+  "url": "https://www.instagram.com/reel/Ctg76rZAn01/",
+  "creator_handle": "petermiljak",
+  "note": "Peter Miljak on dumbbell hammer curls: one arm at a time, shoulder locked, control the eccentric, less swinging than bilateral curls. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Seated dip machine": {
+  "url": "https://www.instagram.com/reel/Cr3ehF_g_-u/",
+  "creator_handle": "petermiljak",
+  "note": "Peter Miljak on the seated dip machine: don't use so much range that the shoulders round forward; keep shoulders locked to isolate triceps. Matches her cue (sit tall, elbows tucked). Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Machine shoulder press": {
+  "url": "https://www.instagram.com/reel/DILuEpvhWf5/",
+  "creator_handle": "puregymcannockorbital",
+  "note": "PureGym Cannock: 60-second seated shoulder-press machine how-to — seat so handles are at shoulder height, back against the pad, don't lock out or arch. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Incline chest press machine": {
+  "url": "https://www.instagram.com/reel/DE4Zls6OpKU/",
+  "creator_handle": "showcasestrengthandfitness",
+  "note": "Equipment tutorial for a Prime incline chest press, including how the weight horns are loaded. Captioned embed verified. More of a specific-machine orientation than a general form lecture, but it is the right machine.",
+  "confidence": "medium"
+ },
+ "High row machine": {
+  "url": "https://www.instagram.com/reel/DLnJ2l4iTEr/",
+  "creator_handle": "thecharlesglass",
+  "note": "Charles Glass ('godfather of bodybuilding') on high-row form. Captioned embed verified. Short-form clip; still a credentialed coach demo of the high row.",
+  "confidence": "high"
+ },
+ "Tricep extension machine": {
+  "url": "https://www.instagram.com/reel/DAQvyzwuZ55/",
+  "creator_handle": "pathradecha",
+  "note": "Tyler Pathradecha on the machine tricep extension: press yourself into the seat so the abs don't take over. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Reverse pec deck": {
+  "url": "https://www.instagram.com/reel/Cz86WsCMZp_/",
+  "creator_handle": "coach_raedharasis",
+  "note": "Rear-delt fly / reverse pec deck form: lean slightly forward so traps don't take over. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Assisted pull-up": {
+  "url": "https://www.instagram.com/reel/DIoZIyOJFgZ/",
+  "creator_handle": "drmikeclips",
+  "note": "Dr. Mike Israetel assisted-pull-up tips on @drmikeclips: stretch deep at the bottom, come up high, drive the elbows down, slow the eccentric with the lats. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Lateral raise machine": {
+  "url": "https://www.instagram.com/reel/DLkmP36zW2x/",
+  "creator_handle": "getfitaf_satish",
+  "note": "Satish on setting up and performing the machine lateral raise with light weight and strict form to isolate the side delts. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Machine preacher curl": {
+  "url": "https://www.instagram.com/reel/CwaQW_NA_GM/",
+  "creator_handle": "petermiljak",
+  "note": "Peter Miljak on machine preacher curls: lock the shoulder, set the pad to your body, work a full range with a deep stretch, control the eccentric. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Chest-supported row": {
+  "url": "https://www.instagram.com/reel/Cqsx8GxgFot/",
+  "creator_handle": "samtoptraining",
+  "note": "Sam Topping: dumbbell prone / chest-supported row on a ~30° bench. This is her chestRow swap (DB version), not the seated chest-supported machine row. Detailed setup and cues. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Single-arm dumbbell row": {
+  "url": "https://www.instagram.com/reel/C8pMEdDxA5M/",
+  "creator_handle": "workoutwithgina",
+  "note": "Gina: how to single-arm row — flat back, retract the shoulder first, row the dumbbell to the hip, lower slowly. Matches her cue. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Dumbbell bench press": {
+  "url": "https://www.instagram.com/reel/DG00qHsMH6y/",
+  "creator_handle": "imchriskidd",
+  "note": "Chris Kidd dumbbell bench press demo. Captioned embed verified, but the caption is short (it's a demo video, not a long cue list).",
+  "confidence": "medium"
+ },
+ "Incline dumbbell press": {
+  "url": "https://www.instagram.com/reel/DJONtpyysMo/",
+  "creator_handle": "akshat_xesthetix",
+  "note": "Akshat Mathur: incline dumbbell press form — bench at 30–45°, shoulder blades back, lower with control, press up and slightly in. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Seated dumbbell shoulder press": {
+  "url": "https://www.instagram.com/reel/C1rowRauvWM/",
+  "creator_handle": "petermiljak",
+  "note": "Peter Miljak: seated dumbbell shoulder press — tuck elbows slightly instead of flaring them out, use a full range, control the eccentric. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Lateral raise": {
+  "url": "https://www.instagram.com/reel/DKtzdizy7Vo/",
+  "creator_handle": "drmikeclips",
+  "note": "Dr. Mike Israetel dumbbell lateral-raise tips on @drmikeclips: consistent elbow angle, raise with the shoulders not a swing, control the eccentric. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Push-ups": {
+  "url": "https://www.instagram.com/reel/DIXeSELgG16/",
+  "creator_handle": "squat_university",
+  "note": "Squat University: three push-up mistakes to avoid, plus when to use scapular protraction. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Overhead dumbbell tricep extension": {
+  "url": "https://www.instagram.com/reel/CTspjprFEYt/",
+  "creator_handle": "_starkfitness",
+  "note": "Cesar Stark: seated dumbbell overhead triceps extension. Captioned embed verified. Caption names the exercise clearly but is lighter on setup cues than the best form posts.",
+  "confidence": "medium"
+ },
+ "Plank": {
+  "url": "https://www.instagram.com/reel/DJHTwexueCz/",
+  "creator_handle": "pierreseliteperformance",
+  "note": "Shea Pierre (speed & performance coach): 'Here's How You Do Planks.' Embed confirmed. Straight-line plank setup. The caption also promotes a challenge/sponsor; the demo itself is a standard plank.",
+  "confidence": "high"
+ },
+ "Dead bug": {
+  "url": "https://www.instagram.com/reel/ChDPoHkJFHE/",
+  "creator_handle": "skillofstrength",
+  "note": "Skill of Strength Technique Tuesday: dead bug, including how to keep the static limbs still. Mentions an optional mini-band around the feet; she can skip the band and still use the pattern. Captioned embed verified.",
+  "confidence": "high"
+ },
+ "Machine sumo squat": {
+  "url": "https://www.instagram.com/reel/C-FTo-sRrsf/",
+  "creator_handle": "ironuniversity",
+  "note": "Close variation: Sumo Smith squats with a foot-placement cue. Same wide stance and toes-out pattern as a plate-loaded or pendulum squat machine.",
+  "confidence": "high"
+ },
+ "Split squat machine": {
+  "url": "https://www.instagram.com/reel/C3PKc5orzHg/",
+  "creator_handle": "willhanson_coach",
+  "note": "Close variation: Smith machine split squat — the swap named in her cue when the plate-loaded deadlift/split-squat machine is taken. Front-foot drive and controlled depth.",
+  "confidence": "high"
+ },
+ "Smith low-bar sumo squat": {
+  "url": "https://www.instagram.com/reel/C-FTo-sRrsf/",
+  "creator_handle": "ironuniversity",
+  "note": "Smith machine sumo squat form, focused on foot placement. Caption does not specify a low-bar position; labeled as a close Smith-sumo variation of her low-bar sumo squat.",
+  "confidence": "high"
+ },
+ "Glute bridge": {
+  "url": "https://www.instagram.com/reel/DHJ0UtcuWZs/",
+  "creator_handle": "strongbodiesbybrooke",
+  "note": "Warm-up. Glute bridge on the floor with a dumbbell on the hips (Strong Bodies by Brooke). Replaces C13FGzRvr_x, whose embed no longer serves a playable video.",
+  "confidence": "high",
+  "previous_url": "https://www.instagram.com/reel/C13FGzRvr_x/"
+ },
+ "Frog pumps": {
+  "url": "https://www.instagram.com/p/BRja9BmAXhj/",
+  "creator_handle": "bretcontreras1",
+  "note": "Bret Contreras (The Glute Guy) demonstrating the frog pump for the Men's Health Glute Project. Matches soles-together, knees-out hip pumps.",
+  "confidence": "high"
+ },
+ "Smith machine upright row": {
+  "url": "https://www.instagram.com/reel/DJAwddmvXBC/",
+  "creator_handle": "renshawspt",
+  "note": "Close variation: barbell/general upright-row form (not Smith-specific). Shoulder-width grip, pull only to the sternum, avoid a close grip that internally rotates the shoulders.",
+  "confidence": "high"
+ },
+ "Plate Russian twist": {
+  "url": "https://www.instagram.com/reel/C4Z6MVnOG4J/",
+  "creator_handle": "fittechstudios",
+  "note": "Weight plate Russian twist demonstration. Caption is benefit-focused rather than cue-by-cue, but the clip is the exact plate Russian-twist pattern.",
+  "confidence": "medium"
+ },
+ "Decline bench crunch": {
+  "url": "https://www.instagram.com/reel/DIQpvs7xoBu/",
+  "creator_handle": "jackhallowsfitness",
+  "note": "Decline bench crunch form: curl the ribs toward the hips and avoid turning the move into a hip-flexor sit-up or using momentum.",
+  "confidence": "high"
+ },
+ "Bird dog": {
+  "url": "https://www.instagram.com/reel/C6yilIirr4g/",
+  "creator_handle": "dr.matt.barle",
+  "note": "Dr. Matt Barle (DC) on the bird dog as a core-stability staple, including the basic opposite-arm/opposite-leg pattern and progressions.",
+  "confidence": "high"
+ },
+ "Deadlift machine": {
+  "url": "https://www.instagram.com/reel/DCnF0V1yJ4k/",
+  "creator_handle": "alexpicc_",
+  "note": "Close variation: Conventional deadlift vs Romanian deadlift — how each is performed. Conventional (from the ground up, stand tall) matches the plate-loaded deadlift-machine cue.",
+  "confidence": "high"
+ },
+ "inspiration": {
+  "glutes": [
+   {
+    "url": "https://www.instagram.com/reel/DeJkb3UP1Et/",
+    "creator_handle": "stephaniesanzo",
+    "title": "Glute-focused workout (MegSquats / Stephanie Sanzo)",
+    "exercises": [
+     "Standing hip thrust machine (or cable pull-throughs if the machine is taken) — 20, 15, 10",
+     "Barbell hip thrust — 3x10",
+     "Rack-supported dumbbell Bulgarian split squats — 3x12",
+     "Hip abduction machine — 3x15",
+     "Single-leg bench-supported dumbbell RDL — 3x20"
+    ],
+    "note": "From a well-known women's strength/glute trainer. Straight sets, no bands, no supersets. Cable pull-throughs are only a backup if the standing thrust machine is taken; she already has that machine, so she can keep this fully cable-free. Maps closely to her Wednesday/Friday glute work. Captioned embed verified.",
+    "confidence": "high"
+   },
+   {
+    "url": "https://www.instagram.com/p/DD2zgflPTBi/",
+    "creator_handle": "bretcontreras1",
+    "title": "Smith Machine Leg & Glute Workout",
+    "exercises": [
+     "High-bar full squat",
+     "Low-bar sumo squat",
+     "Conventional deadlift lengthened partial",
+     "Good morning",
+     "Glute bridge",
+     "Frog pump"
+    ],
+    "note": "Bret Contreras (PhD, CSCS, 'The Glute Guy'). All Smith-machine or bodyweight; no cables, bands, or supersets. She can run the Smith moves on her Smith and use bridges/frog pumps as a glute finisher. Captioned embed verified. This is a /p/ post, not a reel.",
+    "confidence": "high"
+   }
+  ],
+  "upper": [],
+  "full_body": [
+   {
+    "url": "https://www.instagram.com/reel/DLpwQYMKeni/",
+    "creator_handle": "valeriardrguez",
+    "title": "Full body workout — machine based",
+    "exercises": [
+     "Leg press — 4x15",
+     "RDL — 4x12",
+     "Hip abduction — 4x15",
+     "Lat pulldown — 4x12",
+     "Reverse pec deck (butterfly reverse) — 4x12",
+     "Pec deck (butterfly) — 4x12",
+     "Shoulder / deltoid press — 4x12",
+     "Abdominal crunch — 4x15"
+    ],
+    "note": "Straight sets, machines only, no cables, bands, or supersets. Maps well to her gym. Trainer is less well-known than Bret or Stephanie Sanzo (about 20k followers). Captioned embed verified.",
+    "confidence": "high"
+   }
+  ]
+ },
+ "Dumbbell curtsy lunge": {
+  "url": "https://www.instagram.com/reel/DOjOUjHCHvS/",
+  "creator_handle": "kimia_fit_gym",
+  "note": "Kimia (@kimia_fit_gym) 4-move unilateral glute reel; includes the dumbbell curtsy lunge (glute medius / side glute). Captioned embed loads in WebKit.",
+  "confidence": "medium"
+ },
+ "Single-leg hip thrust": {
+  "url": "https://www.instagram.com/reel/DFE-R9YRp-u/",
+  "creator_handle": "sporathletica",
+  "note": "Kayla Itsines for SPOR: how to set up the single-leg hip thrust with a bench. Single-move reel; captioned embed loads with a video in WebKit.",
+  "confidence": "medium"
+ },
+ "Hip hinge": {
+  "url": "https://www.instagram.com/reel/DGRehcVpf77/",
+  "creator_handle": "bodyreadymethod",
+  "note": "Warm-up. Bodyweight hip hinge demo (hands-on-hips style). Embed checked in WebKit: video plays after tapping Instagram's play button.",
+  "confidence": "medium"
+ },
+ "Bodyweight squats": {
+  "url": "https://www.instagram.com/reel/DHORcCxg1Pq/",
+  "creator_handle": "squat_university",
+  "note": "Warm-up. Squat University deep bodyweight squat demo. Embed checked: plays after tapping play.",
+  "confidence": "medium"
+ },
+ "Shoulder blade squeezes": {
+  "url": "https://www.instagram.com/reel/DEo8RAYObyD/",
+  "creator_handle": "maximilianmoves",
+  "note": "Warm-up. Scapular retraction (shoulder blade squeeze). Embed checked: plays after tapping play.",
+  "confidence": "medium"
+ },
+ "Arm circles": {
+  "url": "https://www.instagram.com/reel/DREiLGnDJEm/",
+  "creator_handle": "thefitchampion",
+  "note": "Warm-up. Compilation including forward/backward arm circles. Embed checked: plays after tapping play.",
+  "confidence": "low"
+ },
+ "March in place": {
+  "url": "https://www.instagram.com/reel/C_NzV14RKMp/",
+  "creator_handle": "the_runrx",
+  "note": "Warm-up swap. Dynamic marching. Embed checked: plays after tapping play.",
+  "confidence": "low"
+ },
+ "Cat-cow": {
+  "url": "https://www.instagram.com/reel/DH9TUyfRBXn/",
+  "creator_handle": "thebodyologist_ny",
+  "note": "Warm-up swap. Cat-cow stretch. Embed checked: plays after tapping play.",
+  "confidence": "medium"
+ },
+ "Incline push-ups": {
+  "url": "https://www.instagram.com/reel/Cy78wIXr8a0/",
+  "creator_handle": "tom.morrison.training",
+  "note": "Warm-up. Hands-elevated incline push-ups on a box, clear side view throughout. Embed checked: plays after tapping play.",
+  "confidence": "high",
+  "previous_url": "https://www.instagram.com/reel/CsvwAutOmjo/"
+ }
 };
 var IG_INSPO = [
   {
@@ -1422,9 +1784,54 @@ function igDemoForEx(ex){
   if(!e || !e.name) return null;
   return IG_DEMOS[e.name] || null;
 }
+// v7.01: warm-up moves that aren't exercises (hip hinge, arm circles, ...) get their Instagram demo by their WU name
+function igDemoForWu(wu){ var w = WU[wu]; return w && w.name ? (IG_DEMOS[w.name] || null) : null; }
+function igDemoForSeg(x){ if(!x) return null; if(x.ex && EX[x.ex]) return igDemoForEx(x.ex); if(x.wu) return igDemoForWu(x.wu); return null; }
+function igEmbedForSeg(x){ var d = igDemoForSeg(x), c = d ? igShort(d.url) : ""; return c ? "https://www.instagram.com/p/" + c + "/embed/" : ""; }
+function igWatchForSeg(x){ var d = igDemoForSeg(x); return d && d.url ? d.url : ""; }
+// v7.01: one-line "how to" cue per move
+var SHORT_CUE = {
+  bridge:"Drive through your heels, squeeze glutes at the top, 1-sec hold",
+  slGluteBridge:"One foot down, push through that heel, keep hips level",
+  donkeyKick:"On hands and knees, kick one heel to the ceiling, don't arch your back",
+  inclinePushup:"Hands on a bench or Smith bar, body straight, lower chest and push away",
+  pushup:"Hands under shoulders, body straight, lower chest and push up",
+  declinePushup:"Feet on a bench, hands on the floor, lower chest and push up"
+};
+var WU_SHORT = {
+  hinge:"Hands on hips, push hips back with a flat back, squeeze glutes to stand",
+  squat:"Feet shoulder-width, sit back and down, chest tall, stand all the way up",
+  scap:"Bend elbows, squeeze shoulder blades, hold, release",
+  arms:"Arms out to the sides, small to big circles, forward then back",
+  march:"March in place, lift knees, swing opposite arms",
+  cat:"On hands and knees, slowly round then arch your back with your breath",
+  chest:"Forearm on a doorway, step through gently. Switch sides halfway",
+  fig4:"On your back, ankle over the other knee, pull gently. Switch sides halfway",
+  ham:"One leg long, reach gently toward your toes. Switch legs halfway"
+};
+function lpCue(x){
+  if(!x) return "";
+  if(x.ex && EX[x.ex]) return SHORT_CUE[x.ex] || EX[x.ex].cue || "";
+  if(x.wu && WU[x.wu]) return WU_SHORT[x.wu] || WU[x.wu].cue || "";
+  if(x.k === "treadmill") return "Incline, your pace";
+  return "";
+}
 function igChipHtml(ex, extra){
   if(!igDemoForEx(ex)) return "";
   return '<button type="button" class="dchip igchip" data-igex="'+ex+'"'+(extra || "")+'>Instagram</button>';
+}
+// v7.01: Instagram chip for any segment, including warm-up WU moves
+function igSegChipHtml(x){
+  var d = igDemoForSeg(x); if(!d || !d.url) return "";
+  return '<button type="button" class="dchip igchip" data-igurl="'+esc(d.url)+'" data-ighandle="'+esc(d.handle || "")+'" data-igtitle="'+esc(moveName(x))+'">Instagram</button>';
+}
+// v7.01: tap-through warm-up step lists the actual warm-up moves with a one-line cue and an Instagram demo chip
+function warmMovesOf(d){ var g = circuitPlan(d).filter(function(x){ return x.k === "warm"; })[0]; return (g && g.list) || []; }
+function ttwuListHtml(d){
+  var L = warmMovesOf(d); if(!L.length) return "";
+  return '<div class="ttwu">' + L.map(function(x, j){
+    return '<div class="row">'+lpThumb(x)+'<div style="flex:1;min-width:0"><div class="n">'+(j+1)+'. '+esc(moveName(x))+'</div><div class="lpv-cue">'+esc(lpCue(x))+'</div></div>'+igSegChipHtml(x)+'</div>';
+  }).join("") + '</div>';
 }
 function unloadIgFrame(){
   var f = document.getElementById("igframe");
@@ -1651,6 +2058,7 @@ var SWAPS = {
   frogPump:["bridge","slGluteBridge"],
   backExt:["hipExtMachine","slGluteBridge","bridge"],
   slRdl:["dbRdl","backExt","hipExtMachine"],
+  dbRdl:["smithRdl","deadliftMachine","backExt","hipExtMachine"],
   stepUp:["bss","reverseLunge","splitSquat"],
   hipThrustMachine:["standingHipThrust","smithHipThrust","hipThrust"],
   deadliftMachine:["smithDeadlift","smithRdl","deadlift"],
@@ -1946,12 +2354,12 @@ var DAYS = [
  {key:"mon", short:"Mon", day:"Monday", title:"Lower Strength", mins:"40–45 min", focus:"Quads · Glutes",
   warmup:{text:"3 moves, about 3 minutes: glute bridge, hip hinge, then bodyweight squats.", mins:3},
   blocks:[
-   {label:"Block 1", rest:90, items:[P("machineSumo",5,{reps:8, scheme:[10,8,6,6], challenge:1, amrapSecs:45, challengeTarget:9, note:"December: heavier — add 5–10 lb from November, so the top set is a hard 6. Wide stance, toes out, sit deep. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 9 clean reps. If the machine is taken, swap to the deficit dumbbell sumo squat."})]},
-   {label:"Block 2", rest:75, items:[P("reverseLunge",3,{reps:10, each:"leg", note:"December variation: dumbbells at your sides. Step back, lower the back knee toward the floor, lean your chest slightly forward, and drive up through the front heel to load the glute."})]},
-   {label:"Block 3", rest:75, items:[P("legPress",4,{reps:12, note:"Feet mid-platform, shoulder-width. 3-sec lowering."})]},
-   {label:"Block 4", rest:60, items:[P("slHipThrust",4,{reps:10, each:"leg", note:"Upper back on a bench, a dumbbell on your hips. One foot planted, the other leg lifted. Drive through the planted heel and lift your hips. Squeeze and hold 1–2s at the top. Do all reps on one leg, then switch."})]},
-   {label:"Block 5", rest:60, items:[P("legExt",4,{reps:12, tag:"2-sec squeeze at the top", note:"Squeeze 2 seconds at the top, lower with control."})]},
-   {label:"Finisher", rest:20, finisher:true, items:[P("abduction",4,{reps:25, note:"Nonstop reps, pause at the end range."})]}
+   {label:"Block 1", rest:90, items:[P("hipThrustMachine",3,{reps:10, note:"Heavy. Pick a weight you can barely finish in 40s. Back on the pad, belt across your hips, feet flat. Lower in 3 seconds, drive through your heels and squeeze your glutes 1–2s at the top."})]},
+   {label:"Block 2", rest:60, items:[P("reverseLunge",2,{reps:10, note:"Dumbbells at your sides. Step back, lower in 3 seconds, lean your chest slightly forward, and drive up through the front heel to load the glute."})]},
+   {label:"Block 3", rest:60, items:[P("smithSumo",2,{reps:12, note:"Heavy. Pick a weight you can barely finish in 40s. Low bar on your traps, wide stance, toes out. Lower in 3 seconds, sit back and down, then drive up through your heels and squeeze your glutes."})]},
+   {label:"Block 4", rest:60, items:[P("slHipThrust",2,{reps:12, note:"Upper back on a bench, a dumbbell on your hips. One foot planted. Lower in 3 seconds, drive through the planted heel and squeeze 1–2s at the top. Do all reps on one leg, then switch."})]},
+   {label:"Block 5", rest:60, items:[P("lyingLegCurl",2,{reps:12, note:"Lie face down, pad above your heels, hips pressed into the bench. Curl up, squeeze 1–2s, lower in 3 seconds."})]},
+   {label:"Block 6", rest:60, items:[P("abduction",2,{reps:12, note:"Lean slightly forward to bias your glutes. Push your knees out, squeeze 1–2s. In the last 10s of your last set, keep going with short partial reps at the end range."})]},
   ]},
  {key:"tue", short:"Tue", day:"Tuesday", title:"Upper Push/Pull", mins:"40–45 min", focus:"Chest · Back · Arms",
   warmup:{text:"3 moves, about 3 minutes: shoulder blade squeezes, arm circles, then incline push-ups.", mins:3},
@@ -1968,12 +2376,12 @@ var DAYS = [
   inspired:{handle:"stephaniesanzo", url:"https://www.instagram.com/reel/DeJkb3UP1Et/"},
   warmup:{text:"3 moves, about 3 minutes: glute bridge, hip hinge, then bodyweight squats.", mins:3},
   blocks:[
-   {label:"Block 1", rest:75, items:[P("standingHipThrust",3,{reps:10, scheme:[20,15,10], schemeAsc:1, note:"3 sets of 20, 15, then 10, adding weight each set. Feet flat on the platform, pad across your hips. Drive your hips forward to stand tall and squeeze your glutes at the top."})]},
-   {label:"Block 2", rest:75, items:[P("hipThrustMachine",3,{reps:10, challenge:1, amrapSecs:45, challengeTarget:10, note:"Back on the pad, belt or pad across your hips, feet flat. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 10 clean reps. If this machine is taken, swap to a barbell hip thrust."})]},
-   {label:"Block 3", rest:75, items:[P("curtsyLunge",3,{reps:10, each:"leg", note:"Dumbbells at your sides, start light. Step one foot back and across behind the other, like a curtsy, and lower. Keep your spine from twisting: hips and shoulders stay square to the front. Push up through the front heel. Do all reps on one leg, then switch."})]},
-   {label:"Block 4", rest:75, items:[P("abduction",3,{reps:15, note:"Sit tall, pads on the outside of your knees. Push your knees out, pause, then return with control. Don't use momentum."})]},
-   {label:"Block 5", rest:60, items:[P("slRdl",3,{reps:20, each:"leg", note:"Bench-supported: hold a bench or rack for balance, a dumbbell in the working-side hand (or both). Soft standing knee, hinge forward, hips square. Feel the hamstring stretch, then stand tall and squeeze your glute. Do all 20 reps on one leg, then switch."})]},
-   {label:"Block 6", rest:75, items:[P("backExt",3,{reps:15, tag:"glute-biased", note:"Glute-biased: round your upper back, toes turned out, pad at your hip crease. Hinge down, then squeeze your glutes hard at the top. Hold a plate at your chest if you want it harder."})]}
+   {label:"Block 1", rest:90, items:[P("smithHipThrust",3,{reps:10, note:"Heavy. Pick a weight you can barely finish in 40s. Bar padded across your hips, upper back on a bench. Lower in 3 seconds, drive your hips up and squeeze your glutes 1–2s at the top."})]},
+   {label:"Block 2", rest:60, items:[P("machineSumo",2,{reps:10, note:"Heavy. Pick a weight you can barely finish in 40s. Wide stance, toes out, sit deep. Lower in 3 seconds, drive through your heels and squeeze your glutes 1–2s at the top."})]},
+   {label:"Block 3", rest:60, items:[P("hipExtMachine",2,{reps:12, note:"Stand tall, pad behind your working thigh. Drive that leg back by squeezing your glute, hold the squeeze 1–2s, then return with a 3-sec lowering. Switch sides halfway."})]},
+   {label:"Block 4", rest:60, items:[P("curtsyLunge",2,{reps:12, note:"Dumbbells at your sides. Step one foot back and across, lower in 3 seconds, hips and shoulders square. Push up through the front heel. Do all reps on one leg, then switch."})]},
+   {label:"Block 5", rest:60, items:[P("dbRdl",2,{reps:12, note:"Dumbbells in each hand. Soft knees, push your hips back, lower in 3 seconds, then stand tall and squeeze your glutes 1–2s."})]},
+   {label:"Block 6", rest:60, items:[P("bridge",2,{reps:12, note:"Smith bar padded across your hips, upper back on a bench. Lower in 3 seconds, press through your heels and squeeze your glutes 1–2s at the top. In the last 10s of your last set, keep going with short partial reps at the top."})]}
   ]},
  {key:"thu", short:"Thu", day:"Thursday", title:"Upper + Core", mins:"40–45 min", focus:"Arms · Back · Core",
   warmup:{text:"3 moves, about 3 minutes: shoulder blade squeezes, arm circles, then incline push-ups.", mins:3},
@@ -2001,22 +2409,20 @@ var DAYS = [
 var VARIANTS = {
  mon:{
   B:[
-   {label:"Block 1", rest:90, items:[P("hackSquat",4,{reps:8, challenge:1, amrapSecs:45, challengeTarget:9, note:"December: add 5–10 lb from November. 3-sec lowering. Last 2 reps should be a real fight. Last set is your Challenge set: 45 seconds, beat 9 clean reps."})]},
-   {label:"Block 2", rest:75, items:[P("beltSquat",4,{reps:10, note:"Belt around your hips, hold the handles. Sit your hips back and down, then stand tall and squeeze your glutes."})]},
-   {label:"Block 3", rest:75, items:[P("curtsyLunge",3,{reps:10, each:"leg", note:"Dumbbells at your sides, start light. Step one foot back and across behind the other, like a curtsy, and lower. Keep your spine from twisting: hips and shoulders stay square to the front. Push up through the front heel. Do all reps on one leg, then switch."})]},
-   {label:"Block 4", rest:60, items:[P("legPress",4,{reps:12, tag:"2-sec pause at the bottom", note:"Feet mid-platform, shoulder-width. 3-sec lowering, 2-second pause at the bottom."})]},
-   {label:"Block 5", rest:60, items:[P("legExt",4,{reps:12})]},
-   {label:"Finisher", rest:20, finisher:true, items:[P("abduction",4,{reps:20, note:"Nonstop reps, pause at the end range."})]}
+   {label:"Block 1", rest:90, items:[P("beltSquat",3,{reps:10, note:"Heavy. Pick a weight you can barely finish in 40s. Belt around your hips. Lower in 3 seconds, sit your hips back and down, then stand tall and squeeze your glutes 1–2s."})]},
+   {label:"Block 2", rest:60, items:[P("hackSquat",2,{reps:10, note:"Heavy. 3-sec lowering, then drive up through your heels. Last 2 reps should be a real fight."})]},
+   {label:"Block 3", rest:60, items:[P("smithHipThrust",2,{reps:12, note:"Heavy. Pick a weight you can barely finish in 40s. Bar padded across your hips, upper back on a bench. Lower in 3 seconds, drive your hips up and squeeze your glutes 1–2s at the top."})]},
+   {label:"Block 4", rest:60, items:[P("reverseLunge",2,{reps:12, note:"Dumbbells at your sides. Step back, lower in 3 seconds, lean your chest slightly forward, and drive up through the front heel to load the glute."})]},
+   {label:"Block 5", rest:60, items:[P("smithRdl",2,{reps:12, note:"Bar against your thighs, soft knees. Push your hips back and lower in 3 seconds, then stand tall and squeeze your glutes 1–2s."})]},
+   {label:"Block 6", rest:60, items:[P("abduction",2,{reps:12, note:"Lean slightly forward to bias your glutes. Push your knees out, squeeze 1–2s. In the last 10s of your last set, keep going with short partial reps at the end range."})]},
   ],
   C:[
-   // v6.44: Week C Monday was nearly the same as Week B Monday (5 of 6 moves shared: hack squat, belt squat, split squat machine, leg extension, hip abduction).
-   // New line-up shares no moves with Week B Monday, Week A Monday's squat machines, or Week C Wednesday / Friday.
-   {label:"Block 1", rest:90, items:[P("reverseLunge",4,{reps:8, each:"leg", challenge:1, amrapSecs:45, challengeTarget:9, note:"Dumbbells at your sides. Step back, lower the back knee toward the floor, lean your chest slightly forward, and drive up through the front heel to load the quads and glutes. Last set is your Challenge set: 45 seconds, beat 9 clean reps per leg."})]},
-   {label:"Block 2", rest:75, items:[P("legExt",3,{reps:12, tag:"2-sec squeeze at the top", note:"Squeeze 2 seconds at the top, lower with control."})]},
-   {label:"Block 3", rest:75, items:[P("smithSplitSquat",3,{reps:10, each:"leg", note:"Bar on your upper back, one foot forward. Drop straight down, push through the front heel. Do all reps on one leg, then switch."})]},
-   {label:"Block 4", rest:60, items:[P("lyingLegCurl",3,{reps:12, note:"Lie face down, pad above your heels, hips pressed into the bench. Curl up, squeeze, lower slowly."})]},
-   {label:"Block 5", rest:60, items:[P("goblet",3,{reps:12, tag:"3-sec lowering", note:"Hold a dumbbell at your chest, sit between your hips, knees track over toes. 3-sec lowering."})]},
-   {label:"Finisher", rest:20, finisher:true, items:[P("smithSumo",3,{reps:10, tag:"2-sec pause at the bottom", note:"Low bar on your traps, wide stance, toes out. Sit back and down, pause 2 seconds at the bottom, then drive up through your heels and squeeze your glutes."})]}
+   {label:"Block 1", rest:90, items:[P("hipThrustMachine",3,{reps:10, note:"Heavy. Pick a weight you can barely finish in 40s. Back on the pad, belt across your hips, feet flat. Lower in 3 seconds, drive through your heels and squeeze your glutes 1–2s at the top."})]},
+   {label:"Block 2", rest:60, items:[P("smithSplitSquat",2,{reps:10, note:"Bar on your upper back, one foot forward. Lower in 3 seconds, drop straight down, push through the front heel. Do all reps on one leg, then switch."})]},
+   {label:"Block 3", rest:60, items:[P("dbRdl",2,{reps:12, note:"Dumbbells in each hand. Soft knees, push your hips back, lower in 3 seconds, feel the hamstring and glute stretch, then stand tall and squeeze your glutes 1–2s."})]},
+   {label:"Block 4", rest:60, items:[P("stepUp",2,{reps:10, each:"leg", note:"Knee-height box or bench, dumbbells at your sides. Step up, drive through the front heel, squeeze your glute 1–2s at the top, lower in 3 seconds. Do all reps on one leg, then switch."})]},
+   {label:"Block 5", rest:60, items:[P("backExt",2,{reps:12, note:"Glute-biased: round your upper back, toes turned out, pad at your hip crease. Lower in 3 seconds, then squeeze your glutes 1–2s at the top. Hold a plate at your chest to go heavier."})]},
+   {label:"Block 6", rest:60, items:[P("abduction",2,{reps:12, note:"Lean slightly forward to bias your glutes. Push your knees out, squeeze 1–2s. In the last 10s of your last set, keep going with short partial reps at the end range."})]},
   ],
   Q:[{label:"Round 1", rest:30, items:[P("machineSumo",3,{reps:10}), P("reverseLunge",3,{reps:8, each:"leg"})]},
      {label:"Round 2", rest:20, items:[P("legPress",3,{reps:12}), P("abduction",3,{reps:20})]}],
@@ -2051,20 +2457,20 @@ var VARIANTS = {
  },
  wed:{
   B:[
-   {label:"Block 1", rest:90, items:[P("smithHipThrust",4,{reps:10, note:"Bar padded across your hips, upper back on a bench. Drive your hips up and squeeze your glutes at the top."})]},
-   {label:"Block 2", rest:90, items:[P("smithSumo",3,{reps:10, note:"Low bar on your traps, wide stance, toes out. Sit back and down, then drive up through your heels and squeeze your glutes."})]},
-   {label:"Block 3", rest:90, items:[P("smithRdl",3,{reps:10, note:"Bar against your thighs, soft knees. Push your hips back and slide the bar down your legs. Feel the hamstring stretch, then stand tall and squeeze your glutes."})]},
-   {label:"Block 4", rest:90, items:[P("abduction",3,{reps:20, note:"Sit tall, pads on the outside of your knees. Push your knees out, pause, then return with control."})]},
-   {label:"Block 5", rest:90, items:[P("bridge",3,{reps:12, note:"Set a Smith bar across your hips, or go bodyweight if the Smith is taken. Feet flat, press through your heels, and squeeze your glutes at the top. Keep your ribs down."})]},
-   {label:"Finisher", rest:45, finisher:true, items:[P("frogPump",2,{reps:20, note:"Lie on your back, soles of your feet together, knees out. Pump your hips up and squeeze your glutes at the top. Two sets of 20."})]}
+   {label:"Block 1", rest:90, items:[P("standingHipThrust",3,{reps:10, note:"Heavy. Pick a weight you can barely finish in 40s. Feet flat, pad across your hips. Lower in 3 seconds, drive your hips forward to stand tall and squeeze your glutes 1–2s."})]},
+   {label:"Block 2", rest:60, items:[P("legPress",2,{reps:10, note:"Feet high and wide on the platform so you feel your glutes. Lower in 3 seconds, then press through your heels."})]},
+   {label:"Block 3", rest:60, items:[P("smithSplitSquat",2,{reps:12, note:"Bar on your upper back, one foot forward. Lower in 3 seconds, drop straight down, push through the front heel. Do all reps on one leg, then switch."})]},
+   {label:"Block 4", rest:60, items:[P("backExt",2,{reps:12, note:"Glute-biased: round your upper back, toes turned out, pad at your hip crease. Lower in 3 seconds, then squeeze your glutes 1–2s at the top. Hold a plate at your chest to go heavier."})]},
+   {label:"Block 5", rest:60, items:[P("slHipThrust",2,{reps:12, note:"Upper back on a bench, a dumbbell on your hips. One foot planted. Lower in 3 seconds, drive through the planted heel and squeeze 1–2s at the top. Do all reps on one leg, then switch."})]},
+   {label:"Block 6", rest:60, items:[P("abduction",2,{reps:12, note:"Lean slightly forward to bias your glutes. Push your knees out, squeeze 1–2s. In the last 10s of your last set, keep going with short partial reps at the end range."})]}
   ],
   C:[
-   {label:"Block 1", rest:75, items:[P("hipThrustMachine",4,{reps:12, challenge:1, amrapSecs:45, challengeTarget:12, note:"4 sets of 12. Back on the pad, belt or pad across your hips, feet flat. Drive through your heels and squeeze your glutes at the top. Last set is your Challenge set: 45 seconds, beat 12 clean reps."})]},
-   {label:"Block 2", rest:60, items:[P("legPress",3,{reps:12, note:"Feet high and wide on the platform so you feel your glutes. Lower with control, then press through your heels."})]},
-   {label:"Block 3", rest:60, items:[P("slHipThrust",3,{reps:10, each:"leg", note:"Upper back on a bench, a dumbbell on your hips. One foot planted, the other leg lifted. Drive through the planted heel and lift your hips. Squeeze and hold 1–2s at the top. Do all reps on one leg, then switch."})]},
-   {label:"Block 4", rest:60, items:[P("hipExtMachine",3,{reps:15, note:"Stand tall, pad behind your working thigh. Drive that leg back by squeezing your glute, then return with control. Don't arch your lower back. Switch sides halfway. If this machine is taken, swap to the 45-degree back extension."})]},
-   {label:"Block 5", rest:45, items:[P("abduction",3,{reps:20, tag:"lean forward", note:"Lean slightly forward to bias your glutes. Pads on the outside of your knees. Push your knees out, pause, then return with control."})]},
-   {label:"Block 6", rest:60, items:[P("slRdl",3,{reps:12, each:"leg", note:"Bench-supported, a dumbbell in the working-side hand. Soft standing knee, hinge forward, hips square. Feel the hamstring stretch, then stand tall and squeeze your glute. Do all 12 on one leg, then switch."})]}
+   {label:"Block 1", rest:90, items:[P("smithHipThrust",3,{reps:10, note:"Heavy. Pick a weight you can barely finish in 40s. Bar padded across your hips, upper back on a bench. Lower in 3 seconds, drive your hips up and squeeze your glutes 1–2s at the top."})]},
+   {label:"Block 2", rest:60, items:[P("beltSquat",2,{reps:10, note:"Heavy. Pick a weight you can barely finish in 40s. Belt around your hips. Lower in 3 seconds, sit your hips back and down, then stand tall and squeeze your glutes 1–2s."})]},
+   {label:"Block 3", rest:60, items:[P("slHipThrust",2,{reps:12, note:"Upper back on a bench, a dumbbell on your hips. One foot planted. Lower in 3 seconds, drive through the planted heel and squeeze 1–2s at the top. Do all reps on one leg, then switch."})]},
+   {label:"Block 4", rest:60, items:[P("smithRdl",2,{reps:12, note:"Bar against your thighs, soft knees. Push your hips back and lower in 3 seconds, feel the hamstring and glute stretch, then stand tall and squeeze your glutes 1–2s."})]},
+   {label:"Block 5", rest:60, items:[P("hipExtMachine",2,{reps:12, note:"Stand tall, pad behind your working thigh. Drive that leg back by squeezing your glute, hold 1–2s, return with a 3-sec lowering. Switch sides halfway."})]},
+   {label:"Block 6", rest:60, items:[P("bridge",2,{reps:12, note:"Smith bar padded across your hips, upper back on a bench. Lower in 3 seconds, press through your heels and squeeze your glutes 1–2s at the top. In the last 10s of your last set, keep going with short partial reps at the top."})]}
   ],
   Q:[{label:"Block 1", rest:15, items:[P("standingHipThrust",3,{reps:15})]},
      {label:"Block 2", rest:15, items:[P("hipThrustMachine",3,{reps:10})]},
@@ -2770,7 +3176,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 10, 2026 12:08 AM ET";
+var BUILD = "Dec 10, 2026 8:41 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -2897,8 +3303,9 @@ function loadIgHero(){
 }
 function demoHtml(ex, top, opts){
   opts = opts || {};
-  var e = EX[ex], a = demoAsset(ex), fit = !!load("mw_demo_fit", 0);
-  var igSrc = igHeroSrc(ex), watch = igWatchUrl(ex), useIg = !!igSrc;
+  var wuSeg = typeof ex === "string" && ex.indexOf("wu:") === 0 ? {wu:ex.slice(3)} : null;   /* v7.01 */
+  var e = wuSeg ? {name:WU[wuSeg.wu].name, icon:WU[wuSeg.wu].icon} : EX[ex], a = wuSeg ? null : demoAsset(ex), fit = !!load("mw_demo_fit", 0);
+  var igSrc = wuSeg ? igEmbedForSeg(wuSeg).replace("/embed/", "/embed/captioned/") : igHeroSrc(ex), watch = wuSeg ? igWatchForSeg(wuSeg) : igWatchUrl(ex), useIg = !!igSrc;
   var note = (!useIg && a) ? ((a.close ? "Similar variation shown" : "") + (demoCreditLine(ex) ? (a.close ? " · " : "") + demoCreditLine(ex) : "")) : "";
   var h = '<div class="demo xfd'+(fit ? ' fit' : '')+(useIg ? ' ighas' : '')+(a || useIg ? '' : ' nocard')+'" id="demo">' +
     (a ? '<div class="dstage xf">'+demoImgs(ex, true)+'</div>' : (!useIg ? demoCardHtml(ex) : ''));
@@ -2978,9 +3385,9 @@ function render(){
     var st = load("mw_play", null);
     var stepSt = load(STEP_STORE, null);
     if(!q.play && !q.day && !("food" in q) && !("meals" in q) && !("settings" in q) && !("credits" in q) && !("wk" in q) && q.step === undefined && !q.done){
-      if(st && st.started && st.key && Date.now() - (st.startedAt || 0) < 4*3600*1000) return go("#day=" + st.key + "&play=1");
+      if(st && st.started && st.key && Date.now() - (st.startedAt || 0) < 24*3600*1000) return go("#day=" + st.key + "&play=1");
       if(st) plClearPlay();
-      if(stepSt && stepSt.key && Date.now() - (stepSt.at || stepSt.startedAt || 0) < 4*3600*1000) return go("#day=" + stepSt.key + "&step=" + (stepSt.step || 0));
+      if(stepSt && stepSt.key && Date.now() - (stepSt.at || stepSt.startedAt || 0) < 24*3600*1000) return go("#day=" + stepSt.key + "&step=" + (stepSt.step || 0));
       if(stepSt) stepClear();
     }
   }
@@ -2995,7 +3402,7 @@ function render(){
   if(state.day !== di){ state.sets = {}; }
   state.day = di;
   if(q.done){ hideRest(); return renderFinish(); }
-  if(q.play){ return renderPlayer(); }
+  if(q.play){ if(window._plAuto && !howtoSeen()){ lpHowToShow(function(){ renderPlayer(); }); return; } return renderPlayer(); }
   if(q.step !== undefined){
     var s = Math.max(0, Math.min(buildSteps(ALLDAYS[di]).length-1, parseInt(q.step,10)||0));
     state.step = s;
@@ -3534,14 +3941,16 @@ function renderStep(){
   var topHtml = '<div class="topbar"><button class="iconbtn" id="close" aria-label="Exit">✕</button>' +
     '<div class="progress"><i style="width:'+pct+'%"></i></div><div class="stepcount">'+(state.step+1)+'/'+steps.length+'</div></div>';
   var demoEx = st.type === "warmup" ? st.w.ex : st.p.ex;
-  var html = demoEx ? demoHtml(demoEx, topHtml, {hero:1}) : topHtml + '<div class="pic ph"><div class="e">🔥</div><div class="t">Get warm & loose</div></div>';
+  var wuFirst = null;
+  if(st.type === "warmup" && !demoEx){ var wg = circuitPlan(d).filter(function(g){ return g.k === "warm"; })[0]; wuFirst = wg && wg.list && wg.list[0]; }
+  var html = demoEx ? demoHtml(demoEx, topHtml, {hero:1}) : (wuFirst && igEmbedForSeg(wuFirst) ? demoHtml(wuFirst.ex || ("wu:" + wuFirst.wu), topHtml, {hero:1}) : topHtml + '<div class="pic ph"><div class="e">🔥</div><div class="t">Get warm & loose</div></div>');
   var isLast = state.step === steps.length - 1;
   if(st.type === "treadmill"){
     html += '<div class="datetag">'+esc(workoutTag(d))+'</div>' + treadmillCardHtml();
   } else if(st.type === "warmup"){
     var w = st.w;
     html += '<div class="datetag">'+esc(workoutTag(d))+'</div><div class="exlabel">Warm-up</div>' +
-      '<h2 class="exname">'+(w.ex?EX[w.ex].name:'Warm-up')+'</h2><p class="explain" style="margin-top:8px">'+esc(warmText(d, w))+'</p>';
+      '<h2 class="exname">'+(w.ex?EX[w.ex].name:'Warm-up')+'</h2><p class="explain" style="margin-top:8px">'+esc(warmText(d, w))+'</p>' + ttwuListHtml(d);
     if(w.ex) html += '<p class="note">'+esc(EX[w.ex].cue)+'</p>';
     var wm = warmMins(d, w);
     if(wm) html += '<button class="holdbtn" id="holdbtn" data-secs="'+(wm*60)+'">⏱ Start '+wm+'-min timer</button>';
@@ -3804,7 +4213,7 @@ function stepPersist(force){
 function applyStepStore(){
   var st = load(STEP_STORE, null), d = ALLDAYS[state.day];
   if(!st || !d || st.key !== d.key) return;
-  if(Date.now() - (st.at || st.startedAt || 0) > 4*3600*1000){ stepClear(); return; }
+  if(Date.now() - (st.at || st.startedAt || 0) > 24*3600*1000){ stepClear(); return; }
   if(st.sets && typeof st.sets === "object") state.sets = st.sets;
 }
 function restoreRestHoldFromStore(){
@@ -4362,7 +4771,13 @@ function plRebuildKeepPlace(){
   var left = PL.paused ? PL.left : Math.max(0, (PL.endAt - Date.now()) / 1000);
   var d = dayByKey(PL.key); if(!d) return;
   var newS = buildTimeline(d);
-  var done2 = {};
+  var done2 = {}, seen2 = {}, oldSeen = PL.seen || {};
+  for(var q = 0; q < oldS.length; q++){
+    if(!oldSeen[q]) continue;
+    var mq = segMark(oldS[q]);
+    for(var r = 0; r < newS.length; r++){ if(segMark(newS[r]) === mq){ seen2[r] = 1; break; } }
+  }
+  PL.seen = seen2;
   for(var i = 0; i < oldS.length; i++){
     if(!PL.done[i]) continue;
     var m = segMark(oldS[i]);
@@ -5029,7 +5444,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "7.0 Ladder redesign";
+var APPVER = "7.1 Ladder match: section intros, warm-up list, jump-to-move, … menu";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -5429,7 +5844,7 @@ var ICO = {"prev": "<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\"><path 
 function stopPlayer(){ if(PL && PL.iv){ clearInterval(PL.iv); PL.iv = null; } }
 function plNew(d){
   var S = buildTimeline(d);
-  return {key:d.key, d:d, S:S, i:0, started:false, paused:true, left:S[0].secs, segTotal:S[0].secs, endAt:0, lastT:0, active:0, moves:0, done:{}, exDone:{}, logged:{}, demoKey:null, lastWhole:null, halfDone:false, extra:0, holdForInput:false, holdForWalk:false, walkTimer:0};
+  return {key:d.key, d:d, S:S, i:0, started:false, paused:true, left:S[0].secs, segTotal:S[0].secs, endAt:0, lastT:0, active:0, moves:0, done:{}, exDone:{}, logged:{}, seen:{}, demoKey:null, lastWhole:null, halfDone:false, extra:0, holdForInput:false, holdForWalk:false, walkTimer:0};
 }
 var PL_STORE = "mw_play";
 var _plSaved = 0;
@@ -5439,12 +5854,12 @@ function plPersist(force){
   var now = Date.now();
   if(!force && now - _plSaved < 800) return;
   _plSaved = now;
-  save(PL_STORE, {v:2, reps:PL.reps||{}, key:PL.key, i:PL.i, started:true, paused:!!PL.paused, holdForInput:!!PL.holdForInput, holdForWalk:!!PL.holdForWalk, walkTimer:PL.walkTimer||0, startedAt:PL.startedAt, endAt:PL.endAt, left:PL.left, segTotal:PL.segTotal, extra:PL.extra||0, done:PL.done, exDone:PL.exDone, logged:PL.logged||{}, moves:PL.moves||0, active:PL.active||0, chal:PL.chal||null});
+  save(PL_STORE, {v:2, reps:PL.reps||{}, key:PL.key, i:PL.i, started:true, paused:!!PL.paused, holdForInput:!!PL.holdForInput, holdForWalk:!!PL.holdForWalk, walkTimer:PL.walkTimer||0, startedAt:PL.startedAt, endAt:PL.endAt, left:PL.left, segTotal:PL.segTotal, extra:PL.extra||0, done:PL.done, exDone:PL.exDone, logged:PL.logged||{}, moves:PL.moves||0, active:PL.active||0, chal:PL.chal||null, seen:PL.seen||{}});
 }
 function plRestore(d){
   var st = load(PL_STORE, null);
   if(!st || !st.started || st.key !== d.key) return null;
-  if(!st.startedAt || Date.now() - st.startedAt > 4*3600*1000){ plClearPlay(); return null; }
+  if(!st.startedAt || Date.now() - st.startedAt > 24*3600*1000){ plClearPlay(); return null; }
   var pl = plNew(d);
   pl.started = true;
   // v7.0: builds before 7.0 had a 10 s get-ready segment at index 0, so an older save is shifted back by one
@@ -5461,6 +5876,7 @@ function plRestore(d){
   pl.exDone = st.exDone && typeof st.exDone === "object" ? st.exDone : {};
   pl.logged = st.logged && typeof st.logged === "object" ? st.logged : {};
   pl.moves = +st.moves || 0;
+  pl.seen = st.seen && typeof st.seen === "object" ? st.seen : {};
   pl.active = +st.active || 0;
   pl.chal = st.chal || null;
   pl.holdForWalk = !!st.holdForWalk;
@@ -5552,7 +5968,9 @@ function planListHtml(d){
 function plRun(){ stopPlayer(); PL.lastT = Date.now(); PL.iv = setInterval(plTick, 200); }
 function plSetSeg(i, carry, quiet){
   var s = PL.S[i], now = Date.now();
-  PL.i = i; PL.segTotal = s.secs; PL.extra = 0; PL.halfDone = false; PL.lastWhole = null;
+  var prevGi = PL.S[PL.i] ? PL.S[PL.i].gi : null;
+  PL.i = i; PL.seen = PL.seen || {}; PL.seen[i] = 1;
+  if(PL.intro && PL.S[i] && PL.S[i].gi !== prevGi){ clearTimeout(PL._introT); PL.intro = 0; PL.introHeld = 0; } PL.segTotal = s.secs; PL.extra = 0; PL.halfDone = false; PL.lastWhole = null;
   if(carry && PL.endAt) PL.endAt = PL.endAt + s.secs * 1000;
   else PL.endAt = now + s.secs * 1000;
   PL.left = Math.max(0, (PL.endAt - now) / 1000);
@@ -5617,22 +6035,80 @@ function plMarkWork(natural){
   var s = PL.S[PL.i]; if(!s || s.k !== "work" || PL.done[PL.i]) return;
   var ran = PL.segTotal - Math.max(0, PL.left);
   if(natural || ran >= PL.segTotal * 0.5){
-    PL.done[PL.i] = 1; PL.moves++; PL.exDone[s.ex] = 1;
+    PL.done[PL.i] = 1; PL.moves++; PL.exDone[s.ex] = 1; PL.adv = PL.adv || {}; PL.adv[PL.i] = 1;
     if(showWeight(s.p) && !s.drop){ var inp = document.getElementById("wIn"); var w = inp ? num(inp.value) : null; if(w > 0){ saveLift(s.p, w); PL.logged[s.p.ex] = 1; } }
   }
 }
-function plAdvance(natural){
-  plMarkWork(natural);
+function plMarkWarmPass(natural, jumped){
+  // v7.01: warm-up moves count as done when they run out, or when you tap Skip after half of them; a jump from the list never marks them
+  var s = PL.S[PL.i]; if(jumped || !s || s.k !== "warm" || PL.done[PL.i]) return;
+  var ran = PL.segTotal - Math.max(0, PL.left);
+  if(natural || ran >= PL.segTotal * 0.5){ PL.done[PL.i] = 1; PL.adv = PL.adv || {}; PL.adv[PL.i] = 1; }
+}
+function plAdvance(natural, jumped){
+  plMarkWork(natural); plMarkWarmPass(natural, jumped);
   if(PL.i >= PL.S.length - 1){ beepGo(); return plFinish(false); }
   if(natural) beepGo();
   plSetSeg(PL.i + 1, natural);
   plSegRender(); plUpdate();
+  lpMaybeIntro();
 }
 function plBack(){
   var s = PL.S[PL.i], ran = PL.segTotal - PL.left;
   var target = ran > 3 || PL.i === 0 ? PL.i : PL.i - 1;
   plSetSeg(target, false); if(PL.paused){ PL.left = PL.S[target].secs; }
   plSegRender(); plUpdate();
+}
+/* v7.01: jump to any move from the workout list; moves you jumped past stay not-done ("Skipped") */
+function lpIsMoveSeg(s){ return !!s && (s.k === "work" || s.k === "warm") && !s.burnExtra && !(s.g && s.g.k === "spin"); }
+function lpSkippedSegs(){
+  // v7.01: a move is "Skipped" if you moved on from it (timer ran out, Skip, Back, or a jump) without it being done,
+  // and it's not the move on screen now. Moves you haven't reached yet are just "Up next".
+  var out = []; if(!PL || !PL.S) return out;
+  var seen = PL.seen || {};
+  for(var j = 0; j < PL.S.length; j++){
+    if(j === PL.i || !lpIsMoveSeg(PL.S[j]) || PL.done[j] || !seen[j]) continue;
+    out.push(j);
+  }
+  return out;
+}
+function lpJumpTo(i){
+  if(!PL || !PL.started || i == null || i < 0 || i >= PL.S.length) return;
+  primeAudio();
+  var t = PL.S[i];
+  if(t.k === "rest" || t.k === "trans"){ var k = i; while(k < PL.S.length && (PL.S[k].k === "rest" || PL.S[k].k === "trans")) k++; if(k < PL.S.length) i = k; }
+  PL.holdForInput = false;
+  plSetSeg(i, false);
+  if(PL.S[i].k !== "treadmill" && PL.paused && !PL.holdForWalk){ PL.paused = false; }   /* Ladder-style: jumping starts the move */
+  clearTimeout(PL._introT); PL.intro = 0; PL.introHeld = 0;
+  PL.jrOpen = 0; PL.jrSel = null;
+  plPersist(true);
+  lpJournalClose();
+  plSegRender(); plUpdate(true);
+  // v7.1: a jump from the Journal starts that move right away (no section-intro list in front of it)
+  var secJ = lpSecOf(PL.i); PL.introSeen = PL.introSeen || {}; if(secJ) PL.introSeen[secJ.gi] = 1;
+  lpMaybeIntro();
+  if(PL.S[PL.i].k !== "treadmill" && PL.paused && !PL.holdForWalk){ PL.paused = false; PL.endAt = Date.now() + (PL.left || PL.S[PL.i].secs) * 1000; plRun(); plSegRender(); plUpdate(true); }
+}
+// v7.01: Instagram never autoplays its embeds, so "Demo" brings the video to the front and points at Instagram's own ▶.
+function lpShowDemo(){
+  if(!PL) return;
+  if(PL.paused && !(PL.S[PL.i] && PL.S[PL.i].k === "treadmill" && !PL.walkTimer)) plResume();
+  var f = $id("ighero"); if(f) loadIgHero();
+  var pb = $id("pbody"); if(!pb) return;
+  var old = $id("lpDemoHint"); if(old) old.remove();
+  var h = document.createElement("div");
+  h.id = "lpDemoHint"; h.className = "lp-demohint";
+  h.innerHTML = 'Tap the <b>▶</b> in the middle of the video to play the demo <span class="ar">↓</span>';
+  pb.appendChild(h);
+  clearTimeout(h._t); h._t = setTimeout(function(){ if(h.parentNode) h.remove(); }, 5000);
+}
+function lpSkipChipsHtml(){
+  var sk = lpSkippedSegs(); if(!sk.length) return "";
+  var names = [], seenN = {};
+  sk.forEach(function(i){ var n = moveName(PL.S[i]); if(!seenN[n]){ seenN[n] = 1; names.push(n); } });
+  var nm = names[0].length > 26 ? names[0].slice(0, 25).trim() + "…" : names[0];
+  return '<button type="button" class="lp-skipchip" id="pskipBack" aria-label="Go back to skipped move">↩ Skipped: '+esc(nm)+(names.length > 1 ? ' +'+(names.length-1) : '')+'</button>';
 }
 /* v7.0: plPause moved to the v7 block */
 /* v7.0: plResume moved to the v7 block */
@@ -5707,11 +6183,11 @@ function plOnForeground(quiet){
 
 // =================== v7.0 LADDER-STYLE WORKOUT: cover, preview, full-bleed player, rest, paused, journal, summary ===================
 function $id(id){ return document.getElementById(id); }
-var LP_N = 31;
+var LP_N = 38;   /* v7.1: Ladder ~38 ticks */
 function lpTicksSvg(){
   var h = '<svg class="lp-gsvg" viewBox="0 0 240 152" aria-hidden="true">';
   for(var i = 0; i < LP_N; i++){
-    var a = (200 - i * 220 / (LP_N - 1)) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    var a = (187.5 - i * 195 / (LP_N - 1)) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);   /* v7.1: ~195° sweep */
     h += '<line class="tk" x1="'+(120+86*c).toFixed(1)+'" y1="'+(112-86*s).toFixed(1)+'" x2="'+(120+106*c).toFixed(1)+'" y2="'+(112-106*s).toFixed(1)+'"/>';
   }
   return h + '</svg>';
@@ -5751,17 +6227,20 @@ function lpSetWord(x){ return !x ? "" : x.k === "treadmill" ? "Treadmill walk" :
 function lpIgSrc(ex){ var d = igDemoForEx(ex), s = d ? igShort(d.url) : ""; return s ? "https://www.instagram.com/p/" + s + "/embed/" : ""; }
 function lpThumb(x){
   if(x && x.ex && EX[x.ex]) return picHtml(x.ex, "thumb");
+  if(x && x.wu && WU[x.wu] && WU[x.wu].img) return '<div class="thumb xf" role="img" aria-label="'+esc(WU[x.wu].name)+'"><img class="xfi" src="'+WU[x.wu].img+'" alt="" loading="lazy" decoding="async"></div>';
   return '<div class="thumb ph"><div class="e">'+(x && x.k === "treadmill" ? "🚶‍♀️" : ((WU[x && x.wu] || {}).icon || "🔥"))+'</div></div>';
 }
 
 // ---- full-bleed demo stage ----
 function lpStageHtml(x){
   var ex = x && x.ex && EX[x.ex] ? x.ex : null;
-  var a = ex ? demoAsset(ex) : null, ig = ex ? lpIgSrc(ex) : "";
+  var a = ex ? demoAsset(ex) : null, clip = clipForSeg(x), ig = clip ? "" : igEmbedForSeg(x); /* v7.01: warm-up WU moves too; v7.1: licensed clip beats IG embed */
   var icon = ex ? EX[ex].icon : (x && x.k === "treadmill" ? "🚶‍♀️" : ((WU[x && x.wu] || {}).icon || "🔥"));
-  var h = '<div class="lpm'+(ig ? ' ighas' : '')+'" id="demo">';
-  h += a ? '<img class="lpimg" src="'+a.urls[0]+'" alt="" decoding="async" draggable="false" onerror="this.style.display=\'none\'">' : '<div class="lpph">'+icon+'</div>';
-  if(ig) h += '<iframe id="ighero" class="lpig" title="'+esc(EX[ex].name)+' demo" data-ig="'+ig+'" scrolling="no" allow="encrypted-media; fullscreen; autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  var h = '<div class="lpm'+(ig ? ' ighas' : '')+(clip ? ' hasclip' : '')+'" id="demo" data-clip="'+esc(clip ? clip.src : '')+'">';
+  if(clip && clip.poster) h += '<img class="lpimg lpposter" src="'+esc(clip.poster)+'" alt="" decoding="sync" draggable="false">';
+  else h += a ? '<img class="lpimg" src="'+a.urls[0]+'" alt="" decoding="async" draggable="false" onerror="this.style.display=\'none\'">' : '<div class="lpph">'+icon+'</div>';
+  if(clip) h += '<video class="lpclip" src="'+esc(clip.src)+'"'+(clip.poster ? ' poster="'+esc(clip.poster)+'"' : '')+' autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="'+esc(moveName(x))+' demo"></video>';
+  if(ig) h += '<iframe id="ighero" class="lpig" title="'+esc(moveName(x))+' demo" data-ig="'+ig+'" scrolling="no" allow="encrypted-media; fullscreen; autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   return h + '</div><div class="lpshade"></div><div class="lpdim"></div>';
 }
 // Instagram's embed = 54 px header + a 4:5 media box (+ footer). Scale it so the media box covers the whole screen and the header/footer sit off-screen.
@@ -5772,7 +6251,66 @@ function lpFitIg(){
   f.style.left = Math.round((vw - W) / 2) + "px"; f.style.top = Math.round(-54 - (mh - vh) / 2) + "px";
 }
 window.addEventListener("resize", function(){ lpFitIg(); });
+function pd0Videos(){ var pd = $id("pdemo"); return pd ? pd.querySelectorAll("video.lpclip") : []; }
+function lpActiveLayer(){ var pd = $id("pdemo"); return pd ? (pd.querySelector(".lpm.on") || pd.querySelector(".lpm")) : null; }
+var LP_CLIP_CACHE = {};   /* src -> detached <video> kept warm so the next move's clip starts instantly */
+function lpWarmClip(src){
+  if(!src || LP_CLIP_CACHE[src]) return;
+  try{ var v = document.createElement("video"); v.muted = true; v.defaultMuted = true; v.preload = "auto"; v.playsInline = true; v.setAttribute("playsinline", ""); v.src = src; v.load(); LP_CLIP_CACHE[src] = v; }catch(e){}
+  var keys = Object.keys(LP_CLIP_CACHE); if(keys.length > 4){ var k0 = keys[0]; try{ LP_CLIP_CACHE[k0].removeAttribute("src"); LP_CLIP_CACHE[k0].load(); }catch(e){} delete LP_CLIP_CACHE[k0]; }
+}
+function lpNextMoveSeg(from){
+  for(var j = from + 1; j < PL.S.length; j++){ var s = PL.S[j]; if(s.k === "work" || s.k === "warm") return s; }
+  return null;
+}
+function lpPreloadNext(){
+  if(!PL || !PL.S) return;
+  var s = PL.S[PL.i];
+  var nx = null;
+  if(s && (s.k === "rest" || s.k === "trans")) nx = (s.nx != null && PL.S[s.nx]) || lpNextMoveSeg(PL.i);
+  else nx = lpNextMoveSeg(PL.i);
+  var c = nx && aiClipForSeg(nx); if(c) lpWarmClip(c.src);
+  var c0 = s && aiClipForSeg(plDisplaySeg()); if(c0 && c0.poster && !LP_CLIP_CACHE["p:" + c0.poster]){ var im = new Image(); im.src = c0.poster; LP_CLIP_CACHE["p:" + c0.poster] = im; }
+}
+function lpStageSwap(pd, x){
+  // v7.1 smoothness: crossfade layers (opacity only) instead of wiping the stage, so there is no black flash between moves
+  var layers = pd.querySelectorAll(".lpm"), cur = pd.querySelector(".lpm.on") || (layers.length ? layers[layers.length - 1] : null);
+  var tmp = document.createElement("div"); tmp.innerHTML = lpStageHtml(x);
+  var fresh = [];
+  while(tmp.firstChild){ fresh.push(tmp.removeChild(tmp.firstChild)); }
+  var media = fresh.shift();
+  var olds = Array.prototype.slice.call(layers);
+  /* v7.1: outgoing crossfade layers must not keep id="ighero", or lookups (sizing, load) hit the old layer */
+  olds.forEach(function(o){ var of = o.querySelector && o.querySelector("#ighero"); if(of) of.removeAttribute("id"); });
+  if(cur){ media.classList.add("xin"); pd.insertBefore(media, cur.nextSibling); }
+  else pd.appendChild(media);
+  fresh.forEach(function(n){ if(!pd.contains(n) && !(n.classList && (n.classList.contains("lpshade") || n.classList.contains("lpdim")) && pd.querySelector("." + n.classList[0]))) pd.appendChild(n); });
+  lpBindStage();
+  var reveal = function(){
+    media.classList.remove("xin"); media.classList.add("on");
+    olds.forEach(function(o){ if(o === media) return; o.classList.remove("on"); o.classList.add("xout");
+      setTimeout(function(){ if(o.parentNode && !o.classList.contains("on")){ var vs = o.querySelectorAll("video"); Array.prototype.forEach.call(vs, function(v){ try{ v.pause(); }catch(e){} }); o.parentNode.removeChild(o); } }, 320); });
+  };
+  var v = media.querySelector && media.querySelector("video.lpclip");
+  if(v && v.readyState < 2 && cur){
+    var done = false, go = function(){ if(done) return; done = true; reveal(); };
+    v.addEventListener("loadeddata", go); setTimeout(go, 450);   /* keep the previous frame up briefly rather than flashing black */
+  } else reveal();
+  lpPreloadNext();
+}
+function lpSyncClip(){
+  var lay = lpActiveLayer(); var v = lay && lay.querySelector("video.lpclip"); if(!v || !PL) return;
+  v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
+  var run = !PL.paused && !(PL.intro && PL.introHeld);
+  if(run){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); } else { try{ v.pause(); }catch(e){} }
+}
 function lpBindStage(){
+  Array.prototype.forEach.call(pd0Videos(), function(v){ if(v._lpBound) return; v._lpBound = 1; v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
+    var ready = function(){ v.classList.add("ready"); lpSyncClip(); };
+    v.addEventListener("loadeddata", ready); v.addEventListener("playing", ready);
+    if(v.readyState >= 2) v.classList.add("ready");
+  });
+  lpSyncClip();
   var f = $id("ighero");
   if(!f) return;
   lpFitIg();
@@ -5780,12 +6318,196 @@ function lpBindStage(){
   if(appVisible()) scheduleIgHero();
 }
 
+
+// ---- v7.1: Ladder section-intro screen (warm-up first, then the start of every block) ----
+function lpSecGroups(){
+  var G = [], last = null;
+  (PL && PL.S || []).forEach(function(s, i){
+    var gi = s.gi != null ? s.gi : -1;
+    if(!G.length || G[G.length-1].gi !== gi) G.push({gi:gi, g:s.g, start:i, end:i});
+    else G[G.length-1].end = i;
+  });
+  return G;
+}
+function G_index(sec){ return lpSecGroups().indexOf(sec); }
+function lpSecOf(i){ var G = lpSecGroups(); for(var k = 0; k < G.length; k++){ if(i >= G[k].start && i <= G[k].end) return G[k]; } return G[0]; }
+function lpSecItems(sec){
+  var items = [], lastKey = null;
+  for(var i = sec.start; i <= sec.end; i++){
+    var s = PL.S[i];
+    if((s.k === "rest" || s.k === "trans") && s.setRest && !s.moveRest && !s.warmRest){
+      // rest between sets of the same move: fold into that move's row (Ladder: "3x Move"), count the rests
+      var prevMove = null; for(var q = items.length - 1; q >= 0; q--){ if(!items[q].rest){ prevMove = items[q]; break; } }
+      var nx = PL.S[i+1];
+      if(prevMove && nx && (nx.ex || nx.wu) === (prevMove.x.ex || prevMove.x.wu)){ prevMove.rests = (prevMove.rests || 0) + 1; prevMove.restSecs = s.secs; continue; }
+    }
+    if(s.k === "rest" || s.k === "trans"){
+      if(s.warmRest) { items.push({rest:1, secs:s.secs, segs:[i]}); lastKey = null; continue; }
+      if(items.length && items[items.length-1].rest){ var it = items[items.length-1]; if(it.secs === s.secs) it.n++; else items.push({rest:1, secs:s.secs, segs:[i]}); it = items[items.length-1]; it.segs.push(i); continue; }
+      items.push({rest:1, secs:s.secs, n:1, segs:[i]}); lastKey = null; continue;
+    }
+    var key = (s.ex || s.wu || s.k);
+    if(items.length && !items[items.length-1].rest && lastKey === key){ items[items.length-1].n++; items[items.length-1].segs.push(i); continue; }
+    items.push({x:s, n:1, segs:[i]}); lastKey = key;
+  }
+  items.forEach(function(it){ if(it.rest && !it.n) it.n = 1; });
+  return items;
+}
+function lpSecTag(g){
+  if(!g) return "";
+  if(g.k === "warm") return "Bodyweight";
+  if(g.k === "treadmill") return "Treadmill";
+  var eq = {};
+  (g.items || []).forEach(function(it){ var p = it.p; if(!p) return; var t = p.eq || (EX[p.ex] && EX[p.ex].equip) || ""; if(t) eq[t] = 1; });
+  var ks = Object.keys(eq);
+  return ks.length ? ks.join(" · ") : "Gym";
+}
+function lpSectionIntroHtml(){
+  var sec = lpSecOf(PL.introNext != null ? PL.introNext : PL.i), items = lpSecItems(sec), hi = PL.introNext != null ? PL.introNext : PL.i;
+  var title = sec.g ? (sec.g.k === "warm" ? "Warm Up" : sec.g.k === "treadmill" ? "Treadmill Walk" : (sec.g.title || "Block")) : "Workout";
+  var G = lpSecGroups(), isLast = G.indexOf(sec) === G.length - 1;
+  var h = '<div class="lp-intro" id="pintro"><div class="si-head"><div class="si-title">'+esc(title)+'</div>' +
+    (isLast ? '' : '<button class="si-skip" id="psiSkip" aria-label="Skip section">⏭ Skip Section</button>') + '</div>' +
+    '<div class="si-tag">'+esc(lpSecTag(sec.g))+'</div><div class="si-list">';
+  items.forEach(function(it){
+    var cur = it.segs.indexOf(hi) >= 0;
+    if(it.rest){ h += '<div class="si-row rest'+(cur ? ' cur' : '')+'" data-sigo="'+it.segs[0]+'"><div class="si-n"><b class="si-x">'+it.n+'x</b> Rest</div><div class="si-s">'+it.secs+' secs</div></div>'; return; }
+    var x = it.x, cnt = x.k === "work" ? lpCountTxt(x) : "1x";
+    var sub = x.secs + " secs";
+    var cue = lpCue(x);
+    var nx2 = it.n + "x";
+    h += '<div class="si-row'+(cur ? ' cur' : '')+'" data-sigo="'+it.segs[0]+'" role="button"><div class="si-n"><b class="si-x">'+esc(nx2)+'</b> '+esc(moveName(x))+'</div><div class="si-s">'+esc(sub)+(cnt && /x$/.test(cnt) && x.k === "work" ? ' · '+esc(cnt.replace(/x$/, "")) + ' reps' : '')+(cue ? ' · '+esc(cue) : '')+'</div></div>';
+  });
+  // v7.1 Ladder: big timer bottom-left of the section intro (the held first-move time, or the running rest)
+  var ts = PL.S[PL.i], tLeft = (PL.paused && !PL.introKeep) ? (ts.secs || 0) : Math.max(0, PL.left != null ? PL.left : (ts.secs || 0));
+  h += '</div><div class="si-bottom"><b class="si-timer" id="ringT">'+fmt(Math.ceil(tLeft))+'</b><button class="si-go" id="psiGo">Start now ›</button></div></div>';
+  return h;
+}
+var SI_MS = 6000;   /* section intro stays ~6 s (no visible countdown), then the first move starts */
+function lpIntroShow(keepRunning){
+  if(!PL) return;
+  PL.intro = 1; PL.introAt = PL.i; PL.introEnd = Date.now() + SI_MS;
+  if(keepRunning){ PL.introKeep = 1; clearTimeout(PL._introT); PL._introT = setTimeout(function(){ lpIntroEnd(); }, SI_MS); PL.demoKey = null; plSegRender(); plUpdate(true); return; }
+  PL.introKeep = 0;
+  PL.introWasPaused = !!PL.paused;
+  if(!PL.paused){ PL.left = PL.S[PL.i].secs; PL.paused = true; PL.introHeld = 1; stopPlayer(); }
+  clearTimeout(PL._introT);
+  PL._introT = setTimeout(function(){ lpIntroEnd(); }, SI_MS);
+  PL.demoKey = null;
+  plSegRender(); plUpdate(true);
+}
+function lpIntroEnd(stayPaused){
+  if(!PL || !PL.intro) return;
+  clearTimeout(PL._introT); PL.intro = 0;
+  if(PL.introHeld && !stayPaused){ PL.introHeld = 0; PL.paused = false; PL.endAt = Date.now() + (PL.left || PL.S[PL.i].secs) * 1000; primeAudio(); plRun(); }
+  PL.introHeld = 0;
+  PL.demoKey = null;
+  plSegRender(); plUpdate(true); plPersist(true);
+}
+function lpSkipSection(){
+  if(!PL) return;
+  var G = lpSecGroups(), sec = lpSecOf(PL.i), k = G.indexOf(sec);
+  clearTimeout(PL._introT); PL.intro = 0; PL.introHeld = 0;
+  if(k < 0 || k >= G.length - 1) return;
+  var t = G[k+1].start;
+  while(t < PL.S.length && isBreakSeg(PL.S[t])) t++;
+  PL.paused = false;
+  lpJumpTo(t);
+}
+function lpMaybeIntro(){
+  // show the section intro when a new section begins (its first segment), once per section per session
+  if(!PL || !PL.started) return;
+  var s = PL.S[PL.i]; if(!s || s.k === "treadmill") return;
+  var at = PL.i, sec = lpSecOf(PL.i);
+  // a between-move rest right before a new block doubles as that block's section intro (Ladder: list overlay, timer running)
+  if(isBreakSeg(s)){
+    var n = PL.i + 1;
+    if(n < PL.S.length && PL.S[n].gi !== s.gi && PL.S[n].k !== "treadmill"){ at = n; sec = lpSecOf(n); }
+    else return;
+  } else if(!sec || PL.i !== sec.start) return;
+  PL.introNext = at;
+  PL.introSeen = PL.introSeen || {};
+  if(PL.introSeen[sec.gi]) return;
+  PL.introSeen[sec.gi] = 1;
+  lpIntroShow(at !== PL.i);
+}
+function isBreakSeg(s){ return !!s && (s.k === "rest" || s.k === "trans"); }
+
+// ---- v7.1: "…" menu, Save Progress? dialog, one-time HOW TO gesture card ----
+function lpMenuOpen(){
+  var pb = $id("pbody"); if(!pb || !PL) return;
+  lpMenuClose();
+  if(!PL.paused && !(PL.S[PL.i] && PL.S[PL.i].k === "treadmill" && !PL.walkTimer)) plPause();
+  var x = plDisplaySeg(), ref = swapRefFromSeg(x);
+  var m = document.createElement("div"); m.className = "lp-menu"; m.id = "lpMenu";
+  m.innerHTML = '<div class="mrow3">' +
+    '<button class="m3" data-m="swap"'+(ref ? '' : ' disabled style="opacity:.4"')+'><i>⇄</i>Swap move</button>' +
+    '<button class="m3" data-m="sound"><i>'+(soundOn() ? '🔊' : '🔇')+'</i>Sound cues '+(soundOn() ? 'on' : 'off')+'</button>' +
+    '<button class="m3" data-m="guide"><i>ⓘ</i>Gesture guide</button></div>' +
+    (igEmbedForSeg(x) && !clipForSeg(x) ? '<button class="mi" data-m="demo"><i>▶</i>Play demo video</button>' : '') +
+    '<button class="mi" data-m="journal"><i>▤</i>Journal · workout list</button>' +
+    '<button class="mi" data-m="complete"><i>✔</i>Complete Workout</button>' +
+    '<button class="mi red" data-m="exit"><i>⊗</i>Exit Workout Early</button>';
+  pb.appendChild(m);
+  m.querySelectorAll("[data-m]").forEach(function(b){ b.onclick = function(e){
+    e.stopPropagation(); var a = b.dataset.m; lpMenuClose();
+    if(a === "swap"){ if(ref) openSwap(PL.key, ref); }
+    else if(a === "sound"){ setSound(!soundOn()); }
+    else if(a === "guide"){ lpHowToShow(null); }
+    else if(a === "demo"){ lpShowDemo(); }
+    else if(a === "journal"){ lpJournalOpen(); }
+    else if(a === "complete"){ plFinish(true); }
+    else if(a === "exit"){ lpSaveDialog(); }
+  }; });
+  setTimeout(function(){ document.addEventListener("pointerdown", lpMenuOutside, true); }, 0);
+}
+function lpMenuOutside(e){ var m = $id("lpMenu"); if(m && !m.contains(e.target) && !(e.target.closest && e.target.closest("#pmore"))) lpMenuClose(); }
+function lpMenuClose(){ var m = $id("lpMenu"); if(m) m.remove(); document.removeEventListener("pointerdown", lpMenuOutside, true); }
+function lpSaveDialog(){
+  var pb = $id("pbody") || app; if(!PL) return;
+  if(!PL.paused) plPause();
+  var left = Math.max(0, 24*3600*1000 - (Date.now() - (PL.startedAt || Date.now())));
+  var hh = Math.floor(left / 3600000), mm = Math.floor(left % 3600000 / 60000);
+  var d = document.createElement("div"); d.className = "lp-dlg"; d.id = "lpDlg";
+  d.innerHTML = '<div class="card"><button class="dx" id="dlgX" aria-label="Close">✕</button><h3>Save Progress?</h3>' +
+    '<p>Save for later to resume and finish this workout. Exit &amp; lose data ends it without saving.</p>' +
+    '<button class="db lose" id="dlgLose">EXIT &amp; LOSE DATA</button>' +
+    '<button class="db keep" id="dlgKeep">SAVE FOR LATER</button>' +
+    '<div class="exp">Can be resumed for '+hh+'h '+mm+'m</div></div>';
+  pb.appendChild(d);
+  $id("dlgX").onclick = function(){ d.remove(); };
+  $id("dlgKeep").onclick = function(){ var k = PL.key; plPersist(true); PL = null; stopPlayer(); d.remove(); document.body.classList.remove("lp-on"); go("#day=" + k); };
+  $id("dlgLose").onclick = function(){ var k = PL.key; PL = null; stopPlayer(); plClearPlay(); d.remove(); document.body.classList.remove("lp-on"); go("#day=" + k); };
+}
+function howtoSeen(){ var m = load("mw_chal", {}) || {}; return !!(m && m._howto); }
+function howtoMark(){ var m = load("mw_chal", {}) || {}; if(typeof m !== "object" || Array.isArray(m)) m = {}; m._howto = 1; save("mw_chal", m); }
+function lpHowToShow(done){
+  var old = $id("lpHowto"); if(old) old.remove();
+  var h = document.createElement("div"); h.className = "lp-howto"; h.id = "lpHowto";
+  h.innerHTML = '<h2>How to<br>use the<br>player</h2><p class="sub">Use these gestures to control your workout experience.</p>' +
+    '<div class="hr"><i>⇧</i><div>Swipe <b>up</b> to access Journal</div></div>' +
+    '<div class="hr"><i>↦</i><div>Swipe <b>right</b> to go back</div></div>' +
+    '<div class="hr"><i>↤</i><div>Swipe <b>left</b> to go forward</div></div>' +
+    '<div class="hr"><i>◉</i><div>Tap <b>center</b> to play / pause</div></div>' +
+    '<button class="hc" id="howtoGo">CONTINUE</button>';
+  document.body.appendChild(h);
+  $id("howtoGo").onclick = function(){ howtoMark(); h.remove(); if(done) done(); };
+}
+function clipForSeg(x){ return aiClipForSeg(x); }
+// v7.1: AI-generated demo clips (approved), built in from ai_demos/ai_demos.json by build.py: {key:{src,poster,ok,note}}.
+// Keys: exercise id (e.g. "hipThrustMachine"), "wu:<warm-up id>" or the move's display name. Only entries with ok !== false are used.
+var AI_DEMOS = {"wu:scap": {"src": "ai_demos/wu-scap.mp4", "poster": "ai_demos/wu-scap.jpg"}, "inclinePushup": {"src": "ai_demos/inclinePushup.mp4", "poster": "ai_demos/inclinePushup.jpg"}, "machineShoulder": {"src": "ai_demos/machineShoulder.mp4", "poster": "ai_demos/machineShoulder.jpg"}, "machineRow": {"src": "ai_demos/machineRow.mp4", "poster": "ai_demos/machineRow.jpg"}, "smithUprightRow": {"src": "ai_demos/smithUprightRow.mp4", "poster": "ai_demos/smithUprightRow.jpg"}, "tricepMachine": {"src": "ai_demos/tricepMachine.mp4", "poster": "ai_demos/tricepMachine.jpg"}, "declineCrunch": {"src": "ai_demos/declineCrunch.mp4", "poster": "ai_demos/declineCrunch.jpg"}, "birdDog": {"src": "ai_demos/birdDog.mp4", "poster": "ai_demos/birdDog.jpg"}, "treadmill": {"src": "ai_demos/treadmill.mp4", "poster": "ai_demos/treadmill.jpg"}, "bridge": {"src": "ai_demos/bridge.mp4", "poster": "ai_demos/bridge.jpg"}, "wu:squat": {"src": "ai_demos/wu-squat.mp4", "poster": "ai_demos/wu-squat.jpg"}, "legPress": {"src": "ai_demos/legPress.mp4", "poster": "ai_demos/legPress.jpg"}, "deadliftMachine": {"src": "ai_demos/deadliftMachine.mp4", "poster": "ai_demos/deadliftMachine.jpg"}, "inclineMachine": {"src": "ai_demos/inclineMachine.mp4", "poster": "ai_demos/inclineMachine.jpg"}, "pullup": {"src": "ai_demos/pullup.mp4", "poster": "ai_demos/pullup.jpg"}, "legCurl": {"src": "ai_demos/legCurl.mp4", "poster": "ai_demos/legCurl.jpg"}, "curtsyLunge": {"src": "ai_demos/curtsyLunge.mp4", "poster": "ai_demos/curtsyLunge.jpg"}, "wu:hinge": {"src": "ai_demos/wu-hinge.mp4", "poster": "ai_demos/wu-hinge.jpg"}, "smithSplitSquat": {"src": "ai_demos/smithSplitSquat.mp4", "poster": "ai_demos/smithSplitSquat.jpg"}, "dbRdl": {"src": "ai_demos/dbRdl.mp4", "poster": "ai_demos/dbRdl.jpg"}, "backExt": {"src": "ai_demos/backExt.mp4", "poster": "ai_demos/backExt.jpg"}, "abduction": {"src": "ai_demos/abduction.mp4", "poster": "ai_demos/abduction.jpg"}, "pulldown": {"src": "ai_demos/pulldown.mp4", "poster": "ai_demos/pulldown.jpg"}, "machineChest": {"src": "ai_demos/machineChest.mp4", "poster": "ai_demos/machineChest.jpg"}, "highRow": {"src": "ai_demos/highRow.mp4", "poster": "ai_demos/highRow.jpg"}, "machineLateral": {"src": "ai_demos/machineLateral.mp4", "poster": "ai_demos/machineLateral.jpg"}, "preacherCurl": {"src": "ai_demos/preacherCurl.mp4", "poster": "ai_demos/preacherCurl.jpg"}, "dipMachine": {"src": "ai_demos/dipMachine.mp4", "poster": "ai_demos/dipMachine.jpg"}, "smithHipThrust": {"src": "ai_demos/smithHipThrust.mp4", "poster": "ai_demos/smithHipThrust.jpg"}, "beltSquat": {"src": "ai_demos/beltSquat.mp4", "poster": "ai_demos/beltSquat.jpg"}, "smithRdl": {"src": "ai_demos/smithRdl.mp4", "poster": "ai_demos/smithRdl.jpg"}, "hipExtMachine": {"src": "ai_demos/hipExtMachine.mp4", "poster": "ai_demos/hipExtMachine.jpg"}, "reverseLunge": {"src": "ai_demos/reverseLunge.mp4", "poster": "ai_demos/reverseLunge.jpg"}, "smithSumo": {"src": "ai_demos/smithSumo.mp4", "poster": "ai_demos/smithSumo.jpg"}, "lyingLegCurl": {"src": "ai_demos/lyingLegCurl.mp4", "poster": "ai_demos/lyingLegCurl.jpg"}, "hammerCurl": {"src": "ai_demos/hammerCurl.mp4", "poster": "ai_demos/hammerCurl.jpg"}, "machineSumo": {"src": "ai_demos/machineSumo.mp4", "poster": "ai_demos/machineSumo.jpg"}, "plank": {"src": "ai_demos/plank.mp4", "poster": "ai_demos/plank.jpg"}, "hackSquat": {"src": "ai_demos/hackSquat.mp4", "poster": "ai_demos/hackSquat.jpg"}, "wu:chest": {"src": "ai_demos/wu-chest.mp4", "poster": "ai_demos/wu-chest.jpg"}, "wu:march": {"src": "ai_demos/wu-march.mp4", "poster": "ai_demos/wu-march.jpg"}, "pushup": {"src": "ai_demos/pushup.mp4", "poster": "ai_demos/pushup.jpg"}, "declinePushup": {"src": "ai_demos/declinePushup.mp4", "poster": "ai_demos/declinePushup.jpg"}, "dbShoulderPress": {"src": "ai_demos/dbShoulderPress.mp4", "poster": "ai_demos/dbShoulderPress.jpg"}, "chestRow": {"src": "ai_demos/chestRow.mp4", "poster": "ai_demos/chestRow.jpg"}, "sarow": {"src": "ai_demos/sarow.mp4", "poster": "ai_demos/sarow.jpg"}, "lateral": {"src": "ai_demos/lateral.mp4", "poster": "ai_demos/lateral.jpg"}, "dbOverheadExt": {"src": "ai_demos/dbOverheadExt.mp4", "poster": "ai_demos/dbOverheadExt.jpg"}, "benchDip": {"src": "ai_demos/benchDip.mp4", "poster": "ai_demos/benchDip.jpg"}, "sideBend45": {"src": "ai_demos/sideBend45.mp4", "poster": "ai_demos/sideBend45.jpg"}, "crunch": {"src": "ai_demos/crunch.mp4", "poster": "ai_demos/crunch.jpg"}, "hollowHold": {"src": "ai_demos/hollowHold.mp4", "poster": "ai_demos/hollowHold.jpg"}, "deadbug": {"src": "ai_demos/deadbug.mp4", "poster": "ai_demos/deadbug.jpg"}, "toeTap": {"src": "ai_demos/toeTap.mp4", "poster": "ai_demos/toeTap.jpg"}, "bicycle": {"src": "ai_demos/bicycle.mp4", "poster": "ai_demos/bicycle.jpg"}, "slGluteBridge": {"src": "ai_demos/slGluteBridge.mp4", "poster": "ai_demos/slGluteBridge.jpg"}, "donkeyKick": {"src": "ai_demos/donkeyKick.mp4", "poster": "ai_demos/donkeyKick.jpg"}, "wu:cat": {"src": "ai_demos/wu-cat.mp4", "poster": "ai_demos/wu-cat.jpg"}, "goblet": {"src": "ai_demos/goblet.mp4", "poster": "ai_demos/goblet.jpg"}, "sumoSquat": {"src": "ai_demos/sumoSquat.mp4", "poster": "ai_demos/sumoSquat.jpg"}, "smithDeadlift": {"src": "ai_demos/smithDeadlift.mp4", "poster": "ai_demos/smithDeadlift.jpg"}, "deadlift": {"src": "ai_demos/deadlift.mp4", "poster": "ai_demos/deadlift.jpg"}, "incline": {"src": "ai_demos/incline.mp4", "poster": "ai_demos/incline.jpg"}, "dbBench": {"src": "ai_demos/dbBench.mp4", "poster": "ai_demos/dbBench.jpg"}, "slRdl": {"src": "ai_demos/slRdl.mp4", "poster": "ai_demos/slRdl.jpg"}, "splitSquat": {"src": "ai_demos/splitSquat.mp4", "poster": "ai_demos/splitSquat.jpg"}, "bss": {"src": "ai_demos/bss.mp4", "poster": "ai_demos/bss.jpg"}, "hipThrust": {"src": "ai_demos/hipThrust.mp4", "poster": "ai_demos/hipThrust.jpg"}, "splitSquatMachine": {"src": "ai_demos/splitSquatMachine.mp4", "poster": "ai_demos/splitSquatMachine.jpg"}, "rdl": {"src": "ai_demos/rdl.mp4", "poster": "ai_demos/rdl.jpg"}, "kickMachine": {"src": "ai_demos/kickMachine.mp4", "poster": "ai_demos/kickMachine.jpg"}, "bench": {"src": "ai_demos/bench.mp4", "poster": "ai_demos/bench.jpg"}, "dbCurl": {"src": "ai_demos/dbCurl.mp4", "poster": "ai_demos/dbCurl.jpg"}, "dbHipThrust": {"src": "ai_demos/dbHipThrust.mp4", "poster": "ai_demos/dbHipThrust.jpg"}, "lunge": {"src": "ai_demos/lunge.mp4", "poster": "ai_demos/lunge.jpg"}, "stepUp": {"src": "ai_demos/stepUp.mp4", "poster": "ai_demos/stepUp.jpg"}, "sidePlank": {"src": "ai_demos/sidePlank.mp4", "poster": "ai_demos/sidePlank.jpg"}};
+function clipKeyOf(x){ if(!x) return ""; if(x.ex) return x.ex; if(x.wu) return "wu:" + x.wu; return ""; }
+function aiClipForSeg(x){
+  if(!x) return null;
+  var k = clipKeyOf(x), c = AI_DEMOS[k] || AI_DEMOS[moveName(x)] || (x.ex && EX[x.ex] ? AI_DEMOS[EX[x.ex].name] : null) || (x.wu && WU[x.wu] ? AI_DEMOS[WU[x.wu].name] : null);
+  if(!c || c.ok === false || !c.src) return null;
+  return c;
+}
 // ---- player screens ----
 function lpTopHtml(x){
-  var ref = x ? swapRefFromSeg(x) : null;
   return '<div class="lp-top"><div class="lp-st"><b id="plEl">0:00</b><i>·</i><b id="plPct">0%</b></div><div class="lp-tools">' +
-    '<button class="lp-ic" id="psound" aria-label="'+(soundOn() ? 'Sound cues on' : 'Sound cues off')+'">'+(soundOn() ? '🔔' : '🔇')+'</button>' +
-    (ref ? '<button class="lp-ic" id="pswap" aria-label="Swap exercise">⇄</button>' : '') + '</div></div>' +
+    '<button class="lp-ic lp-more" id="pmore" aria-label="More options">•••</button>' + '</div></div>' +
     '<div class="lp-prog"><div class="progress segs" id="plSegs"></div></div>';
 }
 function lpGestHtml(hole){
@@ -5799,9 +6521,17 @@ function lpWeightHtml(p){
   var val = today ? today.w : (prev ? prev.w : "");
   return '<label class="lp-w"><input id="wIn" type="number" inputmode="decimal" enterkeyhint="done" min="0" step="any" placeholder="–" value="'+val+'" aria-label="Weight used in pounds"><span>lbs</span></label><small>weight<span class="lp-wok" id="wOk">'+(today ? ' ✓' : '')+'</span></small>';
 }
+function lpJournalPillHtml(){
+  return '<div class="lp-bar lp-jpill jr-open" id="pbar" role="button" aria-label="Open journal"><span class="lb-l"><span class="jp-ico" aria-hidden="true">▤</span> Journal</span><span class="lb-r">Track Results <span class="jp-ch" aria-hidden="true">⌃⌃</span></span></div>';
+}
+function lpCheckSvg(){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
 function lpBarHtml(x, rest){
-  if(rest) return '<div class="lp-bar jr-open" id="pbar" role="button" aria-label="Open journal"><i class="hdl"></i><span class="lb-l">📓 Journal</span><span class="lb-r">Track Progress ⌃</span></div>';
-  return '<div class="lp-bar" id="pbar" role="button" aria-label="Open journal"><i class="hdl"></i><span class="pname">'+esc(moveName(x))+'</span><span class="pset">'+(x.k === "treadmill" ? "" : esc(lpSetWord(x).replace(/ \d+ of \d+$/, "")) + ' <b>'+esc(lpSetTxt(x))+'</b>')+'</span></div>';
+  if(rest || PL.intro) return lpJournalPillHtml();
+  var cue = (x.k === "warm") ? lpCue(x) : "";   /* v7.1: Ladder pill = check · name · n of m; warm-up moves add the one-line how-to cue (user feedback: "no idea what I'm doing for the warm-up") */
+  var doneNow = !!PL.done[PL.i];
+  var setTxt = x.k === "treadmill" ? "" : lpSetTxt(x);
+  return '<div class="lp-bar lp-npill" id="pbar" role="button" aria-label="Open workout list"><i class="hdl"></i><span class="lb-ck'+(doneNow ? ' on' : '')+'" aria-hidden="true">'+lpCheckSvg()+'</span><span class="lb-col"><span class="pname">'+esc(moveName(x))+'</span>'+(cue ? '<span class="pcue1">'+esc(cue)+'</span>' : '')+'</span>' +
+    (setTxt ? '<span class="pset"><b>'+esc(setTxt)+'</b></span>' : '') + '</div>';
 }
 function lpGrpTxt(s){
   var g = s.g || {}, grp = (g.title || "") + (s.rounds && g.k !== "warm" && g.k !== "cool" ? " · Set " + (s.k === "rest" ? Math.min(s.rounds, s.round + 1) : s.round) + " of " + s.rounds : "");
@@ -5817,15 +6547,11 @@ function lpChalHtml(s){
   return '<div class="challog lp-chal" id="challog"><div class="cl">Challenge set</div><div class="ct">How many clean reps? Beat '+tgt+(best ? " · best "+best : "")+'</div><div class="chalstep"><button type="button" id="chalMinus" aria-label="Less">−</button><b id="chalN">'+tgt+'</b><button type="button" id="chalPlus" aria-label="More">+</button></div><button class="cta" id="chalSave">Save my reps</button></div>';
 }
 function lpPausedHtml(s, x, isBreak){
-  var ref = swapRefFromSeg(x), cue = x.ex && EX[x.ex] ? EX[x.ex].cue : ((WU[x.wu] || {}).cue || "");
-  var watch = x.ex ? igWatchUrl(x.ex) : "", cnt = lpCountTxt(x);
-  return '<div class="lp-pz" id="ppz">' +
-    '<button class="lp-exit" id="pclose">EXIT WORKOUT</button>' +
-    '<div class="lp-pinfo"><div class="ps">'+(isBreak ? 'Rest · next ' : '')+esc(lpSetWord(x))+'</div><div class="pn">'+(cnt ? '<b>'+esc(cnt)+'</b> ' : '')+esc(moveName(x))+'</div>'+(cue ? '<div class="pcue">'+esc(cue)+'</div>' : '')+'</div>' +
-    '<div class="lp-pc"><div class="pt">Paused</div><button class="lp-play" id="ppause" aria-label="Play">'+ICO.play+'</button><div class="pl">Play</div></div>' +
-    '<div class="lp-prow"><button class="lp-pb" id="pprev" aria-label="Back">'+ICO.prev+'<span>Back</span></button><button class="lp-pb" id="pskip" aria-label="Skip">'+ICO.next+'<span>Skip</span></button>' +
-    (ref ? '<button class="lp-pb" id="pswapP" aria-label="Swap exercise"><em>⇄</em><span>Swap</span></button>' : '') + '</div>' +
-    (watch ? '<a class="lp-iglink" id="iwatch" href="'+watch+'" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>' : '') +
+  return '<div class="lp-pz lp-pz2" id="ppz">' +
+    '<div class="pz-hint l"><b>PREVIOUS</b><span>Swipe ›››</span></div>' +
+    '<div class="lp-pc"><div class="pt">Paused</div><button class="lp-play" id="ppauseBig" aria-label="Play">'+ICO.play+'</button><div class="pl">Play</div></div>' +
+    '<div class="pz-hint r"><b>NEXT</b><span>‹‹‹ Swipe</span></div>' +
+    '<div class="pz-replay"><b>↺ Replay</b><span>Double Tap</span></div>' +
     '</div>';
 }
 function plSegRender(){
@@ -5838,32 +6564,33 @@ function plSegRender(){
   var act = document.activeElement;
   if(act && act.id === "wIn"){ try{ act.dispatchEvent(new Event("change")); }catch(e){} act.blur(); }
   var dk = (x.ex || "") + "|" + (x.wu || "") + "|" + x.k;
-  if(dk !== PL.demoKey){ PL.demoKey = dk; pd.innerHTML = lpStageHtml(x); lpBindStage(); }
-  pd.className = "lp-stage" + (isBreak ? " dim" : "") + (PL.paused ? " pz" : "");
+  if(dk !== PL.demoKey){ PL.demoKey = dk; lpStageSwap(pd, x); }
+  pd.className = "lp-stage" + (isBreak && !PL.intro ? " dim" : "") + (PL.paused && !PL.intro ? " pz" : "") + (PL.intro ? " intro" : "");
   var kindCls = s.chal ? "chal" : (s.g && s.g.k === "finisher" && s.k === "work" ? "fin" : s.k);
   var hasIg = !!$id("ighero");
   var html = '<div class="lp-sr" aria-hidden="true"><span class="pkind k-'+kindCls+'">'+esc(plSegKind(s) || "")+'</span><span class="pgrp">'+esc(lpGrpTxt(s))+'</span>'+(isBreak ? '<span class="pnx">Up next</span>' : '')+'<span id="plCnt"></span><span id="plLeft"></span></div>';
   html += lpTopHtml(x);
-  if(PL.paused){
-    html += lpPausedHtml(s, x, isBreak) + lpBarHtml(x, isBreak);
+  var skc = lpSkipChipsHtml();
+  if(skc && !PL.intro && !(PL.paused && !PL.jrOpen)) html += '<div class="lp-skipwrap">'+skc+'</div>';
+  html += lpGestHtml(hasIg);
+  html += '<div class="lp-hid"><button id="pclose" tabindex="-1">End</button><button id="pprev" tabindex="-1">Back</button><button id="ppause" tabindex="-1">Pause</button><button id="pskip" tabindex="-1">Skip</button></div>';
+  if(PL.intro){
+    html += lpSectionIntroHtml() + lpJournalPillHtml();
+  } else if(isBreak){
+    var cnt = lpCountTxt(x);
+    var rcue = lpCue(x);
+    html += '<div class="lp-ncard">'+lpThumb(x)+'<div class="nm"><div class="nk">Next → <b>'+esc(lpSetWord(x))+'</b></div><div class="nn">'+(cnt ? '<b>'+esc(cnt)+'</b> ' : '')+'<span class="pname">'+esc(moveName(x))+'</span></div>'+(rcue ? '<div class="ncue">'+esc(rcue)+'</div>' : '')+'</div></div>' + lpChalHtml(s) +
+      '<div class="lp-rest"><div class="lr-k">REST</div><b class="lr-t" id="ringT">0:00</b></div>' + lpJournalPillHtml();
   } else {
-    html += lpGestHtml(hasIg);
-    html += '<div class="lp-hid"><button id="pclose" tabindex="-1">End</button><button id="pprev" tabindex="-1">Back</button><button id="ppause" tabindex="-1">Pause</button>'+(isBreak ? '' : '<button id="pskip" tabindex="-1">Skip</button>')+'</div>';
-    if(isBreak){
-      var cnt = lpCountTxt(x);
-      html += '<div class="lp-ncard">'+lpThumb(x)+'<div class="nm"><div class="nk">Next → <b>'+esc(lpSetWord(x))+'</b></div><div class="nn">'+(cnt ? '<b>'+esc(cnt)+'</b> ' : '')+'<span class="pname">'+esc(moveName(x))+'</span></div></div>' +
-        ((s.k === "rest" || s.k === "trans") ? '<button class="lp-plus" id="padd" aria-label="Add 15 seconds">+15</button>' : '') + '</div>' + lpChalHtml(s) +
-        '<div class="lp-rest"><div class="lr-k">REST</div><b class="lr-t" id="ringT">0:00</b><button class="lp-skip" id="pskip">Skip ›</button></div>' + lpBarHtml(x, true);
-    } else {
-      var ri = lpRepInfo(x), wOk = x.p && showWeight(x.p) && x.k === "work" && !x.drop;
-      html += '<div class="lp-low"><div class="lp-g">' +
-        '<div class="lp-side l">'+(ri ? '<b>'+esc(ri.n)+'</b><small>'+esc(ri.l)+'</small>' : '')+'</div>' +
-        '<div class="lp-gauge" id="ring">'+lpTicksSvg()+'<b class="lp-dig" id="ringT">0:00</b>'+(x.half ? '<small class="lp-half" id="ringL">switch sides halfway</small>' : '')+'</div>' +
-        '<div class="lp-side r">'+(wOk ? lpWeightHtml(x.p) : '')+'</div>' +
-        '</div>' + lpBarHtml(x, false) + '</div>';
-    }
+    var ri = lpRepInfo(x), wOk = x.p && showWeight(x.p) && x.k === "work" && !x.drop;
+    html += '<div class="lp-low"><div class="lp-g">' +
+      '<div class="lp-side l">'+(ri ? '<button type="button" class="lp-reps" id="prepsBtn" aria-label="Log reps"><b>'+esc(ri.n)+'</b><small>'+esc(ri.l)+' ⇅</small></button>' : '')+'</div>' +
+      '<div class="lp-gauge" id="ring">'+lpTicksSvg()+'<b class="lp-dig" id="ringT">0:00</b>'+(x.half ? '<small class="lp-half" id="ringL">switch sides halfway</small>' : '')+'</div>' +
+      '<div class="lp-side r">'+(wOk ? lpWeightHtml(x.p) : '')+'</div>' +
+      '</div>' + lpBarHtml(x, false) + '</div>';
   }
-  pb.className = "lp" + (isBreak ? " is-rest" : " is-work") + (PL.paused ? " is-paused" : "");
+  if(PL.paused && !PL.intro && !PL.jrOpen) html += lpPausedHtml(s, x, isBreak);
+  pb.className = "lp" + (isBreak ? " is-rest" : " is-work") + (PL.paused ? " is-paused" : "") + (PL.intro ? " is-intro" : "");
   pb.innerHTML = html;
   PL._lit = -1;
   lpBind(s, x, isBreak);
@@ -5899,7 +6626,16 @@ function lpTreadRender(){
   bindToggles(); lpBindSound();
   if(PL.jrOpen) lpJournalClose();
 }
-function lpNext(){ if(!PL) return; primeAudio(); var wasP = PL.paused; plAdvance(false); if(PL && wasP){ PL.left = PL.S[PL.i].secs; plUpdate(true); } }
+function lpIntroLeave(){
+  // v7.1: moving on (swipe / skip / back) while a section intro is up dismisses it; an intro that was holding the timer releases the hold,
+  // so the move you land on runs (Ladder: swipe past the list overlay starts the movement)
+  if(!PL || !PL.intro) return false;
+  clearTimeout(PL._introT); PL.intro = 0;
+  if(PL.introHeld){ PL.introHeld = 0; if(!PL.introWasPaused) PL.paused = false; }
+  PL.introKeep = 0;
+  return true;
+}
+function lpNext(){ if(!PL) return; primeAudio(); lpIntroLeave(); var wasP = PL.paused; plAdvance(false); if(PL && wasP){ PL.left = PL.S[PL.i].secs; plUpdate(true); } else if(PL && !PL.paused){ PL.endAt = Date.now() + (PL.left || PL.S[PL.i].secs) * 1000; plRun(); } }
 function lpBack(){ if(!PL) return; primeAudio(); plBack(); }
 function lpTogglePause(){ if(!PL) return; if(PL.paused) plResume(); else plPause(); }
 function lpReplay(){
@@ -5913,24 +6649,76 @@ function lpBindSound(){
   var b = $id("psound"); if(!b) return;
   b.onclick = function(e){ e.stopPropagation(); setSound(!soundOn()); if(soundOn()){ primeAudio(); beepTick(); } b.textContent = soundOn() ? "🔔" : "🔇"; b.setAttribute("aria-label", soundOn() ? "Sound cues on" : "Sound cues off"); toast(soundOn() ? "🔔 Sound cues on" : "🔇 Sound cues off · your music keeps playing"); };
 }
+// v7.1: horizontal swipes follow the finger (transform only); on release the screen slides out and the next move's stage crossfades in
+function lpDragEls(){ return [$id("pdemo"), $id("pbody")].filter(Boolean); }
+function lpDragSet(dx){ var w = window.innerWidth || 390; var d = Math.max(-w * 0.6, Math.min(w * 0.6, dx)) * 0.55; lpDragEls().forEach(function(el){ el.classList.add("drag"); el.style.transform = "translate3d(" + d.toFixed(1) + "px,0,0)"; }); }
+function lpDragEnd(dir){
+  lpDragEls().forEach(function(el){
+    el.classList.remove("drag");
+    if(!dir){ el.style.transition = "none"; el.style.transform = ""; el.style.opacity = "";
+      requestAnimationFrame(function(){ el.style.transition = ""; }); setTimeout(function(){ el.style.transition = ""; }, 60); return; }
+    var w = window.innerWidth || 390;
+    el.style.transform = "translate3d(" + (dir * w * 0.35) + "px,0,0)"; el.style.opacity = "0.35";
+    el.style.transition = "none";
+    var reset = function(){ el.style.transform = ""; el.style.opacity = ""; };
+    reset();
+    requestAnimationFrame(function(){ el.style.transition = ""; });
+    setTimeout(function(){ el.style.transition = ""; }, 60);
+
+  });
+}
 function lpBindGestures(root){
-  var st = null, lastTap = 0, tapT = null;
-  var down = function(e){ st = {x:e.clientX, y:e.clientY, t:Date.now()}; try{ e.target.setPointerCapture(e.pointerId); }catch(x){} };
+  var tapT = null;
+  function getSt(){ return window._lpSt || null; }
+  function setSt(v){ window._lpSt = v; }   /* v7.1: gesture state lives on window so a re-render mid-gesture does not drop it */
+  function getLastTap(){ return window._lpLastTap || 0; }
+  function setLastTap(v){ window._lpLastTap = v; }
+  var move = function(e){
+    if(!getSt()) return; var dx = e.clientX - getSt().x, dy = e.clientY - getSt().y;
+    if(!getSt().hz && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) getSt().hz = 1;
+    if(getSt().hz){ getSt().dx = dx; lpDragSet(dx); }
+  };
+  var down = function(e){ setSt({x:e.clientX, y:e.clientY, t:Date.now()}); try{ e.target.setPointerCapture(e.pointerId); }catch(x){} };
   var up = function(e){
-    if(!st) return; var dx = e.clientX - st.x, dy = e.clientY - st.y, dt = Date.now() - st.t; st = null;
-    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3){ if(tapT){ clearTimeout(tapT); tapT = null; } return dx < 0 ? lpNext() : lpBack(); }
+    if(!getSt()) return; var dx = e.clientX - getSt().x, dy = e.clientY - getSt().y, dt = Date.now() - getSt().t; setSt(null);
+    var flick = dt < 250 && Math.abs(dx) > 28;
+    if((Math.abs(dx) > 45 || flick) && Math.abs(dx) > Math.abs(dy) * 1.3){ if(tapT){ clearTimeout(tapT); tapT = null; }
+      if(PL && PL.intro && dx < 0){ lpDragEnd(0); return lpIntroEnd(); }
+      lpDragEnd(dx < 0 ? -1 : 1); return dx < 0 ? lpNext() : lpBack(); }
+    lpDragEnd(0);
     if(dy < -60 && Math.abs(dy) > Math.abs(dx) * 1.3){ if(tapT){ clearTimeout(tapT); tapT = null; } return lpJournalOpen(); }
     if(Math.abs(dx) < 14 && Math.abs(dy) < 14 && dt < 600){
       var now = Date.now();
-      if(tapT && now - lastTap < 320){ clearTimeout(tapT); tapT = null; lastTap = 0; return lpReplay(); }
-      lastTap = now;
-      tapT = setTimeout(function(){ tapT = null; lpTogglePause(); }, 320);
+      if(getLastTap() && now - getLastTap() < 260){ setLastTap(0); if(PL && PL._tapToggled){ PL._tapToggled = 0; lpTogglePause(); } return lpReplay(); }
+      setLastTap(now);
+      /* v7.1: single tap acts immediately (no 320 ms wait); a second tap within 260 ms undoes it and replays */
+      if(PL) PL._tapToggled = (PL.intro) ? 0 : 1;
+      if(PL && PL.intro) return lpIntroEnd();
+      lpTogglePause();
     }
   };
-  root.querySelectorAll(".lpg").forEach(function(el){
-    el.addEventListener("pointerdown", down); el.addEventListener("pointerup", up);
-    el.addEventListener("pointercancel", function(){ st = null; });
+  var targets = Array.prototype.slice.call(root.querySelectorAll(".lpg"));
+  var pzEl = root.querySelector("#ppz"); if(pzEl) targets.push(pzEl);   /* v7.1: taps/swipes/double-tap on the paused overlay work too */
+  var introEl = root.querySelector("#pintro"); if(introEl) targets.push(introEl);   /* v7.1: swipes/taps on the section-intro list work too */
+  targets.forEach(function(el){
+    el.addEventListener("pointerdown", down); el.addEventListener("pointermove", move); el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", function(){ setSt(null); lpDragEnd(0); });
   });
+  if(!window._lpDragBlock){ window._lpDragBlock = 1;
+    /* v7.1: a native image/text drag inside the player swallows the release on some browsers, so swipes never finish */
+    document.addEventListener("dragstart", function(e){ var t = e.target; if(t && t.closest && t.closest("#pbody, #pdemo, .lp-journal")){ e.preventDefault(); } }, true);
+  }
+  if(!window._lpBodyDown){ window._lpBodyDown = 1;
+    /* v7.1: if the stage is mid-slide and the finger lands on <body>, still start the gesture */
+    document.body.addEventListener("pointerdown", function(e){ if(e.target !== document.body && e.target !== document.documentElement) return; if(!document.body.classList.contains("lp-on")) return; if(e.target.closest && e.target.closest(".lp-journal, .lp-menu, .lp-howto")) return; down(e); });
+  }
+  if(!window._lpWinUp){ window._lpWinUp = 1;
+    window.addEventListener("pointerup", function(e){ if(window._lpGestureUp) window._lpGestureUp(e); });
+    window.addEventListener("pointercancel", function(){ setSt(null); lpDragEnd(0); });
+    window.addEventListener("mouseup", function(e){ setTimeout(function(){ if(window._lpGestureUp) window._lpGestureUp(e); }, 0); });
+    window.addEventListener("touchend", function(e){ setTimeout(function(){ if(window._lpGestureUp) window._lpGestureUp(e); }, 0); });
+  }
+  window._lpGestureUp = up;
 }
 function lpBindBar(){
   var b = $id("pbar"); if(!b) return;
@@ -5941,11 +6729,19 @@ function lpBindBar(){
 }
 function lpBind(s, x, isBreak){
   var pp = $id("ppause"); if(pp) pp.onclick = function(e){ if(e) e.stopPropagation(); lpTogglePause(); };
+  var ppb = $id("ppauseBig"); if(ppb) ppb.onclick = function(e){ e.stopPropagation(); lpTogglePause(); };   /* v7.1: the big Play on the paused screen (hidden #ppause came first, so it was never bound) */
   var sk = $id("pskip"); if(sk) sk.onclick = function(e){ if(e) e.stopPropagation(); lpNext(); };
   var pv = $id("pprev"); if(pv) pv.onclick = function(e){ if(e) e.stopPropagation(); lpBack(); };
   var pc = $id("pclose"); if(pc) pc.onclick = function(e){ if(e) e.stopPropagation(); plClose(); };
   ["pswap", "pswapP"].forEach(function(id){ var b = $id(id); if(b) b.onclick = function(e){ e.stopPropagation(); var ref = swapRefFromSeg(x); if(ref){ lpJournalClose(); openSwap(PL.key, ref); } }; });
+  var sb = $id("pskipBack"); if(sb) sb.onclick = function(e){ e.stopPropagation(); var sk = lpSkippedSegs(); if(sk.length) lpJumpTo(sk[0]); };
+  document.querySelectorAll("#pdemoBtn").forEach(function(b){ b.onclick = function(e){ e.stopPropagation(); lpShowDemo(); }; });
   var add = $id("padd"); if(add) add.onclick = function(e){ e.stopPropagation(); PL.endAt += 15000; PL.segTotal += 15; PL.extra += 15; if(PL.paused) PL.left += 15; plPersist(true); plUpdate(true); };
+  var mo = $id("pmore"); if(mo) mo.onclick = function(e){ e.stopPropagation(); lpMenuOpen(); };
+  var sg = $id("psiGo"); if(sg) sg.onclick = function(e){ e.stopPropagation(); lpIntroEnd(); };
+  var ss = $id("psiSkip"); if(ss) ss.onclick = function(e){ e.stopPropagation(); lpSkipSection(); };
+  document.querySelectorAll("[data-sigo]").forEach(function(r){ r.onclick = function(e){ e.stopPropagation(); lpJumpTo(+r.dataset.sigo); }; });
+  var rb = $id("prepsBtn"); if(rb) rb.onclick = function(e){ e.stopPropagation(); lpJournalOpen(); };
   lpBindSound();
   var pz = $id("ppz"); if(pz) pz.addEventListener("click", function(e){ if(e.target === pz) lpTogglePause(); });
   lpBindGestures($id("pbody"));
@@ -5978,8 +6774,14 @@ function plPausedMsg(){ /* v7.0: the Ladder-style paused screen replaces the old
 function plUpdate(full){
   if(!PL) return;
   var s = PL.S[PL.i], left = PL.paused ? PL.left : Math.max(0, (PL.endAt - Date.now()) / 1000);
-  var before = 0; for(var i = 0; i < PL.i; i++) before += PL.S[i].secs;
-  var total = tlSecs(PL.S) + PL.extra, el = before + (PL.segTotal - left);
+  var before = 0, curMove = PL.S[PL.i] && (PL.S[PL.i].k === "work" || PL.S[PL.i].k === "warm");
+  for(var i = 0; i < PL.S.length; i++){
+    if(i === PL.i) continue;
+    var ps = PL.S[i];
+    if(ps.k === "work" || ps.k === "warm"){ if(PL.done[i]) before += ps.secs; continue; }   /* v7.01: skipped moves don't count */
+    if(i < PL.i) before += ps.secs;   /* rests/transitions already passed */
+  }
+  var total = tlSecs(PL.S) + PL.extra, el = before + (curMove && PL.done[PL.i] ? PL.segTotal : (PL.segTotal - left));
   var t = $id("ringT"); if(t){ var ft = fmt(left); if(t.textContent !== ft) t.textContent = ft; }
   var ticks = document.querySelectorAll("#ring .tk");
   if(ticks.length){
@@ -6006,6 +6808,7 @@ function plPause(){
   plPersist(true);
   if($id("pbody")) plSegRender();
   plUpdate(true);
+  lpSyncClip();
 }
 function plResume(){
   if(!PL || !PL.paused) return;
@@ -6019,6 +6822,7 @@ function plResume(){
   plPersist(true); plRun();
   if($id("pbody")) plSegRender();
   plUpdate(true);
+  lpSyncClip();
 }
 function lpTenCue(s){
   if(!soundOn() || !appVisible()) return;
@@ -6039,6 +6843,11 @@ function lpMoves(){
   });
   return out;
 }
+function lpJournalCompletion(){
+  var tot = 0, dn = 0, reps = 0;
+  lpMoves().forEach(function(m){ m.segs.forEach(function(si){ tot++; if(PL.done[si]){ dn++; var ri = lpRepInfo(PL.S[si]); if(ri && /^\d+$/.test(ri.n)) reps += +ri.n; } }); });
+  return {pct: tot ? Math.round(dn / tot * 100) : 0, reps: reps};
+}
 function lpJournalOpen(){ if(!PL || !PL.started) return; PL.jrOpen = 1; PL.jrSel = null; lpJournalRender(); }
 function lpJournalClose(){ if(PL) PL.jrOpen = 0; var j = $id("pjr"); if(j){ j.classList.remove("show"); j.innerHTML = ""; } }
 function lpSetLiftN(ex, n){
@@ -6058,25 +6867,42 @@ function lpJournalRender(fromSeg){
   var w = today ? today.w : (prev ? prev.w : ""), ri = lpRepInfo(cur.x);
   var reps = (PL.reps && PL.reps[cur.ex]) || (today && today.n) || (ri ? ri.n : "");
   var doneAll = cur.segs.every(function(i){ return PL.done[i]; });
-  var h = '<div class="jr-in"><div class="jr-hdl" id="jrHdl"><i></i></div><div class="jr-hd"><button class="jr-x" id="jrX" aria-label="Close journal">✕</button><b>'+esc(PL.d.title)+'</b><button class="jr-ok" id="jrOk" aria-label="Done">✓</button></div>' +
+  var comp = lpJournalCompletion();
+  var h = '<div class="jr-in"><div class="jr-hdl" id="jrHdl"><i></i></div><div class="jr-hd jr-hd2"><span class="jr-hl"><span class="jp-ico" aria-hidden="true">▤</span> Journal</span><span class="jr-hr">Track Results <span class="jp-ch" aria-hidden="true">⌃⌃</span></span></div>' +
     '<div class="jr-cur"><div class="jr-cn">'+esc(moveName(cur.x))+'</div><div class="jr-pills">' +
     '<button class="jp ck'+(doneAll ? ' on' : '')+'" id="jrCheck" aria-label="Mark sets done">✓</button>' +
     '<span class="jp">'+(cur.x.secs || 0)+' s</span>' +
     (ri ? '<button class="jp" id="jrReps" data-kp="reps"><b>'+esc(reps)+'</b> reps</button>' : '') +
     (wOk ? '<button class="jp" id="jrW" data-kp="w"><b>'+esc(w === "" ? "–" : w)+'</b> lb</button>' : '') +
     '</div>' + (wOk ? '<div class="jr-prev">'+(prev ? 'Last time '+prev.w+' lb × '+esc(prev.r)+' · '+esc(niceDate(prev.d)) : (p && p.wt ? 'Suggested: '+esc(p.wt) : 'First time: pick a weight where the last 2 reps are a real fight.'))+'</div>' : '') + '</div><div class="jr-list">';
-  var lastG = null;
+  var lastG = null, restAfter = {};
+  // v7.1: rest rows as list items (Ladder), placed after the move they follow
+  PL.S.forEach(function(rs, ri){
+    if(rs.k !== "rest" && rs.k !== "trans") return;
+    var pI = ri - 1; while(pI >= 0 && (PL.S[pI].k === "rest" || PL.S[pI].k === "trans")) pI--;
+    if(pI < 0) return;
+    (restAfter[pI] = restAfter[pI] || []).push(ri);
+  });
   ms.forEach(function(m){
-    if(m.g !== lastG){ lastG = m.g; h += '<div class="jr-bt">'+esc(lpBlockTitle(m.g))+'</div>'; }
+    if(m.g !== lastG){
+      lastG = m.g;
+      var sec = lpSecOf(m.segs[0]), sk = G_index(sec);
+      h += '<div class="jr-bt jr-sec"><span>'+esc(lpBlockTitle(m.g))+'</span>'+(sk >= 0 ? '<button class="jr-secgo" data-secgo="'+sec.start+'" aria-label="Go to section">⏭</button>' : '')+'</div>';
+    }
     var circles = m.segs.map(function(si, k){ var on = !!PL.done[si], c = si === curIdx; return '<button class="jc'+(on ? ' on' : '')+(c ? ' cur' : '')+'" data-jset="'+si+'" aria-label="Set '+(k+1)+(on ? ' done' : '')+'">'+(on ? '✓' : (k+1))+'</button>'; }).join("");
     var lw = m.p && EX[m.p.ex] && showWeight(m.p) ? lifts(m.p.ex).filter(function(x){ return x.d === ymd(); })[0] : null;
-    h += '<div class="jr-row'+(m === cur ? ' sel' : '')+'" data-jmove="'+esc(m.key)+'">'+lpThumb(m.x)+'<div class="jr-m"><div class="jr-n">'+esc(moveName(m.x))+(lw ? ' <span class="jr-lw">'+lw.w+' lb</span>' : '')+'</div><div class="jr-cs">'+circles+'</div></div>' +
-      (swapRefFromSeg(m.x) ? '<button class="jr-sw" data-jswap="'+m.segs[0]+'" aria-label="Swap exercise">⇄</button>' : '') + '</div>';
+    var skAll = lpSkippedSegs(), isSkip = m.segs.some(function(si){ return skAll.indexOf(si) >= 0; }), isNow = m.segs.indexOf(curIdx) >= 0;
+    var st = isNow ? '<span class="jr-st now">Now</span>' : (doneAll ? '<span class="jr-st ok">✓ Done</span>' : (isSkip ? '<span class="jr-st sk">Skipped</span>' : '<span class="jr-st">Up next</span>'));
+    var goTo = m.segs.filter(function(si){ return !PL.done[si]; })[0]; if(goTo == null) goTo = m.segs[0];
+    h += '<div class="jr-row'+(m === cur ? ' sel' : '')+(isSkip ? ' skipped' : '')+'" data-jmove="'+esc(m.key)+'">'+lpThumb(m.x)+'<div class="jr-m"><div class="jr-n">'+esc(moveName(m.x))+(lw ? ' <span class="jr-lw">'+lw.w+' lb</span>' : '')+'</div><div class="jr-st-l">'+st+'</div><div class="jr-cs">'+circles+'</div></div>' +
+      (swapRefFromSeg(m.x) ? '<button class="jr-sw jr-swchip" data-jswap="'+m.segs[0]+'" aria-label="Swap exercise">⇄ Swap</button>' : '') + '</div>';
+    var lastSeg = m.segs[m.segs.length-1];
+    (restAfter[lastSeg] || []).forEach(function(ri){ var rs = PL.S[ri]; h += '<div class="jr-restrow'+(ri === curIdx ? ' cur' : '')+'"><span class="jr-rx">Rest</span><span>'+rs.secs+' secs'+(rs.warmRest ? ' · then the first exercise' : '')+'</span></div>'; });
   });
-  h += '<div style="height:24px"></div></div></div><div class="jr-kp" id="jrKp" hidden></div>';
+  h += '<div style="height:90px"></div></div><div class="jr-foot"><span></span><div class="jr-fc"><b>'+comp.pct+'% Journal Completion</b><span>'+comp.reps+' reps</span></div><button class="jr-fx" id="jrX" aria-label="Close journal">✕</button></div></div><div class="jr-kp" id="jrKp" hidden></div>';
   j.innerHTML = h; j.classList.add("show");
   var lst = j.querySelector(".jr-list"); if(lst) lst.scrollTop = keepScroll;
-  $id("jrX").onclick = lpJournalClose; $id("jrOk").onclick = lpJournalClose;
+  $id("jrX").onclick = lpJournalClose; if($id("jrOk")) $id("jrOk").onclick = lpJournalClose;
   var hd = $id("jrHdl"), st = null;
   [hd, j.querySelector(".jr-hd")].forEach(function(el){ if(!el) return;
     el.addEventListener("pointerdown", function(e){ st = e.clientY; });
@@ -6092,8 +6918,16 @@ function lpJournalRender(fromSeg){
     if(PL.done[si]){ delete PL.done[si]; PL.moves = Math.max(0, PL.moves - 1); } else { PL.done[si] = 1; PL.moves++; if(sx && sx.ex) PL.exDone[sx.ex] = 1; }
     plPersist(true); lpJournalRender();
   }; });
-  j.querySelectorAll("[data-jmove]").forEach(function(r){ r.onclick = function(){ PL.jrSel = r.dataset.jmove; lpJournalRender(); }; });
+  j.querySelectorAll("[data-jmove]").forEach(function(r){ r.onclick = function(e){
+    // v7.1 (Ladder): tapping a move card in the Journal jumps to it and starts it
+    if(e.target.closest && e.target.closest("button")) return;
+    var m = lpMoves().filter(function(mm){ return mm.key === r.dataset.jmove; })[0]; if(!m) return;
+    var go = m.segs.filter(function(si){ return !PL.done[si]; })[0]; if(go == null) go = m.segs[0];
+    lpJumpTo(go);
+  }; });
   j.querySelectorAll("[data-jswap]").forEach(function(b){ b.onclick = function(e){ e.stopPropagation(); var ref = swapRefFromSeg(PL.S[+b.dataset.jswap]); if(ref){ lpJournalClose(); openSwap(PL.key, ref); } }; });
+  j.querySelectorAll("[data-jgo]").forEach(function(b){ b.onclick = function(e){ e.stopPropagation(); lpJumpTo(+b.dataset.jgo); }; });
+  j.querySelectorAll("[data-secgo]").forEach(function(b){ b.onclick = function(e){ e.stopPropagation(); var t = +b.dataset.secgo; while(t < PL.S.length && isBreakSeg(PL.S[t])) t++; PL.introSeen = PL.introSeen || {}; var sec = lpSecOf(t); if(sec) delete PL.introSeen[sec.gi]; lpJumpTo(t); }; });
   j.querySelectorAll("[data-kp]").forEach(function(b){ b.onclick = function(){ lpKeypad(b.dataset.kp, cur, curIdx); }; });
 }
 function lpKeypad(kind, cur, curIdx){
@@ -6138,10 +6972,10 @@ function lpPreviewHtml(d){
       (g.list || []).forEach(function(x, j){
         var nm = x.ex ? EX[x.ex].name : WU[x.wu].name;
         var secs = (!d.home && !d.bonus) ? Math.min(x.s, GYM_SET_SECS_TO) : x.s;
-        html += '<div class="row lpv-r peekrow">'+(x.ex ? picHtml(x.ex, "thumb") : '<div class="thumb ph"><div class="e">'+(WU[x.wu].icon || "🔥")+'</div></div>')+'<div style="flex:1;min-width:0"><div class="lpv-t"><span class="lcnt">1x</span> <span class="n">'+esc(nm)+'</span></div><div class="d">'+secs+' sec'+(x.half ? ' · switch sides halfway' : '')+'</div></div>' +
-          (x.ex ? igChipHtml(x.ex) : '') + '<button class="swapmini" data-swap="warm:'+j+'" aria-label="Swap exercise">⇄</button></div>';
+        html += '<div class="row lpv-r peekrow">'+lpThumb(x)+'<div style="flex:1;min-width:0"><div class="lpv-t"><span class="lcnt">1x</span> <span class="n">'+esc(nm)+'</span></div><div class="d">'+secs+' sec'+(x.half ? ' · switch sides halfway' : '')+'</div><div class="lpv-cue">'+esc(lpCue(x))+'</div></div>' +
+          igSegChipHtml(x) + '<button class="swapmini" data-swap="warm:'+j+'" aria-label="Swap exercise">⇄</button></div>';
       });
-      html += '<div class="lpv-rest">40 sec rest, then the first exercise</div></div>';
+      html += '<div class="lpv-restrow"><b>1x Rest</b> · 40 secs, then the first exercise</div></div>';
       return;
     }
     (g.items || []).forEach(function(x){
@@ -6158,7 +6992,7 @@ function lpPreviewHtml(d){
       html += '<div class="row lpv-r peekrow" data-ovpeek="'+x.bi+':'+x.i+'" role="button">'+picHtml(p.ex, "thumb")+'<div style="flex:1;min-width:0"><div class="lpv-t"><span class="lcnt">'+(g.rounds || 1)+'x</span> <span class="n">'+esc(exName(p))+'</span></div><div class="d">'+esc(bits)+'</div>'+(p.orig ? '<div class="swapped">⇄ Swapped from '+esc(EX[p.orig].name)+'</div>' : '')+'</div>' +
         igChipHtml(p.ex) + '<button class="swapmini" data-swap="'+x.bi+':'+x.i+'" aria-label="Swap exercise">⇄</button></div>';
     });
-    if(!d.home && !d.bonus) html += '<div class="lpv-rest">40 sec rest between sets and before the next move</div>';
+    if(!d.home && !d.bonus) html += '<div class="lpv-restrow"><b>'+Math.max(1, (g.rounds || 1))+'x Rest</b> · 40 secs between sets and before the next move</div>';
     html += '</div>';
   });
   return html + '</div>';
@@ -6229,28 +7063,29 @@ function renderPlayReady(){
   $id("pmanual").onclick = function(){
     PL = null; plClearPlay();
     var saved = load(STEP_STORE, null);
-    if(saved && saved.key === d.key && Date.now() - (saved.at || saved.startedAt || 0) < 4*3600*1000){
+    if(saved && saved.key === d.key && Date.now() - (saved.at || saved.startedAt || 0) < 24*3600*1000){
       state.sets = saved.sets || {}; requestWake();
       return go("#day=" + d.key + "&step=" + (saved.step || 0));
     }
     state.sets = {}; requestWake(); go("#day=" + d.key + "&step=0");
   };
   bindToggles();
-  $id("pgo").onclick = function(){ plStart(d); };
-  $id("pgo2").onclick = function(){ plStart(d); };
+  $id("pgo").onclick = function(){ if(!howtoSeen()) lpHowToShow(function(){ plStart(d); }); else plStart(d); };
+  $id("pgo2").onclick = function(){ if(!howtoSeen()) lpHowToShow(function(){ plStart(d); }); else plStart(d); };
   lpStickyWatch();
 }
 function plStart(d){
   stepClear();
   primeAudio(); requestWake();
   if(!PL || PL.key !== d.key) PL = plNew(d);
-  PL.started = true; PL.paused = false; PL.startedAt = Date.now();
+  PL.started = true; PL.paused = false; PL.startedAt = Date.now(); PL.seen = PL.seen || {}; PL.seen[PL.i] = 1;
   plSetSeg(0, false, true);
   var s0 = PL.S[0];
   say("Let's go! " + d.title + ". " + (s0 && (s0.k === "warm" || s0.k === "cool") ? "Warm-up. " + moveName(s0) + ", " + secWords(s0.secs) + "." : ""));
   window.onscroll = null; app.classList.remove("lpcov-on");
   PL.demoKey = null; app.innerHTML = '<div id="pdemo"></div><div id="pbody"></div><div id="pjr" class="jr"></div>'; window.scrollTo(0,0);
   plSegRender(); plUpdate(true); plRun();
+  lpMaybeIntro();
 }
 function renderPlayer(){
   var d = ALLDAYS[state.day];
