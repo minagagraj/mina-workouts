@@ -1178,7 +1178,9 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .jr-fc b{display:block;font-size:16px}
 .jr-fc span{color:var(--lime);font-weight:700;font-size:14px}
 .jr-fx{width:50px;height:50px;border-radius:50%;border:0;background:var(--lime);color:#0b0b0b;font-size:22px;font-weight:900}
-.jr .jr-in{position:relative}
+/* v7.1.4: keep the sheet pinned (top+bottom) so it has a fixed height; position:relative let it grow with the list, so nothing could scroll on iPhone */
+.jr .jr-in{position:absolute;overflow:hidden}
+.jr .jr-list{min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .si-bottom{position:relative;margin-top:auto;padding:10px 20px 0 24px;justify-content:space-between !important;align-items:flex-end}
 .si-timer{font-family:var(--display);font-weight:800;font-size:80px;line-height:.85;color:#fff;letter-spacing:-1px}
 .si-list{padding-bottom:12px;min-height:0}
@@ -3183,7 +3185,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 10, 2026 11:10 PM ET";
+var BUILD = "Dec 11, 2026 8:21 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -5451,7 +5453,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "7.1 · v7.1.3 skipped-chip fix + arm circles demo · Ladder match: section intros, warm-up list, jump-to-move, … menu";
+var APPVER = "7.1 · v7.1.4 Journal scrolling fix · Ladder match: section intros, warm-up list, jump-to-move, … menu";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -7023,6 +7025,12 @@ function lpJournalRender(fromSeg){
     var lastSeg = m.segs[m.segs.length-1];
     (restAfter[lastSeg] || []).forEach(function(ri){ var rs = PL.S[ri]; h += '<div class="jr-restrow'+(ri === curIdx ? ' cur' : '')+'"><span class="jr-rx">Rest</span><span>'+rs.secs+' secs'+(rs.warmRest ? ' · then the first exercise' : '')+'</span></div>'; });
   });
+  /* v7.1.4: the treadmill walk is the last segment; list it so the Journal reaches it */
+  var trI = -1; PL.S.forEach(function(ts, ti){ if(ts.k === "treadmill" && trI < 0) trI = ti; });
+  if(trI >= 0){
+    var trNow = curIdx === trI, trDone = !!PL.done[trI];
+    h += '<div class="jr-bt jr-sec"><span>FINISH 🚶‍♀️</span></div><div class="jr-row jr-tread'+(trNow ? ' sel' : '')+'" data-jgo="'+trI+'"><div class="thumb ph"><div class="e">🚶‍♀️</div></div><div class="jr-m"><div class="jr-n">Treadmill walk</div><div class="jr-st-l"><span class="jr-st'+(trNow ? ' now' : (trDone ? ' ok' : ''))+'">'+(trNow ? 'Now' : (trDone ? '✓ Done' : 'Up next'))+'</span></div><div class="jr-cs">10 min · incline · your pace</div></div></div>';
+  }
   h += '<div style="height:90px"></div></div><div class="jr-foot"><span></span><div class="jr-fc"><b>'+comp.pct+'% Journal Completion</b><span>'+comp.reps+' reps</span></div><button class="jr-fx" id="jrX" aria-label="Close journal">✕</button></div></div><div class="jr-kp" id="jrKp" hidden></div>';
   j.innerHTML = h; j.classList.add("show");
   var lst = j.querySelector(".jr-list"); if(lst) lst.scrollTop = keepScroll;
