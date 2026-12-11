@@ -3185,7 +3185,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 11, 2026 8:21 AM ET";
+var BUILD = "Dec 11, 2026 8:24 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -6974,7 +6974,7 @@ function lpJournalCompletion(){
   lpMoves().forEach(function(m){ m.segs.forEach(function(si){ tot++; if(PL.done[si]){ dn++; var ri = lpRepInfo(PL.S[si]); if(ri && /^\d+$/.test(ri.n)) reps += +ri.n; } }); });
   return {pct: tot ? Math.round(dn / tot * 100) : 0, reps: reps};
 }
-function lpJournalOpen(){ if(!PL || !PL.started) return; PL.jrOpen = 1; PL.jrSel = null; lpJournalRender(); }
+function lpJournalOpen(){ if(!PL || !PL.started) return; window._jrOpenedAt = Date.now(); window._jrDownAfter = 0; PL.jrOpen = 1; PL.jrSel = null; lpJournalRender(); }
 function lpJournalClose(){ if(PL) PL.jrOpen = 0; var j = $id("pjr"); if(j){ j.classList.remove("show"); j.innerHTML = ""; } }
 function lpSetLiftN(ex, n){
   var m = load("mw_lifts", {}) || {}, l = Array.isArray(m[ex]) ? m[ex] : [], t = ymd();
@@ -7034,6 +7034,9 @@ function lpJournalRender(fromSeg){
   h += '<div style="height:90px"></div></div><div class="jr-foot"><span></span><div class="jr-fc"><b>'+comp.pct+'% Journal Completion</b><span>'+comp.reps+' reps</span></div><button class="jr-fx" id="jrX" aria-label="Close journal">✕</button></div></div><div class="jr-kp" id="jrKp" hidden></div>';
   j.innerHTML = h; j.classList.add("show");
   var lst = j.querySelector(".jr-list"); if(lst) lst.scrollTop = keepScroll;
+  /* v7.1.4: the tap that opens the Journal is followed by a click at the same spot; once the sheet is pinned to the screen that click landed on a move card and jumped away, closing the Journal again */
+  if(!j._jrGuard){ j._jrGuard = 1; j.addEventListener("pointerdown", function(){ window._jrDownAfter = 1; }, true); }
+  if(!j._jrClickGuard){ j._jrClickGuard = 1; j.addEventListener("click", function(e){ if(!window._jrDownAfter && Date.now() - (window._jrOpenedAt || 0) < 700){ e.stopPropagation(); e.preventDefault(); } }, true); }
   $id("jrX").onclick = lpJournalClose; if($id("jrOk")) $id("jrOk").onclick = lpJournalClose;
   var hd = $id("jrHdl"), st = null;
   [hd, j.querySelector(".jr-hd")].forEach(function(el){ if(!el) return;
