@@ -931,6 +931,14 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .lp-gsvg .tk{stroke:#4A4A4A;stroke-width:5.5}
 .lp-gsvg .tk.on{stroke:var(--lime)}
 .lp-dig{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-family:var(--display);font-weight:900;font-size:50px;line-height:1;letter-spacing:.01em;color:#fff;font-variant-numeric:tabular-nums}
+.thumb.ph .e{display:none}
+.thumb.ph{background:#1d1d1d url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><g fill='none' stroke='%23E6FF00' stroke-width='3' stroke-linecap='round'><path d='M12 18v12M36 18v12M7 21v6M41 21v6M12 24h24'/></g></svg>") center/55% no-repeat}
+.lp-sidewrap{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 232px);z-index:4;display:flex;justify-content:center;pointer-events:none}
+.lp-sidetag{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:.06em;text-transform:uppercase;color:#0b0b0b;background:var(--lime);padding:7px 22px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.lp-sidetag.kS{background:#fff;color:#0b0b0b}
+.lp-sidetag.kR{background:#7fd6ff;color:#06222e}
+.ncnt-each{font-size:12px;font-weight:700;color:var(--lime);text-transform:uppercase;letter-spacing:.04em}
+.jr-sides{background:rgba(255,255,255,.12);color:#fff}
 .lp-half{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:11px;color:var(--lime);font-weight:700}
 .lp-bar{position:relative;margin:0 8px calc(env(safe-area-inset-bottom) + 8px);background:rgba(30,29,31,.96);border-radius:22px;min-height:62px;display:flex;align-items:center;justify-content:space-between;padding:12px 20px 10px;gap:10px;touch-action:none;-webkit-user-select:none;user-select:none}
 .lp-bar .hdl{position:absolute;left:50%;top:6px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:#5A5A5A}
@@ -1106,8 +1114,8 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 @keyframes jpch{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2px)}}
 .lp-dig,.lr-t,.si-t,.lp-st b{font-family:var(--display) !important;font-weight:800 !important;font-stretch:condensed}
 .lp-dig{font-size:58px !important}
-.lr-t{font-size:150px !important;letter-spacing:-.01em}
-.lp-rest{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 130px);display:flex;flex-direction:column;align-items:center;pointer-events:none !important}
+.lr-t{font-size:112px !important;letter-spacing:-.01em}  /* v7.1.6: closer to Ladder's rest digits (≈40% of the width), still readable from a rack */
+.lp-rest{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 118px);display:flex;flex-direction:column;align-items:center;pointer-events:none !important}
 .lp-rest .lr-k{font-weight:900;font-size:28px;letter-spacing:.02em;margin-bottom:6px}
 /* paused ghost */
 .lp-pz2{background:rgba(0,0,0,.35) !important;display:block !important;z-index:6 !important}
@@ -1190,6 +1198,9 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .jr-row.sel{background:rgba(230,255,0,.10);box-shadow:inset 6px 0 0 var(--lime)}
 .lp-stage .lpclip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent;opacity:1}
 /* v7.1.5: tap-to-play fallback when iOS blocks or stalls the demo (Low Power Mode, autoplay off) */
+.lp-stage .lpnoclip{position:absolute;left:18px;right:18px;top:34%;z-index:2;color:#fff;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.lp-stage .lpnoclip b{display:block;font-size:26px;font-weight:800;margin-bottom:8px}
+.lp-stage .lpnoclip span{display:block;font-size:16px;line-height:1.35;opacity:.92}
 .lp-tapplay{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:6;display:none;align-items:center;gap:10px;padding:14px 22px;border-radius:99px;border:0;background:rgba(20,20,20,.86);color:#fff;font-size:17px;font-weight:800;letter-spacing:.2px;box-shadow:0 6px 24px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .lp-tapplay.on{display:flex}
 .lp-tapplay i{width:0;height:0;border-left:16px solid #E6FF00;border-top:10px solid transparent;border-bottom:10px solid transparent;font-style:normal}
@@ -3193,7 +3204,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 13, 2026 11:53 PM ET";
+var BUILD = "Dec 14, 2026 6:34 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -3260,8 +3271,13 @@ function demoImgs(ex, eager){
   var u = a.urls[0];
   return '<img class="xfi" src="'+u+'" alt="" '+(eager ? '' : 'loading="lazy" ')+'decoding="async" draggable="false" onerror="this.style.display=\'none\'">';
 }
+/* v7.1.6: thumbnails come from our own clip posters first; an emoji placeholder is the last resort */
+function aiPosterFor(k){ try{ var c = AI_DEMOS[k]; return (c && c.ok !== false && c.poster) ? c.poster : ""; }catch(e){ return ""; } }
+function treadThumb(){ var p = aiPosterFor('treadmill'); return p ? posterThumb('thumb', 'Treadmill walk', p) : '<div class="thumb ph"><div class="e">🚶‍♀️</div></div>'; }
+function posterThumb(cls, name, src){ return '<div class="'+cls+' xf" role="img" aria-label="'+esc(name)+'"><img class="xfi" src="'+src+'" alt="" loading="lazy" decoding="async"></div>'; }
 function picHtml(ex, cls){
   var e = EX[ex];
+  var ap = aiPosterFor(ex) || aiPosterFor(e.name); if(ap) return posterThumb(cls, e.name, ap);
   if(demoAsset(ex)) return '<div class="'+cls+' xf" role="img" aria-label="'+esc(e.name)+'"><span class="xe">'+e.icon+'</span>'+demoImgs(ex, false)+'</div>';
   return '<div class="'+cls+' ph"><div class="e">'+e.icon+'</div></div>';
 }
@@ -3355,7 +3371,7 @@ function rxText(p){
 function upNextHtml(d, steps, i){
   var n = steps[i + 1];
   if(!n) return '<div class="upnext"><div class="thumb ph"><div class="e">🏁</div></div><div class="um"><div class="uk">Up next</div><div class="un">Finish</div></div></div>';
-  if(n.type === "treadmill") return '<div class="upnext"><div class="thumb ph"><div class="e">🚶‍♀️</div></div><div class="um"><div class="uk">Up next</div><div class="un">Treadmill walk</div><div class="ud">10 min · your pace</div></div></div>';
+  if(n.type === "treadmill") return '<div class="upnext">'+treadThumb()+'<div class="um"><div class="uk">Up next</div><div class="un">Treadmill walk</div><div class="ud">10 min · your pace</div></div></div>';
   var ex = n.type === "warmup" ? n.w.ex : n.p.ex;
   return '<div class="upnext">' + (ex ? picHtml(ex, "thumb") : '<div class="thumb">🔥</div>') + '<div class="um"><div class="uk">Up next</div><div class="un">'+esc(n.type === "warmup" ? "Warm-up" : exName(n.p))+'</div><div class="ud">'+esc(n.type === "warmup" ? "" : rxText(n.p))+'</div></div></div>';
 }
@@ -3445,7 +3461,7 @@ function treadmillCardHtml(opts){
   opts = opts || {};
   var logged = todayWalkMins();
   return '<div class="section tread" id="treadBox"><div class="h"><b>Treadmill walk</b><span>10 min · your pace</span></div>' +
-    '<div class="row"><div class="thumb ph"><div class="e">🚶‍♀️</div></div><div style="flex:1;min-width:0"><div class="n">Treadmill walk</div>' +
+    '<div class="row">'+treadThumb()+'<div style="flex:1;min-width:0"><div class="n">Treadmill walk</div>' +
     '<div class="d">Your pace. A 10-minute incline walk is a great way to finish. It can count toward today’s walk goal.</div>' +
     (logged ? '<div class="d">'+logged+' min already logged today.</div>' : '') + '</div></div>' +
     '<div class="twalk">' +
@@ -3762,7 +3778,7 @@ function sessionCardHtml(wd, opts){
     }
     return '<button type="button" class="tmove'+(g.challenge ? " chal" : "")+'" data-peek="'+opts.peek+'|'+(opts._mi++)+'">'+picHtml(p.ex, "thumb")+'<div class="tm"><div class="tn">'+esc(g.k === "spin" ? "Spin bike" : exName(p))+'</div><div class="td">'+esc(label + " · " + what)+'</div></div><span class="tchev" aria-hidden="true">›</span></button>';
   }).join("");
-  if(!wd.home) list += '<div class="tmove"><div class="thumb ph"><div class="e">🚶‍♀️</div></div><div class="tm"><div class="tn">Treadmill walk</div><div class="td">10 min incline · your pace · counts toward today’s walk</div></div></div>';
+  if(!wd.home) list += '<div class="tmove">'+treadThumb()+'<div class="tm"><div class="tn">Treadmill walk</div><div class="td">10 min incline · your pace · counts toward today’s walk</div></div></div>';
   var poster = firstSessionPoster(lifts);
   var tag = wd.bonus ? 'Bonus · Sat '+md(dayDate("sat", viewMonday()))+' or Sun '+md(dayDate("sun", viewMonday())) : verLabel(wd.ver) + ' · ' + dayDateLabel(wd.gymBase || wd.base, viewMonday());
   return '<div class="tcard'+(wd.home ? ' home' : '')+(done ? ' done' : '')+'" id="'+opts.id+'">' +
@@ -4133,7 +4149,7 @@ function startRest(secs, label, endAt, opts){
   if(snx){
     var nxStep = opts && opts.next;
     if(nxStep){
-      var thumb = nxStep.type === "treadmill" ? '<div class="thumb ph"><div class="e">🚶‍♀️</div></div>' : (nxStep.p && nxStep.p.ex ? picHtml(nxStep.p.ex, "thumb") : '');
+      var thumb = nxStep.type === "treadmill" ? ''+treadThumb()+'' : (nxStep.p && nxStep.p.ex ? picHtml(nxStep.p.ex, "thumb") : '');
       snx.innerHTML = thumb + '<div class="nxn">Next: '+esc(stepMoveName(nxStep))+'</div>'; snx.hidden = false;
     } else { snx.innerHTML = ""; snx.hidden = true; }
   }
@@ -4154,10 +4170,22 @@ document.getElementById("plus15").onclick = function(){ if(rest){ rest.end += 15
 var actx = null;
 var STEP_STORE = "mw_step";
 function appVisible(){ return document.visibilityState !== "hidden"; }
+/* v7.1.6 sound: cues are ON unless she turns them off. "ambient" mixes with her music and never pauses/ducks it, but iOS mutes ambient audio when the
+   silent switch is on. The optional "play in silent mode" setting uses the "playback" session (ignores the switch; may pause her music while a cue plays). */
+function loudOn(){ return !!load("mw_loud", 0); }
+var _silentAudio = null;
 function setAmbientAudio(){
-  try{ if(navigator.audioSession) navigator.audioSession.type = "ambient"; }catch(e){}
+  try{ if(navigator.audioSession) navigator.audioSession.type = loudOn() ? "playback" : "ambient"; }catch(e){}
+  /* older iOS without audioSession: a silent looping <audio> element flips the page to the playback category */
+  try{
+    if(loudOn() && !navigator.audioSession && soundOn() && appVisible()){
+      if(!_silentAudio){ _silentAudio = new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA="); _silentAudio.loop = true; _silentAudio.setAttribute("playsinline", ""); }
+      var pp = _silentAudio.play(); if(pp && pp.catch) pp.catch(function(){});
+    } else if(_silentAudio && !_silentAudio.paused){ _silentAudio.pause(); }
+  }catch(e){}
 }
-function soundOn(){ return !!load("mw_sound", 0); }
+function setLoud(on){ save("mw_loud", on ? 1 : 0); setAmbientAudio(); if(on) primeAudio(); }
+function soundOn(){ return !!load("mw_sound", 1); }
 function setSound(on){
   save("mw_sound", on ? 1 : 0);
   if(!on) hushAudio(true);
@@ -4166,16 +4194,19 @@ function unlockAudio(){
   setAmbientAudio();
   if(!soundOn() || !appVisible()) return;
   try{
+    /* a closed context can never run again; a suspended/"interrupted" one (call, Siri, lock screen) needs resume() from a fresh start */
+    if(actx && actx.state === "closed") actx = null;
     if(!actx){ var C = window.AudioContext || window.webkitAudioContext; if(C) actx = new C(); }
-    if(actx && actx.state === "suspended") actx.resume();
-  }catch(e){}
+    if(actx && actx.state !== "running"){
+      var rp = actx.resume(); if(rp && rp.catch) rp.catch(function(){ try{ actx.close(); }catch(e){} actx = null; });
+    }
+  }catch(e){ actx = null; }
 }
-function suspendAudioSoon(){
-  clearTimeout(suspendAudioSoon._t);
-  suspendAudioSoon._t = setTimeout(function(){
-    try{ if(actx && actx.state === "running") actx.suspend(); }catch(e){}
-  }, 900);
-}
+/* v7.1.6: the context stays running while the app is visible (suspending after each beep made the next cue late/silent on iPhone); it is
+   suspended only when the app goes to the background (pauseBackgroundMedia) and resumed on return. */
+function suspendAudioSoon(){}
+var _gestureUnlock = function(){ if(soundOn()){ unlockAudio(); try{ if(actx && actx.state === "running" && !actx._primed){ actx._primed = 1; var b = actx.createBuffer(1, 1, 22050), bs = actx.createBufferSource(); bs.buffer = b; bs.connect(actx.destination); bs.start(0); } }catch(e){} } };
+["touchend", "click", "pointerup"].forEach(function(ev){ document.addEventListener(ev, _gestureUnlock, {passive:true, capture:true}); });
 function pauseBackgroundMedia(){
   try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
   try{ if(actx && actx.state === "running") actx.suspend(); }catch(e){}
@@ -4294,7 +4325,7 @@ function onAppHidden(){
   closeIgSheet();
 }
 function onAppVisible(){
-  setAmbientAudio();
+  setAmbientAudio(); unlockAudio();
   if(inWorkoutView()) requestWake();
   if(PL && PL.started) plOnForeground(true);
   else catchUpManualTimers();
@@ -4846,8 +4877,8 @@ function openSwap(dk, biOrRef, ii, rerender){
   var optHtml = function(k, isCur, isWu){
     var name = isWu || (k && k.indexOf("wu:") === 0) ? warmName(k) : (EX[k] || {}).name;
     var cue = isWu || (k && k.indexOf("wu:") === 0) ? ((WU[(k||"").slice(3)] || {}).cue || "") : ((EX[k] || {}).cue || "");
-    var pic = (k && k.indexOf("wu:") === 0) ? '<div class="thumb ph"><div class="e">'+((WU[k.slice(3)]||{}).icon||"🔥")+'</div></div>' : picHtml(k, "thumb");
-    var vid = igDemoForEx(k) ? '<button type="button" class="sv igchip" data-igex="'+k+'">▶ Instagram</button>' : "";
+    var pic = (k && k.indexOf("wu:") === 0) ? (aiPosterFor(k) ? posterThumb("thumb", (WU[k.slice(3)]||{}).name || "Warm-up", aiPosterFor(k)) : '<div class="thumb ph"><div class="e">'+((WU[k.slice(3)]||{}).icon||"🔥")+'</div></div>') : picHtml(k, "thumb");
+    var vid = "";   /* v7.1.6: demos are our own muted clips; no outside-video chips */
     return '<div class="swopt'+(isCur ? ' cur' : '')+'"'+(isCur ? '' : ' role="button" tabindex="0" data-pick="'+k+'"')+'>' + pic +
       '<div class="sm"><div class="sn">'+esc(name||k)+(isCur ? '<span class="tag">NOW</span>' : '')+((k === orig && !isCur) ? '<span class="tag" style="background:var(--accent)">ORIGINAL</span>' : '')+'</div><div class="sc">'+esc(cue)+'</div>' + vid + '</div></div>';
   };
@@ -5461,7 +5492,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "7.1 · v7.1.5 iPhone playback + smoothness · Ladder match: section intros, warm-up list, jump-to-move, … menu";
+var APPVER = "7.1 · v7.1.6 demo clips for every move (no Instagram), real thumbnails, Left / Switch / Right per-side timers, sound cues on by default + silent-mode option, Ladder-style rest timer";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -5527,6 +5558,38 @@ function gymSetSecs(dk, secs){ return (secs > GYM_SET_SECS_TO && gymSetDay(dk)) 
 // before the next move (and before the treadmill walk).
 var GYM_REST_SECS = 40;
 function gymRestSecs(dk, secs){ return gymSetDay(dk) ? GYM_REST_SECS : secs; }
+/* v7.1.6: one-side-at-a-time moves are split into LEFT / SWITCH / RIGHT phases inside ONE work segment (so progress, skip, swap, resume all keep working).
+   Moves that alternate sides every rep stay a single timer (UNI_ALT). Each side is <= 40 s; the switch beat is 4 s; no 3-2-1 countdown. */
+var UNI_ALT = {lunge:1, deadbug:1, bicycle:1, russianTwist:1, plateRussianTwist:1, toeTap:1, birdDog:1};
+var UNI_WORD = {sarow:"arm", saCableRow:"arm", saPulldown:"arm", cableLateral:"arm", suitcaseCarry:"hand", sidePlank:"side", sideBend45:"side", pallof:"side", clamshell:"side"};
+var WU_UNI_WORD = {fig4:"side", ham:"leg", chest:"arm"};
+var UNI_EXTRA = {suitcaseCarry:1};
+var SWITCH_SECS = 4;
+function uniWordFor(s){ return s.wu ? (WU_UNI_WORD[s.wu] || "side") : (UNI_WORD[s.ex] || "leg"); }
+function isUniSeg(s){
+  if(!s || s.burnExtra || s.drop || s.amrap || s.burn || s.chal || s.sprint || s.easy) return false;
+  if(s.k === "work") return !!(s.ex && !UNI_ALT[s.ex] && ((EX[s.ex] && EX[s.ex].uni) || UNI_EXTRA[s.ex]) && (s.p && (s.p.each || UNI_EXTRA[s.ex])));
+  if(s.k === "warm" || s.k === "cool") return !!(s.half && s.wu && s.secs >= 20);
+  return false;
+}
+function uniApply(s){
+  var w = uniWordFor(s), side;
+  if(s.k === "work"){
+    var p = s.p || {};
+    if(p.hold) side = Math.min(40, p.hold);
+    else if(UNI_EXTRA[s.ex]) side = 30;
+    else { var sr = setReps(p, s.round), rr = parseInt(String(sr == null ? p.reps : sr).replace(/^[^\d]*/, ""), 10) || 10; side = Math.max(20, Math.min(40, r5(rr * 3.5))); }
+  } else side = Math.max(10, Math.min(40, Math.floor((s.secs - SWITCH_SECS) / 2)));
+  s.uniWord = w;
+  s.ph = [{n:"Left " + w, k:"L", secs:side}, {n:"Switch", k:"S", secs:SWITCH_SECS}, {n:"Right " + w, k:"R", secs:side}];
+  s.secs = side * 2 + SWITCH_SECS; s.half = false;
+}
+function lpPhaseAt(s, left){
+  if(!s || !s.ph) return null;
+  var el = Math.max(0, s.secs - left), acc = 0, k, p;
+  for(k = 0; k < s.ph.length; k++){ p = s.ph[k]; if(el < acc + p.secs || k === s.ph.length - 1) return {i:k, p:p, left:Math.max(0, acc + p.secs - el), total:p.secs}; acc += p.secs; }
+  return null;
+}
 function setSecs(p, round){
   if(p.hold) return p.hold * (p.each ? 2 : 1);
   var s = Math.max(45, Math.min((p.reps || 0) >= 12 ? 70 : 60, r5((setReps(p, round) || p.reps || 8) * 4 + 10)));
@@ -5783,6 +5846,7 @@ function buildTimeline(d){
     }
     S = out2;
   }
+  S.forEach(function(sg){ if(isUniSeg(sg)) uniApply(sg); });
   // every rest/transition points at the move that comes next (Ladder shows it during the break)
   for(var i = S.length - 1, nx = null; i >= 0; i--){ S[i].nx = nx; if(S[i].k === "work" || S[i].k === "warm" || S[i].k === "cool" || S[i].k === "treadmill") nx = i; }
   return S;
@@ -5816,7 +5880,8 @@ function tone(freq, dur, vol, delay){
   unlockAudio();
   if(!actx) return;
   try{
-    if(actx.state === "suspended") actx.resume();
+    if(actx.state === "closed"){ actx = null; unlockAudio(); if(!actx) return; }
+    if(actx.state !== "running"){ var rp2 = actx.resume(); if(rp2 && rp2.catch) rp2.catch(function(){}); }
     var o = actx.createOscillator(), g = actx.createGain(), s = actx.currentTime + (delay || 0);
     o.type = "sine"; o.frequency.value = freq; o.connect(g); g.connect(actx.destination);
     g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(vol || 0.35, s + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
@@ -5944,10 +6009,12 @@ function plCatchUp(quiet){
 }
 /* v7.0: renderPlayer moved to the v7 block */
 function togglesHtml(){
-  return '<div class="ptoggles"><button class="ptog'+(soundOn() ? '' : ' off')+'" id="tgSound">'+(soundOn() ? '🔔 Sound cues on' : '🔇 Sound cues off')+'</button></div>' +
-    (soundOn() ? '<p class="sub small" style="text-align:center;margin:0 0 8px">Short beeps play alongside your music. Nothing plays while you\'re in another app.</p>' : '');
+  return '<div class="ptoggles"><button class="ptog'+(soundOn() ? '' : ' off')+'" id="tgSound">'+(soundOn() ? '🔔 Sound cues on' : '🔇 Sound cues off')+'</button><button class="ptog'+(loudOn() ? '' : ' off')+'" id="tgLoud">'+(loudOn() ? '📢 Plays in silent mode' : '🔕 Follows silent switch')+'</button></div>' +
+    (soundOn() ? '<p class="sub small" style="text-align:center;margin:0 0 8px">'+(loudOn() ? 'Cues play even with your iPhone on silent (may pause your music for a moment).' : 'Cues mix with your music. If your iPhone is on silent, flip it off or tap the second button.')+'</p>' : '');
 }
 function bindToggles(){
+  var bl = document.getElementById("tgLoud");
+  if(bl) bl.onclick = function(){ setLoud(!loudOn()); bl.className = "ptog" + (loudOn() ? "" : " off"); bl.textContent = loudOn() ? "📢 Plays in silent mode" : "🔕 Follows silent switch"; if(soundOn()) beepTick(); };
   var b = document.getElementById("tgSound");
   if(b) b.onclick = function(){
     setSound(!soundOn());
@@ -5990,7 +6057,7 @@ function plSetSeg(i, carry, quiet){
   var s = PL.S[i], now = Date.now();
   var prevGi = PL.S[PL.i] ? PL.S[PL.i].gi : null;
   PL.i = i; PL.seen = PL.seen || {}; PL.seen[i] = 1;
-  if(PL.intro && PL.S[i] && PL.S[i].gi !== prevGi){ clearTimeout(PL._introT); PL.intro = 0; PL.introHeld = 0; } PL.segTotal = s.secs; PL.extra = 0; PL.halfDone = false; PL.lastWhole = null;
+  if(PL.intro && PL.S[i] && PL.S[i].gi !== prevGi){ clearTimeout(PL._introT); PL.intro = 0; PL.introHeld = 0; } PL.segTotal = s.secs; PL.extra = 0; PL.halfDone = false; PL.lastWhole = null; PL.lastPh = null;
   if(carry && PL.endAt) PL.endAt = PL.endAt + s.secs * 1000;
   else PL.endAt = now + s.secs * 1000;
   PL.left = Math.max(0, (PL.endAt - now) / 1000);
@@ -6009,12 +6076,14 @@ function plCue(s){
     if(s.easy){ say("Easy spin. Catch your breath."); return; }
     if(s.chal){ var tgt = challengeTarget(s.p); say("Challenge set! " + (s.g.burnSecs || 45) + " seconds. Beat " + tgt + " clean reps. Go!"); return; }
     if(s.g && s.g.k === "finisher" && s.round === s.rounds){ say("Finisher! Clock is running. Leave it all here. Go!"); return; }
-    say(PL.S[PL.i-1] && (PL.S[PL.i-1].k === "trans" || PL.S[PL.i-1].k === "rest" || PL.S[PL.i-1].k === "ready") ? "Go!" : moveName(s) + ". Let's go!"); return;
+    var afterRest = PL.S[PL.i-1] && (PL.S[PL.i-1].k === "trans" || PL.S[PL.i-1].k === "rest" || PL.S[PL.i-1].k === "ready");
+    if(s.ph){ say(afterRest ? "Go! " + s.ph[0].n + "." : moveName(s) + ". " + s.ph[0].n + " first. Let's go!"); return; }
+    say(afterRest ? "Go!" : moveName(s) + ". Let's go!"); return;
   }
   if(s.k === "treadmill"){ say("Nice work. Treadmill walk whenever you're ready — your pace, ten to twenty minutes."); return; }
   if(s.k === "warm" || s.k === "cool"){
     var first = s.round === 1 && (!PL.S[PL.i-1] || PL.S[PL.i-1].k !== s.k);
-    say((first && s.k === "warm" ? "Warm-up. " : "") + moveName(s) + ", " + secWords(s.secs) + (s.half ? ". Switch sides halfway." : "."));
+    say((first && s.k === "warm" ? "Warm-up. " : "") + moveName(s) + ", " + secWords(s.secs) + (s.ph ? ". " + s.ph[0].n + " first, then switch." : s.half ? ". Switch sides halfway." : "."));
     return;
   }
   if(!nx) return;
@@ -6040,6 +6109,14 @@ function plTick(){
   if(whole !== PL.lastWhole){
     PL.lastWhole = whole;
     if(whole === 10 && PL.segTotal >= 20 && s && (s.k === "work" || s.k === "warm" || s.k === "rest" || s.k === "cool" || s.k === "trans")) lpTenCue(s);
+    if(s && s.ph){
+      var phn = lpPhaseAt(s, left), pi = phn ? phn.i : 0;
+      if(PL.lastPh != null && pi !== PL.lastPh){
+        if(pi === 1){ tone(660, 0.16, 0.4); tone(990, 0.2, 0.4, 0.18); say("Switch. " + s.ph[2].n + " next."); }
+        else if(pi === 2){ tone(880, 0.14, 0.4); tone(1320, 0.2, 0.4, 0.16); say(s.ph[2].n + ". Go."); }
+      }
+      PL.lastPh = pi;
+    }
     if(s.half && !PL.halfDone && left <= PL.segTotal / 2 && left > 3){ PL.halfDone = true; tone(660, 0.18, 0.35); tone(990, 0.22, 0.35, 0.2); say("Switch sides."); }
   }
   if(left <= 0){
@@ -6251,6 +6328,8 @@ function lpSetWord(x){ return !x ? "" : x.k === "treadmill" ? "Treadmill walk" :
 function lpIgSrc(ex){ var d = igDemoForEx(ex), s = d ? igShort(d.url) : ""; return s ? "https://www.instagram.com/p/" + s + "/embed/" : ""; }
 function lpThumb(x){
   if(x && x.ex && EX[x.ex]) return picHtml(x.ex, "thumb");
+  var apw = x && x.wu ? aiPosterFor("wu:" + x.wu) : (x && (x.k === "treadmill" || x.ex === "treadmill") ? aiPosterFor("treadmill") : "");
+  if(apw) return posterThumb("thumb", moveName(x), apw);
   if(x && x.wu && WU[x.wu] && WU[x.wu].img) return '<div class="thumb xf" role="img" aria-label="'+esc(WU[x.wu].name)+'"><img class="xfi" src="'+WU[x.wu].img+'" alt="" loading="lazy" decoding="async"></div>';
   return '<div class="thumb ph"><div class="e">'+(x && x.k === "treadmill" ? "🚶‍♀️" : ((WU[x && x.wu] || {}).icon || "🔥"))+'</div></div>';
 }
@@ -6258,13 +6337,14 @@ function lpThumb(x){
 // ---- full-bleed demo stage ----
 function lpStageHtml(x){
   var ex = x && x.ex && EX[x.ex] ? x.ex : null;
-  var a = ex ? demoAsset(ex) : null, clip = clipForSeg(x), ig = clip ? "" : igEmbedForSeg(x); /* v7.01: warm-up WU moves too; v7.1: licensed clip beats IG embed */
+  var a = ex ? demoAsset(ex) : null, clip = clipForSeg(x), ig = ""; /* v7.1.6: no Instagram / outside embed in the player, ever; a move without a clip shows its still + cue */
   var icon = ex ? EX[ex].icon : (x && x.k === "treadmill" ? "🚶‍♀️" : ((WU[x && x.wu] || {}).icon || "🔥"));
   var h = '<div class="lpm'+(ig ? ' ighas' : '')+(clip ? ' hasclip' : '')+'" id="demo" data-clip="'+esc(clip ? clip.src : '')+'"'+(clip ? ' data-clipposter="'+esc(clip.poster || '')+'" data-clipname="'+esc(moveName(x))+'"' : '')+'>';
   if(clip && clip.poster) h += '<img class="lpimg lpposter" src="'+esc(clip.poster)+'" alt="" decoding="sync" draggable="false">';
   else h += a ? '<img class="lpimg" src="'+a.urls[0]+'" alt="" decoding="async" draggable="false" onerror="this.style.display=\'none\'">' : '<div class="lpph">'+icon+'</div>';
   /* v7.1.2: no <video> in the HTML; the persistent clip elements (lpAttachClip) are moved into the layer instead */
   if(ig) h += '<iframe id="ighero" class="lpig" title="'+esc(moveName(x))+' demo" data-ig="'+ig+'" scrolling="no" allow="encrypted-media; fullscreen; autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  if(!clip){ var qc = ""; try{ qc = lpCue(x) || ""; }catch(e){} if(!qc && ex) qc = EX[ex].cue || ""; h += '<div class="lpnoclip"><b>'+esc(moveName(x))+'</b>'+(qc ? '<span>'+esc(qc)+'</span>' : '')+'</div>'; }
   return h + '</div><div class="lpshade"></div><div class="lpdim"></div>';
 }
 // Instagram's embed = 54 px header + a 4:5 media box (+ footer). Scale it so the media box covers the whole screen and the header/footer sit off-screen.
@@ -6622,7 +6702,8 @@ function lpMenuOpen(){
     '<button class="m3" data-m="swap"'+(ref ? '' : ' disabled style="opacity:.4"')+'><i>⇄</i>Swap move</button>' +
     '<button class="m3" data-m="sound"><i>'+(soundOn() ? '🔊' : '🔇')+'</i>Sound cues '+(soundOn() ? 'on' : 'off')+'</button>' +
     '<button class="m3" data-m="guide"><i>ⓘ</i>Gesture guide</button></div>' +
-    (igEmbedForSeg(x) && !clipForSeg(x) ? '<button class="mi" data-m="demo"><i>▶</i>Play demo video</button>' : '') +
+
+    '<button class="mi" data-m="loud"><i>'+(loudOn() ? '📢' : '🔕')+'</i>Cues in silent mode: '+(loudOn() ? 'on' : 'off')+'</button>' +
     '<button class="mi" data-m="journal"><i>▤</i>Journal · workout list</button>' +
     '<button class="mi" data-m="complete"><i>✔</i>Complete Workout</button>' +
     '<button class="mi red" data-m="exit"><i>⊗</i>Exit Workout Early</button>';
@@ -6630,7 +6711,8 @@ function lpMenuOpen(){
   m.querySelectorAll("[data-m]").forEach(function(b){ b.onclick = function(e){
     e.stopPropagation(); var a = b.dataset.m; lpMenuClose();
     if(a === "swap"){ if(ref) openSwap(PL.key, ref); }
-    else if(a === "sound"){ setSound(!soundOn()); }
+    else if(a === "sound"){ setSound(!soundOn()); if(soundOn()){ primeAudio(); beepTick(); } }
+    else if(a === "loud"){ setLoud(!loudOn()); toast(loudOn() ? "📢 Cues play in silent mode" : "🔕 Cues follow the silent switch · music keeps playing"); if(soundOn()) beepTick(); }
     else if(a === "guide"){ lpHowToShow(null); }
     else if(a === "demo"){ lpShowDemo(); }
     else if(a === "journal"){ lpJournalOpen(); }
@@ -6674,7 +6756,7 @@ function lpHowToShow(done){
 function clipForSeg(x){ return aiClipForSeg(x); }
 // v7.1: AI-generated demo clips (approved), built in from ai_demos/ai_demos.json by build.py: {key:{src,poster,ok,note}}.
 // Keys: exercise id (e.g. "hipThrustMachine"), "wu:<warm-up id>" or the move's display name. Only entries with ok !== false are used.
-var AI_DEMOS = {"wu:scap": {"src": "ai_demos/wu-scap.mp4", "poster": "ai_demos/wu-scap.jpg"}, "wu:arms": {"src": "ai_demos/wu-arms.mp4", "poster": "ai_demos/wu-arms.jpg"}, "inclinePushup": {"src": "ai_demos/inclinePushup.mp4", "poster": "ai_demos/inclinePushup.jpg"}, "machineShoulder": {"src": "ai_demos/machineShoulder.mp4", "poster": "ai_demos/machineShoulder.jpg"}, "machineRow": {"src": "ai_demos/machineRow.mp4", "poster": "ai_demos/machineRow.jpg"}, "smithUprightRow": {"src": "ai_demos/smithUprightRow.mp4", "poster": "ai_demos/smithUprightRow.jpg"}, "tricepMachine": {"src": "ai_demos/tricepMachine.mp4", "poster": "ai_demos/tricepMachine.jpg"}, "declineCrunch": {"src": "ai_demos/declineCrunch.mp4", "poster": "ai_demos/declineCrunch.jpg"}, "birdDog": {"src": "ai_demos/birdDog.mp4", "poster": "ai_demos/birdDog.jpg"}, "treadmill": {"src": "ai_demos/treadmill.mp4", "poster": "ai_demos/treadmill.jpg"}, "bridge": {"src": "ai_demos/bridge.mp4", "poster": "ai_demos/bridge.jpg"}, "wu:squat": {"src": "ai_demos/wu-squat.mp4", "poster": "ai_demos/wu-squat.jpg"}, "legPress": {"src": "ai_demos/legPress.mp4", "poster": "ai_demos/legPress.jpg"}, "deadliftMachine": {"src": "ai_demos/deadliftMachine.mp4", "poster": "ai_demos/deadliftMachine.jpg"}, "inclineMachine": {"src": "ai_demos/inclineMachine.mp4", "poster": "ai_demos/inclineMachine.jpg"}, "pullup": {"src": "ai_demos/pullup.mp4", "poster": "ai_demos/pullup.jpg"}, "legCurl": {"src": "ai_demos/legCurl.mp4", "poster": "ai_demos/legCurl.jpg"}, "curtsyLunge": {"src": "ai_demos/curtsyLunge.mp4", "poster": "ai_demos/curtsyLunge.jpg"}, "wu:hinge": {"src": "ai_demos/wu-hinge.mp4", "poster": "ai_demos/wu-hinge.jpg"}, "smithSplitSquat": {"src": "ai_demos/smithSplitSquat.mp4", "poster": "ai_demos/smithSplitSquat.jpg"}, "dbRdl": {"src": "ai_demos/dbRdl.mp4", "poster": "ai_demos/dbRdl.jpg"}, "backExt": {"src": "ai_demos/backExt.mp4", "poster": "ai_demos/backExt.jpg"}, "abduction": {"src": "ai_demos/abduction.mp4", "poster": "ai_demos/abduction.jpg"}, "pulldown": {"src": "ai_demos/pulldown.mp4", "poster": "ai_demos/pulldown.jpg"}, "machineChest": {"src": "ai_demos/machineChest.mp4", "poster": "ai_demos/machineChest.jpg"}, "highRow": {"src": "ai_demos/highRow.mp4", "poster": "ai_demos/highRow.jpg"}, "machineLateral": {"src": "ai_demos/machineLateral.mp4", "poster": "ai_demos/machineLateral.jpg"}, "preacherCurl": {"src": "ai_demos/preacherCurl.mp4", "poster": "ai_demos/preacherCurl.jpg"}, "dipMachine": {"src": "ai_demos/dipMachine.mp4", "poster": "ai_demos/dipMachine.jpg"}, "smithHipThrust": {"src": "ai_demos/smithHipThrust.mp4", "poster": "ai_demos/smithHipThrust.jpg"}, "beltSquat": {"src": "ai_demos/beltSquat.mp4", "poster": "ai_demos/beltSquat.jpg"}, "smithRdl": {"src": "ai_demos/smithRdl.mp4", "poster": "ai_demos/smithRdl.jpg"}, "hipExtMachine": {"src": "ai_demos/hipExtMachine.mp4", "poster": "ai_demos/hipExtMachine.jpg"}, "reverseLunge": {"src": "ai_demos/reverseLunge.mp4", "poster": "ai_demos/reverseLunge.jpg"}, "smithSumo": {"src": "ai_demos/smithSumo.mp4", "poster": "ai_demos/smithSumo.jpg"}, "lyingLegCurl": {"src": "ai_demos/lyingLegCurl.mp4", "poster": "ai_demos/lyingLegCurl.jpg"}, "hammerCurl": {"src": "ai_demos/hammerCurl.mp4", "poster": "ai_demos/hammerCurl.jpg"}, "machineSumo": {"src": "ai_demos/machineSumo.mp4", "poster": "ai_demos/machineSumo.jpg"}, "plank": {"src": "ai_demos/plank.mp4", "poster": "ai_demos/plank.jpg"}, "adductor": {"src": "ai_demos/adductor.mp4", "poster": "ai_demos/adductor.jpg"}, "hackSquat": {"src": "ai_demos/hackSquat.mp4", "poster": "ai_demos/hackSquat.jpg"}, "plateRussianTwist": {"src": "ai_demos/plateRussianTwist.mp4", "poster": "ai_demos/plateRussianTwist.jpg"}, "wu:chest": {"src": "ai_demos/wu-chest.mp4", "poster": "ai_demos/wu-chest.jpg"}, "wu:march": {"src": "ai_demos/wu-march.mp4", "poster": "ai_demos/wu-march.jpg"}, "pushup": {"src": "ai_demos/pushup.mp4", "poster": "ai_demos/pushup.jpg"}, "declinePushup": {"src": "ai_demos/declinePushup.mp4", "poster": "ai_demos/declinePushup.jpg"}, "dbShoulderPress": {"src": "ai_demos/dbShoulderPress.mp4", "poster": "ai_demos/dbShoulderPress.jpg"}, "chestRow": {"src": "ai_demos/chestRow.mp4", "poster": "ai_demos/chestRow.jpg"}, "sarow": {"src": "ai_demos/sarow.mp4", "poster": "ai_demos/sarow.jpg"}, "lateral": {"src": "ai_demos/lateral.mp4", "poster": "ai_demos/lateral.jpg"}, "dbOverheadExt": {"src": "ai_demos/dbOverheadExt.mp4", "poster": "ai_demos/dbOverheadExt.jpg"}, "benchDip": {"src": "ai_demos/benchDip.mp4", "poster": "ai_demos/benchDip.jpg"}, "sideBend45": {"src": "ai_demos/sideBend45.mp4", "poster": "ai_demos/sideBend45.jpg"}, "crunch": {"src": "ai_demos/crunch.mp4", "poster": "ai_demos/crunch.jpg"}, "hollowHold": {"src": "ai_demos/hollowHold.mp4", "poster": "ai_demos/hollowHold.jpg"}, "deadbug": {"src": "ai_demos/deadbug.mp4", "poster": "ai_demos/deadbug.jpg"}, "toeTap": {"src": "ai_demos/toeTap.mp4", "poster": "ai_demos/toeTap.jpg"}, "bicycle": {"src": "ai_demos/bicycle.mp4", "poster": "ai_demos/bicycle.jpg"}, "slGluteBridge": {"src": "ai_demos/slGluteBridge.mp4", "poster": "ai_demos/slGluteBridge.jpg"}, "donkeyKick": {"src": "ai_demos/donkeyKick.mp4", "poster": "ai_demos/donkeyKick.jpg"}, "wu:cat": {"src": "ai_demos/wu-cat.mp4", "poster": "ai_demos/wu-cat.jpg"}, "goblet": {"src": "ai_demos/goblet.mp4", "poster": "ai_demos/goblet.jpg"}, "sumoSquat": {"src": "ai_demos/sumoSquat.mp4", "poster": "ai_demos/sumoSquat.jpg"}, "smithDeadlift": {"src": "ai_demos/smithDeadlift.mp4", "poster": "ai_demos/smithDeadlift.jpg"}, "deadlift": {"src": "ai_demos/deadlift.mp4", "poster": "ai_demos/deadlift.jpg"}, "incline": {"src": "ai_demos/incline.mp4", "poster": "ai_demos/incline.jpg"}, "dbBench": {"src": "ai_demos/dbBench.mp4", "poster": "ai_demos/dbBench.jpg"}, "slRdl": {"src": "ai_demos/slRdl.mp4", "poster": "ai_demos/slRdl.jpg"}, "splitSquat": {"src": "ai_demos/splitSquat.mp4", "poster": "ai_demos/splitSquat.jpg"}, "bss": {"src": "ai_demos/bss.mp4", "poster": "ai_demos/bss.jpg"}, "hipThrust": {"src": "ai_demos/hipThrust.mp4", "poster": "ai_demos/hipThrust.jpg"}, "splitSquatMachine": {"src": "ai_demos/splitSquatMachine.mp4", "poster": "ai_demos/splitSquatMachine.jpg"}, "rdl": {"src": "ai_demos/rdl.mp4", "poster": "ai_demos/rdl.jpg"}, "kickMachine": {"src": "ai_demos/kickMachine.mp4", "poster": "ai_demos/kickMachine.jpg"}, "bench": {"src": "ai_demos/bench.mp4", "poster": "ai_demos/bench.jpg"}, "dbCurl": {"src": "ai_demos/dbCurl.mp4", "poster": "ai_demos/dbCurl.jpg"}, "dbHipThrust": {"src": "ai_demos/dbHipThrust.mp4", "poster": "ai_demos/dbHipThrust.jpg"}, "lunge": {"src": "ai_demos/lunge.mp4", "poster": "ai_demos/lunge.jpg"}, "stepUp": {"src": "ai_demos/stepUp.mp4", "poster": "ai_demos/stepUp.jpg"}, "deficitSumo": {"src": "ai_demos/deficitSumo.mp4", "poster": "ai_demos/deficitSumo.jpg"}, "bearHold": {"src": "ai_demos/bearHold.mp4", "poster": "ai_demos/bearHold.jpg"}, "sidePlank": {"src": "ai_demos/sidePlank.mp4", "poster": "ai_demos/sidePlank.jpg"}};
+var AI_DEMOS = {"wu:scap": {"src": "ai_demos/wu-scap.mp4", "poster": "ai_demos/wu-scap.jpg"}, "wu:arms": {"src": "ai_demos/wu-arms.mp4", "poster": "ai_demos/wu-arms.jpg"}, "inclinePushup": {"src": "ai_demos/inclinePushup.mp4", "poster": "ai_demos/inclinePushup.jpg"}, "machineShoulder": {"src": "ai_demos/machineShoulder.mp4", "poster": "ai_demos/machineShoulder.jpg"}, "machineRow": {"src": "ai_demos/machineRow.mp4", "poster": "ai_demos/machineRow.jpg"}, "smithUprightRow": {"src": "ai_demos/smithUprightRow.mp4", "poster": "ai_demos/smithUprightRow.jpg"}, "tricepMachine": {"src": "ai_demos/tricepMachine.mp4", "poster": "ai_demos/tricepMachine.jpg"}, "declineCrunch": {"src": "ai_demos/declineCrunch.mp4", "poster": "ai_demos/declineCrunch.jpg"}, "birdDog": {"src": "ai_demos/birdDog.mp4", "poster": "ai_demos/birdDog.jpg"}, "treadmill": {"src": "ai_demos/treadmill.mp4", "poster": "ai_demos/treadmill.jpg"}, "bridge": {"src": "ai_demos/bridge.mp4", "poster": "ai_demos/bridge.jpg"}, "wu:squat": {"src": "ai_demos/wu-squat.mp4", "poster": "ai_demos/wu-squat.jpg"}, "legPress": {"src": "ai_demos/legPress.mp4", "poster": "ai_demos/legPress.jpg"}, "deadliftMachine": {"src": "ai_demos/deadliftMachine.mp4", "poster": "ai_demos/deadliftMachine.jpg"}, "inclineMachine": {"src": "ai_demos/inclineMachine.mp4", "poster": "ai_demos/inclineMachine.jpg"}, "pullup": {"src": "ai_demos/pullup.mp4", "poster": "ai_demos/pullup.jpg"}, "legCurl": {"src": "ai_demos/legCurl.mp4", "poster": "ai_demos/legCurl.jpg"}, "curtsyLunge": {"src": "ai_demos/curtsyLunge.mp4", "poster": "ai_demos/curtsyLunge.jpg"}, "wu:hinge": {"src": "ai_demos/wu-hinge.mp4", "poster": "ai_demos/wu-hinge.jpg"}, "hipThrustMachine": {"src": "ai_demos/hipThrustMachine.mp4", "poster": "ai_demos/hipThrustMachine.jpg"}, "smithSplitSquat": {"src": "ai_demos/smithSplitSquat.mp4", "poster": "ai_demos/smithSplitSquat.jpg"}, "dbRdl": {"src": "ai_demos/dbRdl.mp4", "poster": "ai_demos/dbRdl.jpg"}, "backExt": {"src": "ai_demos/backExt.mp4", "poster": "ai_demos/backExt.jpg"}, "abduction": {"src": "ai_demos/abduction.mp4", "poster": "ai_demos/abduction.jpg"}, "pulldown": {"src": "ai_demos/pulldown.mp4", "poster": "ai_demos/pulldown.jpg"}, "machineChest": {"src": "ai_demos/machineChest.mp4", "poster": "ai_demos/machineChest.jpg"}, "highRow": {"src": "ai_demos/highRow.mp4", "poster": "ai_demos/highRow.jpg"}, "machineLateral": {"src": "ai_demos/machineLateral.mp4", "poster": "ai_demos/machineLateral.jpg"}, "preacherCurl": {"src": "ai_demos/preacherCurl.mp4", "poster": "ai_demos/preacherCurl.jpg"}, "dipMachine": {"src": "ai_demos/dipMachine.mp4", "poster": "ai_demos/dipMachine.jpg"}, "smithHipThrust": {"src": "ai_demos/smithHipThrust.mp4", "poster": "ai_demos/smithHipThrust.jpg"}, "beltSquat": {"src": "ai_demos/beltSquat.mp4", "poster": "ai_demos/beltSquat.jpg"}, "slHipThrust": {"src": "ai_demos/slHipThrust.mp4", "poster": "ai_demos/slHipThrust.jpg"}, "smithRdl": {"src": "ai_demos/smithRdl.mp4", "poster": "ai_demos/smithRdl.jpg"}, "hipExtMachine": {"src": "ai_demos/hipExtMachine.mp4", "poster": "ai_demos/hipExtMachine.jpg"}, "reverseLunge": {"src": "ai_demos/reverseLunge.mp4", "poster": "ai_demos/reverseLunge.jpg"}, "smithSumo": {"src": "ai_demos/smithSumo.mp4", "poster": "ai_demos/smithSumo.jpg"}, "lyingLegCurl": {"src": "ai_demos/lyingLegCurl.mp4", "poster": "ai_demos/lyingLegCurl.jpg"}, "hammerCurl": {"src": "ai_demos/hammerCurl.mp4", "poster": "ai_demos/hammerCurl.jpg"}, "machineSumo": {"src": "ai_demos/machineSumo.mp4", "poster": "ai_demos/machineSumo.jpg"}, "reversePecDeck": {"src": "ai_demos/reversePecDeck.mp4", "poster": "ai_demos/reversePecDeck.jpg"}, "plank": {"src": "ai_demos/plank.mp4", "poster": "ai_demos/plank.jpg"}, "adductor": {"src": "ai_demos/adductor.mp4", "poster": "ai_demos/adductor.jpg"}, "hackSquat": {"src": "ai_demos/hackSquat.mp4", "poster": "ai_demos/hackSquat.jpg"}, "standingHipThrust": {"src": "ai_demos/standingHipThrust.mp4", "poster": "ai_demos/standingHipThrust.jpg"}, "plateRussianTwist": {"src": "ai_demos/plateRussianTwist.mp4", "poster": "ai_demos/plateRussianTwist.jpg"}, "wu:chest": {"src": "ai_demos/wu-chest.mp4", "poster": "ai_demos/wu-chest.jpg"}, "wu:march": {"src": "ai_demos/wu-march.mp4", "poster": "ai_demos/wu-march.jpg"}, "pushup": {"src": "ai_demos/pushup.mp4", "poster": "ai_demos/pushup.jpg"}, "declinePushup": {"src": "ai_demos/declinePushup.mp4", "poster": "ai_demos/declinePushup.jpg"}, "dbShoulderPress": {"src": "ai_demos/dbShoulderPress.mp4", "poster": "ai_demos/dbShoulderPress.jpg"}, "ohp": {"src": "ai_demos/ohp.mp4", "poster": "ai_demos/ohp.jpg"}, "chestRow": {"src": "ai_demos/chestRow.mp4", "poster": "ai_demos/chestRow.jpg"}, "sarow": {"src": "ai_demos/sarow.mp4", "poster": "ai_demos/sarow.jpg"}, "lateral": {"src": "ai_demos/lateral.mp4", "poster": "ai_demos/lateral.jpg"}, "dbOverheadExt": {"src": "ai_demos/dbOverheadExt.mp4", "poster": "ai_demos/dbOverheadExt.jpg"}, "benchDip": {"src": "ai_demos/benchDip.mp4", "poster": "ai_demos/benchDip.jpg"}, "sideBend45": {"src": "ai_demos/sideBend45.mp4", "poster": "ai_demos/sideBend45.jpg"}, "crunch": {"src": "ai_demos/crunch.mp4", "poster": "ai_demos/crunch.jpg"}, "hollowHold": {"src": "ai_demos/hollowHold.mp4", "poster": "ai_demos/hollowHold.jpg"}, "deadbug": {"src": "ai_demos/deadbug.mp4", "poster": "ai_demos/deadbug.jpg"}, "toeTap": {"src": "ai_demos/toeTap.mp4", "poster": "ai_demos/toeTap.jpg"}, "bicycle": {"src": "ai_demos/bicycle.mp4", "poster": "ai_demos/bicycle.jpg"}, "slGluteBridge": {"src": "ai_demos/slGluteBridge.mp4", "poster": "ai_demos/slGluteBridge.jpg"}, "donkeyKick": {"src": "ai_demos/donkeyKick.mp4", "poster": "ai_demos/donkeyKick.jpg"}, "wu:cat": {"src": "ai_demos/wu-cat.mp4", "poster": "ai_demos/wu-cat.jpg"}, "goblet": {"src": "ai_demos/goblet.mp4", "poster": "ai_demos/goblet.jpg"}, "sumoSquat": {"src": "ai_demos/sumoSquat.mp4", "poster": "ai_demos/sumoSquat.jpg"}, "smithDeadlift": {"src": "ai_demos/smithDeadlift.mp4", "poster": "ai_demos/smithDeadlift.jpg"}, "deadlift": {"src": "ai_demos/deadlift.mp4", "poster": "ai_demos/deadlift.jpg"}, "incline": {"src": "ai_demos/incline.mp4", "poster": "ai_demos/incline.jpg"}, "dbBench": {"src": "ai_demos/dbBench.mp4", "poster": "ai_demos/dbBench.jpg"}, "slRdl": {"src": "ai_demos/slRdl.mp4", "poster": "ai_demos/slRdl.jpg"}, "splitSquat": {"src": "ai_demos/splitSquat.mp4", "poster": "ai_demos/splitSquat.jpg"}, "bss": {"src": "ai_demos/bss.mp4", "poster": "ai_demos/bss.jpg"}, "hipThrust": {"src": "ai_demos/hipThrust.mp4", "poster": "ai_demos/hipThrust.jpg"}, "splitSquatMachine": {"src": "ai_demos/splitSquatMachine.mp4", "poster": "ai_demos/splitSquatMachine.jpg"}, "rdl": {"src": "ai_demos/rdl.mp4", "poster": "ai_demos/rdl.jpg"}, "kickMachine": {"src": "ai_demos/kickMachine.mp4", "poster": "ai_demos/kickMachine.jpg"}, "bench": {"src": "ai_demos/bench.mp4", "poster": "ai_demos/bench.jpg"}, "dbCurl": {"src": "ai_demos/dbCurl.mp4", "poster": "ai_demos/dbCurl.jpg"}, "dbHipThrust": {"src": "ai_demos/dbHipThrust.mp4", "poster": "ai_demos/dbHipThrust.jpg"}, "lunge": {"src": "ai_demos/lunge.mp4", "poster": "ai_demos/lunge.jpg"}, "stepUp": {"src": "ai_demos/stepUp.mp4", "poster": "ai_demos/stepUp.jpg"}, "deficitSumo": {"src": "ai_demos/deficitSumo.mp4", "poster": "ai_demos/deficitSumo.jpg"}, "bearHold": {"src": "ai_demos/bearHold.mp4", "poster": "ai_demos/bearHold.jpg"}, "sidePlank": {"src": "ai_demos/sidePlank.mp4", "poster": "ai_demos/sidePlank.jpg"}, "legExt": {"src": "ai_demos/legExt.mp4", "poster": "ai_demos/legExt.jpg"}, "frogPump": {"src": "ai_demos/frogPump.mp4", "poster": "ai_demos/frogPump.jpg"}, "bandSideKick": {"src": "ai_demos/bandSideKick.mp4", "poster": "ai_demos/bandSideKick.jpg"}};
 function clipKeyOf(x){ if(!x) return ""; if(x.ex) return x.ex; if(x.wu) return "wu:" + x.wu; return ""; }
 function aiClipForSeg(x){
   if(!x) return null;
@@ -6757,13 +6839,13 @@ function plSegRender(){
   } else if(isBreak){
     var cnt = lpCountTxt(x);
     var rcue = lpCue(x);
-    html += '<div class="lp-ncard">'+lpThumb(x)+'<div class="nm"><div class="nk">Next → <b>'+esc(lpSetWord(x))+'</b></div><div class="nn">'+(cnt ? '<b>'+esc(cnt)+'</b> ' : '')+'<span class="pname">'+esc(moveName(x))+'</span></div>'+(rcue ? '<div class="ncue">'+esc(rcue)+'</div>' : '')+'</div></div>' + lpChalHtml(s) +
+    html += '<div class="lp-ncard">'+lpThumb(x)+'<div class="nm"><div class="nk">Next → <b>'+esc(lpSetWord(x))+'</b>'+(x.ph ? ' · '+esc(x.ph[0].n)+' first' : '')+'</div><div class="nn">'+(cnt ? '<b>'+esc(cnt)+'</b> ' : '')+'<span class="pname">'+esc(moveName(x))+'</span>'+(x.ph ? ' <span class="ncnt-each">each '+esc(x.uniWord)+'</span>' : '')+'</div>'+(rcue ? '<div class="ncue">'+esc(rcue)+'</div>' : '')+'</div></div>' + lpChalHtml(s) +
       '<div class="lp-rest"><div class="lr-k">REST</div><b class="lr-t" id="ringT">0:00</b></div>' + lpJournalPillHtml();
   } else {
     var ri = lpRepInfo(x), wOk = x.p && showWeight(x.p) && x.k === "work" && !x.drop;
-    html += '<div class="lp-low"><div class="lp-g">' +
+    html += (x.ph ? '<div class="lp-sidewrap"><div class="lp-sidetag kL" id="lpSide" data-k="L">'+esc(x.ph[0].n)+'</div></div>' : '') + '<div class="lp-low"><div class="lp-g">' +
       '<div class="lp-side l">'+(ri ? '<button type="button" class="lp-reps" id="prepsBtn" aria-label="Log reps"><b>'+esc(ri.n)+'</b><small>'+esc(ri.l)+' ⇅</small></button>' : '')+'</div>' +
-      '<div class="lp-gauge" id="ring">'+lpTicksSvg()+'<b class="lp-dig" id="ringT">0:00</b>'+(x.half ? '<small class="lp-half" id="ringL">switch sides halfway</small>' : '')+'</div>' +
+      '<div class="lp-gauge" id="ring">'+lpTicksSvg()+'<b class="lp-dig" id="ringT">0:00</b>'+(x.half ? '<small class="lp-half" id="ringL">switch sides halfway</small>' : '')+(x.ph ? '<small class="lp-half" id="lpSideNext">then switch</small>' : '')+'</div>' +
       '<div class="lp-side r">'+(wOk ? lpWeightHtml(x.p) : '')+'</div>' +
       '</div>' + lpBarHtml(x, false) + '</div>';
   }
@@ -6821,7 +6903,7 @@ function lpBack(){ if(!PL) return; primeAudio(); plBack(); }
 function lpTogglePause(){ if(!PL) return; if(PL.paused) plResume(); else plPause(); }
 function lpReplay(){
   if(!PL) return; var s = PL.S[PL.i]; if(!s || s.k === "treadmill") return;
-  PL.left = PL.segTotal; PL.endAt = Date.now() + PL.segTotal * 1000; PL.halfDone = false; PL.lastWhole = null;
+  PL.left = PL.segTotal; PL.endAt = Date.now() + PL.segTotal * 1000; PL.halfDone = false; PL.lastWhole = null; PL.lastPh = null;
   var f = $id("ighero"); if(f && f.getAttribute("src")){ f.classList.remove("on"); f.setAttribute("src", f.getAttribute("data-ig")); }
   toast("↺ Replaying this " + (s.k === "rest" ? "rest" : "move"));
   plPersist(true); plUpdate(true);
@@ -6964,10 +7046,16 @@ function plUpdate(full){
     if(i < PL.i) before += ps.secs;   /* rests/transitions already passed */
   }
   var total = tlSecs(PL.S) + PL.extra, el = before + (curMove && PL.done[PL.i] ? PL.segTotal : (PL.segTotal - left));
-  var t = $id("ringT"); if(t){ var ft = fmt(left); if(t.textContent !== ft) t.textContent = ft; }
+  var uph = s && s.ph && PL.segTotal === s.secs ? lpPhaseAt(s, left) : null;
+  var t = $id("ringT"); if(t){ var ft = fmt(uph ? uph.left : left); if(t.textContent !== ft) t.textContent = ft; }
+  if(uph){
+    var sd = $id("lpSide"); if(sd){ lpTxt(sd, uph.p.n); var sk = uph.p.k; if(sd.dataset.k !== sk){ sd.dataset.k = sk; sd.className = "lp-sidetag k" + sk; } }
+    var pnm = document.querySelector("#pbar .pname"); if(pnm) lpTxt(pnm, moveName(s) + " \u2022 " + (uph.i === 1 ? "Switch" : uph.p.n.split(" ")[0]));
+    var sdn = $id("lpSideNext"); if(sdn) lpTxt(sdn, uph.i === 0 ? "then switch · " + s.ph[2].n : uph.i === 1 ? "Next: " + s.ph[2].n : "last side");
+  }
   var ticks = document.querySelectorAll("#ring .tk");
   if(ticks.length){
-    var fr = PL.segTotal > 0 ? 1 - Math.max(0, Math.min(1, left / PL.segTotal)) : 0, lit = Math.round(fr * ticks.length);
+    var fr = uph ? 1 - Math.max(0, Math.min(1, uph.left / uph.total)) : PL.segTotal > 0 ? 1 - Math.max(0, Math.min(1, left / PL.segTotal)) : 0, lit = Math.round(fr * ticks.length);
     if(full || lit !== PL._lit){ PL._lit = lit; for(var k = 0; k < ticks.length; k++) ticks[k].classList.toggle("on", k < lit); }
   }
   var e1 = $id("plEl"); if(e1) lpTxt(e1, fmt((PL.active || 0) / 1000));
@@ -7053,7 +7141,7 @@ function lpJournalRender(fromSeg){
   var h = '<div class="jr-in"><div class="jr-hdl" id="jrHdl"><i></i></div><div class="jr-hd jr-hd2"><span class="jr-hl"><span class="jp-ico" aria-hidden="true">▤</span> Journal</span><span class="jr-hr">Track Results <span class="jp-ch" aria-hidden="true">⌃⌃</span></span></div>' +
     '<div class="jr-cur"><div class="jr-cn">'+esc(moveName(cur.x))+'</div><div class="jr-pills">' +
     '<button class="jp ck'+(doneAll ? ' on' : '')+'" id="jrCheck" aria-label="Mark sets done">✓</button>' +
-    '<span class="jp">'+(cur.x.secs || 0)+' s</span>' +
+    '<span class="jp">'+(cur.x.ph ? 'L '+cur.x.ph[0].secs+' · R '+cur.x.ph[2].secs+' s' : (cur.x.secs || 0)+' s')+'</span>' +
     (ri ? '<button class="jp" id="jrReps" data-kp="reps"><b>'+esc(reps)+'</b> reps</button>' : '') +
     (wOk ? '<button class="jp" id="jrW" data-kp="w"><b>'+esc(w === "" ? "–" : w)+'</b> lb</button>' : '') +
     '</div>' + (wOk ? '<div class="jr-prev">'+(prev ? 'Last time '+prev.w+' lb × '+esc(prev.r)+' · '+esc(niceDate(prev.d)) : (p && p.wt ? 'Suggested: '+esc(p.wt) : 'First time: pick a weight where the last 2 reps are a real fight.'))+'</div>' : '') + '</div><div class="jr-list">';
@@ -7076,7 +7164,7 @@ function lpJournalRender(fromSeg){
     var skAll = lpSkippedSegs(), isSkip = m.segs.some(function(si){ return skAll.indexOf(si) >= 0; }), isNow = m.segs.indexOf(curIdx) >= 0;
     var st = isNow ? '<span class="jr-st now">Now</span>' : (doneAll ? '<span class="jr-st ok">✓ Done</span>' : (isSkip ? '<span class="jr-st sk">Skipped</span>' : '<span class="jr-st">Up next</span>'));
     var goTo = m.segs.filter(function(si){ return !PL.done[si]; })[0]; if(goTo == null) goTo = m.segs[0];
-    h += '<div class="jr-row'+(m === cur ? ' sel' : '')+(isSkip ? ' skipped' : '')+'" data-jmove="'+esc(m.key)+'">'+lpThumb(m.x)+'<div class="jr-m"><div class="jr-n">'+esc(moveName(m.x))+(lw ? ' <span class="jr-lw">'+lw.w+' lb</span>' : '')+'</div><div class="jr-st-l">'+st+'</div><div class="jr-cs">'+circles+'</div></div>' +
+    h += '<div class="jr-row'+(m === cur ? ' sel' : '')+(isSkip ? ' skipped' : '')+'" data-jmove="'+esc(m.key)+'">'+lpThumb(m.x)+'<div class="jr-m"><div class="jr-n">'+esc(moveName(m.x))+(m.x.ph ? ' <span class="jr-lw jr-sides">Left · Right</span>' : '')+(lw ? ' <span class="jr-lw">'+lw.w+' lb</span>' : '')+'</div><div class="jr-st-l">'+st+'</div><div class="jr-cs">'+circles+'</div></div>' +
       (swapRefFromSeg(m.x) ? '<button class="jr-sw jr-swchip" data-jswap="'+m.segs[0]+'" aria-label="Swap exercise">⇄ Swap</button>' : '') + '</div>';
     var lastSeg = m.segs[m.segs.length-1];
     (restAfter[lastSeg] || []).forEach(function(ri){ var rs = PL.S[ri]; h += '<div class="jr-restrow'+(ri === curIdx ? ' cur' : '')+'"><span class="jr-rx">Rest</span><span>'+rs.secs+' secs'+(rs.warmRest ? ' · then the first exercise' : '')+'</span></div>'; });
@@ -7085,7 +7173,7 @@ function lpJournalRender(fromSeg){
   var trI = -1; PL.S.forEach(function(ts, ti){ if(ts.k === "treadmill" && trI < 0) trI = ti; });
   if(trI >= 0){
     var trNow = curIdx === trI, trDone = !!PL.done[trI];
-    h += '<div class="jr-bt jr-sec"><span>FINISH 🚶‍♀️</span></div><div class="jr-row jr-tread'+(trNow ? ' sel' : '')+'" data-jgo="'+trI+'"><div class="thumb ph"><div class="e">🚶‍♀️</div></div><div class="jr-m"><div class="jr-n">Treadmill walk</div><div class="jr-st-l"><span class="jr-st'+(trNow ? ' now' : (trDone ? ' ok' : ''))+'">'+(trNow ? 'Now' : (trDone ? '✓ Done' : 'Up next'))+'</span></div><div class="jr-cs">10 min · incline · your pace</div></div></div>';
+    h += '<div class="jr-bt jr-sec"><span>FINISH 🚶‍♀️</span></div><div class="jr-row jr-tread'+(trNow ? ' sel' : '')+'" data-jgo="'+trI+'">'+treadThumb()+'<div class="jr-m"><div class="jr-n">Treadmill walk</div><div class="jr-st-l"><span class="jr-st'+(trNow ? ' now' : (trDone ? ' ok' : ''))+'">'+(trNow ? 'Now' : (trDone ? '✓ Done' : 'Up next'))+'</span></div><div class="jr-cs">10 min · incline · your pace</div></div></div>';
   }
   h += '<div style="height:90px"></div></div><div class="jr-foot"><span></span><div class="jr-fc"><b>'+comp.pct+'% Journal Completion</b><span>'+comp.reps+' reps</span></div><button class="jr-fx" id="jrX" aria-label="Close journal">✕</button></div></div><div class="jr-kp" id="jrKp" hidden></div>';
   j.innerHTML = h; j.classList.add("show");
@@ -7158,7 +7246,7 @@ function lpPreviewHtml(d){
   circuitPlan(d).forEach(function(g){
     if(g.k === "cool") return;
     html += '<div class="section lpv-b"><div class="h"><b>'+esc(lpBlockTitle(g))+'</b><span class="lpv-m">'+esc(lpBlockMins(g, d))+'</span></div>';
-    if(g.k === "treadmill"){ html += '<div class="row lpv-r"><div class="thumb ph"><div class="e">🚶‍♀️</div></div><div style="flex:1;min-width:0"><div class="lpv-t"><span class="lcnt">10</span> <span class="n">Treadmill walk</span></div><div class="d">10 min · incline, your pace · counts toward today’s walk</div></div></div></div>'; return; }
+    if(g.k === "treadmill"){ html += '<div class="row lpv-r">'+treadThumb()+'<div style="flex:1;min-width:0"><div class="lpv-t"><span class="lcnt">10</span> <span class="n">Treadmill walk</span></div><div class="d">10 min · incline, your pace · counts toward today’s walk</div></div></div></div>'; return; }
     if(g.k === "warm"){
       (g.list || []).forEach(function(x, j){
         var nm = x.ex ? EX[x.ex].name : WU[x.wu].name;
