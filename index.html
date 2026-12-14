@@ -908,7 +908,7 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .lp-st{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.02em;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .lp-st i{font-style:normal;margin:0 6px;opacity:.8}
 .lp-tools{display:flex;gap:8px}
-.lp-ic{width:38px;height:38px;border-radius:12px;background:rgba(30,29,31,.72);color:#fff;border:1px solid rgba(255,255,255,.08);font-size:17px;display:grid;place-items:center;padding:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lp-ic{width:38px;height:38px;border-radius:12px;background:rgba(30,29,31,.82);color:#fff;border:1px solid rgba(255,255,255,.08);font-size:17px;display:grid;place-items:center;padding:0}
 .lp-prog{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 56px);z-index:4;pointer-events:none}
 .lp-prog .progress.segs{display:flex;gap:4px;height:3px;background:transparent;margin:0}
 .lp-prog .seg{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:visible;position:relative}
@@ -942,7 +942,7 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .lp-low,.lp-rest{pointer-events:none !important}
 .lp-low .lp-side.r,.lp-low .lp-bar,.lp-rest .lp-skip{pointer-events:auto}
 /* rest */
-.lp-ncard{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 72px);z-index:4;background:rgba(58,57,60,.82);border-radius:16px;padding:10px;display:flex;align-items:center;gap:12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lp-ncard{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 72px);z-index:4;background:rgba(58,57,60,.9);border-radius:16px;padding:10px;display:flex;align-items:center;gap:12px}
 .lp-ncard .thumb{width:56px;height:56px;border-radius:10px;flex:0 0 56px;overflow:hidden}
 .lp-ncard .nm{flex:1;min-width:0}
 .lp-ncard .nk{color:var(--lime);font-weight:700;font-size:14px}
@@ -968,7 +968,7 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .lp-pinfo .pcue{color:#CFCFCF;font-size:13px;margin-top:8px;line-height:1.35}
 .lp-pc{text-align:center}
 .lp-pc .pt{font-family:var(--display);font-weight:900;font-size:30px;margin-bottom:14px}
-.lp-play{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;border:0;display:grid;place-items:center;margin:0 auto;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lp-play{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;border:0;display:grid;place-items:center;margin:0 auto}
 .lp-play svg{transform:translateX(3px)}
 .lp-pc .pl{margin-top:8px;font-weight:600;font-size:15px}
 .lp-prow{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 100px);display:flex;justify-content:center;gap:14px}
@@ -1070,6 +1070,9 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .lp-demotop{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-size:15px}.lp-demotop small{font-size:9px;font-weight:800;margin-top:2px}
 .lp-demo{flex:0 0 auto;border:0;border-radius:999px;background:var(--lime);color:#0b0b0b;font-weight:800;font-size:14px;padding:8px 12px;min-height:36px}
 .lp-ncard .ncue{font-size:13px;line-height:1.3;color:#d8d8d8;margin-top:3px}
+/* v7.1.5 (Ladder): the rest card stays compact so the next move's video shows; cue clamped to 2 lines */
+.lp-ncard .ncue{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lp-stage.dim .lpdim{background:rgba(0,0,0,.62)}
 .lp-demobig{margin-top:14px;border:0;border-radius:999px;background:var(--lime);color:#0b0b0b;font-weight:800;font-size:17px;padding:12px 26px}
 .lp-skipwrap{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 62px);z-index:5;display:flex;justify-content:flex-start;pointer-events:none}
 #pbody.is-rest .lp-skipwrap{top:calc(env(safe-area-inset-top) + 196px);bottom:auto}
@@ -1156,7 +1159,7 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .lp-dlg .dx{position:absolute;right:14px;top:12px;background:none;border:0;color:#aaa;font-size:22px}
 .lp-dlg .exp{color:#9a9a9a;font-size:13px;margin-top:12px}
 /* how-to card */
-.lp-howto{position:fixed;inset:0;z-index:80;background:rgba(8,8,8,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 40px) 34px calc(env(safe-area-inset-bottom) + 28px)}
+.lp-howto{position:fixed;inset:0;z-index:80;background:rgba(8,8,8,.97);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 40px) 34px calc(env(safe-area-inset-bottom) + 28px)}
 .lp-howto{overflow:hidden}.lp-howto h2{font-family:var(--display);font-weight:800;font-size:60px;line-height:.92;margin:0 0 16px;text-transform:uppercase}
 .lp-howto .sub{font-size:20px;color:#cfcfcf;text-align:center;margin:0 auto 40px;max-width:300px}
 .lp-howto h2{text-align:center;align-self:center}
@@ -1185,7 +1188,12 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .si-timer{font-family:var(--display);font-weight:800;font-size:80px;line-height:.85;color:#fff;letter-spacing:-1px}
 .si-list{padding-bottom:12px;min-height:0}
 .jr-row.sel{background:rgba(230,255,0,.10);box-shadow:inset 6px 0 0 var(--lime)}
-.lp-stage .lpclip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent;opacity:0;transition:opacity .18s linear}
+.lp-stage .lpclip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent;opacity:1}
+/* v7.1.5: tap-to-play fallback when iOS blocks or stalls the demo (Low Power Mode, autoplay off) */
+.lp-tapplay{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:6;display:none;align-items:center;gap:10px;padding:14px 22px;border-radius:99px;border:0;background:rgba(20,20,20,.86);color:#fff;font-size:17px;font-weight:800;letter-spacing:.2px;box-shadow:0 6px 24px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.lp-tapplay.on{display:flex}
+.lp-tapplay i{width:0;height:0;border-left:16px solid #E6FF00;border-top:10px solid transparent;border-bottom:10px solid transparent;font-style:normal}
+#pbody.is-paused .lp-tapplay{display:none}
 .lp-stage .lpclip.ready{opacity:1}
 .lp-stage .lpm{opacity:0;transition:opacity .26s ease-out;will-change:opacity}
 .lp-stage .lpm.on{opacity:1}
@@ -3185,7 +3193,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 11, 2026 8:24 AM ET";
+var BUILD = "Dec 13, 2026 11:53 PM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -5453,7 +5461,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "7.1 · v7.1.4 Journal scrolling fix · Ladder match: section intros, warm-up list, jump-to-move, … menu";
+var APPVER = "7.1 · v7.1.5 iPhone playback + smoothness · Ladder match: section intros, warm-up list, jump-to-move, … menu";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -5861,7 +5869,7 @@ function plClearPlay(){ try{ localStorage.removeItem(PL_STORE); }catch(e){} try{
 function plPersist(force){
   if(!PL || !PL.started) return;
   var now = Date.now();
-  if(!force && now - _plSaved < 800) return;
+  if(!force && now - _plSaved < 2500) return;   /* v7.1.5: localStorage write every 2.5 s while running (was 0.8 s) */
   _plSaved = now;
   save(PL_STORE, {v:2, reps:PL.reps||{}, key:PL.key, i:PL.i, started:true, paused:!!PL.paused, holdForInput:!!PL.holdForInput, holdForWalk:!!PL.holdForWalk, walkTimer:PL.walkTimer||0, startedAt:PL.startedAt, endAt:PL.endAt, left:PL.left, segTotal:PL.segTotal, extra:PL.extra||0, done:PL.done, exDone:PL.exDone, logged:PL.logged||{}, moves:PL.moves||0, active:PL.active||0, chal:PL.chal||null, seen:PL.seen||{}, day:PL.day||ymd(new Date(PL.startedAt||Date.now()))});
 }
@@ -6163,7 +6171,7 @@ function plFillSegs(){
     else if(idx >= G.start){ cls = "cur"; pct = Math.round((idx - G.start + 1) / (G.end - G.start + 1) * 100); }
     html += '<span class="seg '+cls+'"><i style="width:'+pct+'%"></i></span>';
   }
-  wrap.innerHTML = html;
+  if(wrap._h !== html){ wrap._h = html; wrap.innerHTML = html; }   /* v7.1.5: was rewritten 5x a second */
 }
 function plDemo(x){
   var top = plTopHtml();
@@ -6269,11 +6277,19 @@ function lpFitIg(){
 window.addEventListener("resize", function(){ lpFitIg(); });
 function pd0Videos(){ var pd = $id("pdemo"); return pd ? pd.querySelectorAll("video.lpclip") : []; }
 function lpActiveLayer(){ var pd = $id("pdemo"); return pd ? (pd.querySelector(".lpm.on") || pd.querySelector(".lpm")) : null; }
-var LP_CLIP_CACHE = {};   /* src -> detached <video> kept warm so the next move's clip starts instantly */
+var LP_CLIP_CACHE = {};   /* v7.1.5: posters + prefetched clip URLs only (no extra <video> elements: each one is another decoder on iPhone) */
 function lpWarmClip(src){
-  if(!src || LP_CLIP_CACHE[src]) return;
-  try{ var v = document.createElement("video"); v.muted = true; v.defaultMuted = true; v.preload = "auto"; v.playsInline = true; v.setAttribute("playsinline", ""); v.src = src; v.load(); LP_CLIP_CACHE[src] = v; }catch(e){}
-  var keys = Object.keys(LP_CLIP_CACHE); if(keys.length > 4){ var k0 = keys[0]; try{ LP_CLIP_CACHE[k0].removeAttribute("src"); LP_CLIP_CACHE[k0].load(); }catch(e){} delete LP_CLIP_CACHE[k0]; }
+  if(!src) return;
+  var fresh = !LP_CLIP_CACHE[src]; LP_CLIP_CACHE[src] = 1;
+  /* warm the HTTP cache with the next clip (one at a time) */
+  try{ if(fresh && window.fetch){ fetch(src, {cache:"force-cache", credentials:"same-origin"}).then(function(r){ return r && r.ok ? r.arrayBuffer() : null; }).catch(function(){}); } }catch(e){}
+  /* and point the idle persistent element at it, paused, so the swap starts from a loaded element */
+  try{
+    var pool = lpPool(), idle = null;
+    pool.forEach(function(v){ if(!idle && !v._lpBusy && !(v.isConnected && v.closest && v.closest(".lpm"))) idle = v; });
+    if(idle && idle.getAttribute("src") !== src){ idle.classList.remove("ready"); idle.setAttribute("src", src); idle.preload = "auto"; try{ idle.load(); }catch(e){} }
+  }catch(e){}
+  var keys = Object.keys(LP_CLIP_CACHE).filter(function(k){ return k.indexOf("p:") !== 0; }); if(keys.length > 12) delete LP_CLIP_CACHE[keys[0]];
 }
 function lpNextMoveSeg(from){
   for(var j = from + 1; j < PL.S.length; j++){ var s = PL.S[j]; if(s.k === "work" || s.k === "warm") return s; }
@@ -6283,9 +6299,12 @@ function lpPreloadNext(){
   if(!PL || !PL.S) return;
   var s = PL.S[PL.i];
   var nx = null;
-  if(s && (s.k === "rest" || s.k === "trans")) nx = (s.nx != null && PL.S[s.nx]) || lpNextMoveSeg(PL.i);
-  else nx = lpNextMoveSeg(PL.i);
-  var c = nx && aiClipForSeg(nx); if(c) lpWarmClip(c.src);
+  /* v7.1.5: preload the next *different* clip (the next set of the same move reuses the clip already playing) */
+  var curC = aiClipForSeg(plDisplaySeg()), curSrc = curC ? curC.src : "";
+  for(var j = PL.i + 1; j < PL.S.length; j++){
+    var sj = PL.S[j]; if(sj.k !== "work" && sj.k !== "warm" && sj.k !== "cool") continue;
+    var cj = aiClipForSeg(sj); if(cj && cj.src && cj.src !== curSrc){ nx = sj; lpWarmClip(cj.src); break; }
+  }
   var c0 = s && aiClipForSeg(plDisplaySeg()); if(c0 && c0.poster && !LP_CLIP_CACHE["p:" + c0.poster]){ var im = new Image(); im.src = c0.poster; LP_CLIP_CACHE["p:" + c0.poster] = im; }
 }
 // ---- v7.1.2: persistent demo <video> elements (iPhone autoplay fix) ----
@@ -6303,6 +6322,7 @@ function lpMkVideo(){
   v.controls = false;
   var ready = function(){ v.classList.add("ready"); };
   v.addEventListener("loadeddata", ready); v.addEventListener("playing", ready);
+  v.addEventListener("playing", function(){ v._lpStallAt = 0; if(v === lpActiveClip()) lpTapPlayShow(false); });
   v.addEventListener("pause", function(){ setTimeout(lpClipWatchdog, 60); });
   LP_VIDS.push(v);
   return v;
@@ -6317,9 +6337,9 @@ function lpUnlockVideos(){
     if(v._lpBusy && !v.paused) return;
     if(!v.getAttribute("src")){ var c = lpAnyClip(); if(c){ v.setAttribute("src", c); try{ v.load(); }catch(e){} } }
     try{
-      v.muted = true;
+      v.muted = true; v.defaultMuted = true;
       var pr = v.play();
-      if(pr && pr.then) pr.then(function(){ LP_UNLOCKED = true; if(!v._lpBusy) { try{ v.pause(); }catch(e){} } }, function(){});
+      if(pr && pr.then) pr.then(function(){ LP_UNLOCKED = true; if(!v._lpBusy || !lpWantRun()) { try{ v.pause(); }catch(e){} } }, function(){});
     }catch(e){}
   });
 }
@@ -6338,12 +6358,46 @@ function lpClipPlay(v){
 var LP_RETRY_ARMED = false;
 function lpClipRetryArm(){
   if(LP_RETRY_ARMED) return; LP_RETRY_ARMED = true;
-  var retry = function(){ LP_RETRY_ARMED = false; lpClipSyncAll(); };
   var opts = {capture:true, passive:true};
-  document.addEventListener("touchstart", retry, opts);
-  document.addEventListener("pointerdown", retry, opts);
+  var retry = function(){
+    LP_RETRY_ARMED = false;
+    document.removeEventListener("touchend", retry, opts); document.removeEventListener("click", retry, opts);
+    lpClipSyncAll();   /* synchronous: still inside the tap, so iOS counts it as a user gesture */
+  };
+  document.addEventListener("touchend", retry, opts);
   document.addEventListener("click", retry, opts);
+  lpTapPlayShow(true);
 }
+/* v7.1.5: visible fallback. If the demo is blocked (Low Power Mode, autoplay off) or stalls > 2 s, show a tap-to-play button; a tap always plays on iOS. */
+var LP_TAPPLAY = null;
+function lpTapPlayEl(){
+  if(LP_TAPPLAY) return LP_TAPPLAY;
+  var b = document.createElement("button"); b.type = "button"; b.className = "lp-tapplay"; b.id = "lpTapPlay"; b.setAttribute("aria-label", "Play the demo video");
+  b.innerHTML = '<i></i><span>Tap to play demo</span>';
+  var stop = function(e){ e.stopPropagation(); };
+  b.addEventListener("pointerdown", stop); b.addEventListener("pointerup", stop); b.addEventListener("touchstart", stop, {passive:true});
+  var go = function(e){ if(e){ e.stopPropagation(); } lpUnlockVideos(); lpClipSyncAll(); var v = lpActiveClip(); if(v){ v._lpStallAt = 0; v._lpLastCT = -1; } lpTapPlayShow(false); };
+  b.addEventListener("touchend", go); b.addEventListener("click", go);
+  LP_TAPPLAY = b; return b;
+}
+function lpTapPlayShow(on){ var b = LP_TAPPLAY; if(!on && !b) return; b = lpTapPlayEl(); if(on && !lpActiveClip()) on = false; b.classList.toggle("on", !!on); }
+function lpActiveClip(){ var lay = lpActiveLayer(); var v = lay && lay.querySelector("video.lpclip"); return (v && v._lpBusy) ? v : null; }
+function lpClipHealth(){
+  var v = lpActiveClip();
+  if(!v || !PL || !lpWantRun() || document.hidden){ if(LP_TAPPLAY) lpTapPlayShow(false); return; }
+  var now = Date.now(), ct = v.currentTime || 0;
+  if(!v.paused && ct !== v._lpLastCT){ v._lpLastCT = ct; v._lpStallAt = 0; lpTapPlayShow(false); return; }
+  v._lpLastCT = ct;
+  if(!v._lpStallAt){ v._lpStallAt = now; if(v.paused) lpClipPlay(v); return; }
+  if(now - v._lpStallAt > 2000) lpTapPlayShow(true);
+}
+setInterval(function(){ if(PL && PL.started && $id("pdemo")) lpClipHealth(); }, 700);
+/* first tap anywhere after the app (re)opens: unlock both clip elements inside that gesture (a resumed session never had a START tap) */
+(function(){
+  var opts = {capture:true, passive:true};
+  var once = function(){ if(!(PL && PL.started)) return; document.removeEventListener("touchend", once, opts); document.removeEventListener("click", once, opts); lpUnlockVideos(); };
+  document.addEventListener("touchend", once, opts); document.addEventListener("click", once, opts);
+})();
 function lpClipSyncAll(){
   lpPool().forEach(function(v){ if(v._lpBusy && v.isConnected) lpClipPlay(v); });
 }
@@ -6352,7 +6406,7 @@ function lpClipWatchdog(){
     if(!v._lpBusy || !v.isConnected) return;
     var lay = v.closest && v.closest(".lpm");
     if(lay && lay.classList.contains("xout")) return;
-    if(v.paused && lpWantRun()) lpClipPlay(v);
+    if(v.paused && lpWantRun()){ var t = Date.now(); if(t - (v._lpWdAt || 0) < 1500) return; v._lpWdAt = t; lpClipPlay(v); }
   });
 }
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) setTimeout(lpClipSyncAll, 50); });
@@ -6414,12 +6468,12 @@ function lpStageSwap(pd, x){
       setTimeout(function(){ if(o.parentNode && !o.classList.contains("on")){
         /* v7.1.2: keep persistent clip elements alive (move them out, hidden) instead of destroying them with the layer */
         Array.prototype.forEach.call(o.querySelectorAll("video.lppersist"), function(v){ v._lpBusy = 0; try{ v.pause(); }catch(e){} pd.appendChild(v); v.style.display = "none"; });
-        o.parentNode.removeChild(o); } }, 320); });
+        o.parentNode.removeChild(o); lpPreloadNext(); } }, 320); });
   };
   var v = media.querySelector && media.querySelector("video.lpclip");
   if(v && v.readyState < 2 && cur){
     var done = false, go = function(){ if(done) return; done = true; reveal(); };
-    v.addEventListener("loadeddata", go); setTimeout(go, 450);   /* keep the previous frame up briefly rather than flashing black */
+    v.addEventListener("loadeddata", go); v.addEventListener("playing", go); setTimeout(go, 900);   /* keep the previous frame up briefly rather than flashing black */
   } else reveal();
   lpPreloadNext();
 }
@@ -6716,6 +6770,7 @@ function plSegRender(){
   if(PL.paused && !PL.intro && !PL.jrOpen) html += lpPausedHtml(s, x, isBreak);
   pb.className = "lp" + (isBreak ? " is-rest" : " is-work") + (PL.paused ? " is-paused" : "") + (PL.intro ? " is-intro" : "");
   pb.innerHTML = html;
+  pb.appendChild(lpTapPlayEl());
   PL._lit = -1;
   lpBind(s, x, isBreak);
   if(PL.jrOpen) lpJournalRender(true);
@@ -6897,6 +6952,7 @@ function lpBind(s, x, isBreak){
   }
 }
 function plPausedMsg(){ /* v7.0: the Ladder-style paused screen replaces the old banner */ }
+function lpTxt(el, t){ if(el.textContent !== t) el.textContent = t; }
 function plUpdate(full){
   if(!PL) return;
   var s = PL.S[PL.i], left = PL.paused ? PL.left : Math.max(0, (PL.endAt - Date.now()) / 1000);
@@ -6914,14 +6970,14 @@ function plUpdate(full){
     var fr = PL.segTotal > 0 ? 1 - Math.max(0, Math.min(1, left / PL.segTotal)) : 0, lit = Math.round(fr * ticks.length);
     if(full || lit !== PL._lit){ PL._lit = lit; for(var k = 0; k < ticks.length; k++) ticks[k].classList.toggle("on", k < lit); }
   }
-  var e1 = $id("plEl"); if(e1) e1.textContent = fmt((PL.active || 0) / 1000);
-  var pc0 = $id("plPct"); if(pc0) pc0.textContent = Math.max(0, Math.min(100, Math.round(el / Math.max(1, total) * 100))) + "%";
+  var e1 = $id("plEl"); if(e1) lpTxt(e1, fmt((PL.active || 0) / 1000));
+  var pc0 = $id("plPct"); if(pc0) lpTxt(pc0, Math.max(0, Math.min(100, Math.round(el / Math.max(1, total) * 100))) + "%");
   plFillSegs();
-  var pl = $id("plLeft"); if(pl) pl.textContent = fmt(Math.max(0, total - el)) + " left";
+  var pl = $id("plLeft"); if(pl) lpTxt(pl, fmt(Math.max(0, total - el)) + " left");
   var pc = $id("plCnt");
   if(pc){
     var c = plLiftCounts();
-    pc.textContent = c.spin ? "Spin" : (c.move >= 1 ? ("Move "+c.move+"/"+c.moves+(c.sets ? " · Set "+c.set+"/"+c.sets : "")) : (s.k === "treadmill" ? "Treadmill walk" : s.k === "warm" ? "Warm-up" : ""));
+    lpTxt(pc, c.spin ? "Spin" : (c.move >= 1 ? ("Move "+c.move+"/"+c.moves+(c.sets ? " · Set "+c.set+"/"+c.sets : "")) : (s.k === "treadmill" ? "Treadmill walk" : s.k === "warm" ? "Warm-up" : "")));
   }
   if(s && s.k === "treadmill"){
     var pp = $id("ppause"); if(pp && (full || pp.dataset.p !== String(PL.paused))){ pp.dataset.p = String(PL.paused); pp.innerHTML = (PL.paused ? ICO.play : ICO.pause) + '<span>'+(PL.paused ? 'Play' : 'Pause')+'</span>'; pp.setAttribute("aria-label", PL.paused ? "Play" : "Pause"); }
