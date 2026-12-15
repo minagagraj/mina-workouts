@@ -913,6 +913,9 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .lp-prog .progress.segs{display:flex;gap:4px;height:3px;background:transparent;margin:0}
 .lp-prog .seg{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:visible;position:relative}
 .lp-prog .seg i{display:block;height:100%;border-radius:2px;background:#fff;position:relative}
+.lp-prog .progress.segs .seg{background:rgba(255,255,255,.24)}
+.lp-prog .progress.segs .seg.on{background:#fff}
+.lp-prog .progress.segs .seg i{background:#fff;transition:width .25s linear}
 .lp-prog .seg.cur i::after{content:"";position:absolute;right:-4px;top:-2.5px;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px rgba(0,0,0,.35)}
 /* work: gauge + bar */
 .lp-low{position:absolute;left:0;right:0;bottom:0;z-index:3}
@@ -933,6 +936,14 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .lp-dig{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-family:var(--display);font-weight:900;font-size:50px;line-height:1;letter-spacing:.01em;color:#fff;font-variant-numeric:tabular-nums}
 .thumb.ph .e{display:none}
 .thumb.ph{background:#1d1d1d url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><g fill='none' stroke='%23E6FF00' stroke-width='3' stroke-linecap='round'><path d='M12 18v12M36 18v12M7 21v6M41 21v6M12 24h24'/></g></svg>") center/55% no-repeat}
+.lp-demosheet{position:fixed;inset:0;z-index:80;background:#000;display:flex;flex-direction:column}
+.lp-demosheet .ds-v{flex:1;min-height:0;position:relative}
+.lp-demosheet .ds-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lp-demosheet .ds-txt{position:absolute;left:0;right:0;bottom:0;padding:22px 20px calc(env(safe-area-inset-bottom) + 26px);background:linear-gradient(transparent,rgba(0,0,0,.85) 40%)}
+.lp-demosheet .ds-k{color:var(--lime);font-weight:800;font-size:12px;letter-spacing:.12em}
+.lp-demosheet .ds-n{font-family:var(--display);font-weight:900;font-size:28px;color:#fff;margin:4px 0 6px}
+.lp-demosheet .ds-c{color:#ddd;font-size:15px;line-height:1.35}
+.lp-demosheet .ds-x{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:16px;width:44px;height:44px;border-radius:50%;background:rgba(40,40,40,.6);color:#fff;border:0;font-size:18px}
 .lp-sidewrap{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 232px);z-index:4;display:flex;justify-content:center;pointer-events:none}
 .lp-sidetag{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:.06em;text-transform:uppercase;color:#0b0b0b;background:var(--lime);padding:7px 22px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 .lp-sidetag.kS{background:#fff;color:#0b0b0b}
@@ -1101,6 +1112,11 @@ body.lp-on .app{max-width:none;padding:0;margin:0}
 .ttwu .n{font-weight:700;font-size:17px}
 /* ===== v7.1 Ladder match ===== */
 .lp-top .lp-more{font-size:15px;letter-spacing:1px;font-weight:900}
+/* v7.1.7 (Ladder Nov 2026): round translucent "…" button */
+.lp-top .lp-ic.lp-more{width:44px;height:44px;border-radius:50%;background:rgba(40,40,40,.6);border:0;font-size:13px;letter-spacing:2px;line-height:1}
+/* v7.1.7: Ladder-like digit change: a quick fade/slide on the timer (transform + opacity only) */
+@keyframes lpTick{0%{opacity:.35;transform:translateY(-6%)}100%{opacity:1;transform:none}}
+.lp-dig.tk,.lr-t.tk{animation:lpTick .22s ease-out}
 .lp-bar{margin:0 6% calc(env(safe-area-inset-bottom) + 10px) !important;border-radius:999px !important;background:rgba(28,28,28,.92) !important;border:1px solid #333;min-height:64px}
 .lp-bar .lb-ck{flex:0 0 30px;width:30px;height:30px;color:#d8d8d8;display:grid;place-items:center}
 .lp-bar .lb-ck svg{width:28px;height:28px}
@@ -3204,7 +3220,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 14, 2026 6:34 AM ET";
+var BUILD = "Dec 15, 2026 12:58 AM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -4197,6 +4213,7 @@ function unlockAudio(){
     /* a closed context can never run again; a suspended/"interrupted" one (call, Siri, lock screen) needs resume() from a fresh start */
     if(actx && actx.state === "closed") actx = null;
     if(!actx){ var C = window.AudioContext || window.webkitAudioContext; if(C) actx = new C(); }
+    if(actx && coachOn() && !COACH_BUF.go) coachPreload(COACH_CORE);
     if(actx && actx.state !== "running"){
       var rp = actx.resume(); if(rp && rp.catch) rp.catch(function(){ try{ actx.close(); }catch(e){} actx = null; });
     }
@@ -4425,7 +4442,7 @@ function openModal(html){
   modal.innerHTML = '<div class="mbox" role="dialog">'+html+'</div>'; modal.classList.add("show"); document.body.classList.add("noscroll");
   var x = modal.querySelector(".mx"); if(x) x.onclick = closeModal;
 }
-function closeModal(){ stopScan(); stopChalTimer(); modal.classList.remove("show"); modal.innerHTML = ""; document.body.classList.remove("noscroll"); }
+function closeModal(){ stopScan(); stopChalTimer(); modal.classList.remove("show"); modal.innerHTML = ""; document.body.classList.remove("noscroll");  if(typeof PL !== "undefined" && PL && PL._resumeOnModalClose){ PL._resumeOnModalClose = 0; setTimeout(function(){ if(PL && PL.paused) plResume(); }, 50); } }
 function mhead(title){ return '<div class="mh"><b>'+title+'</b><button class="mx" aria-label="Close">✕</button></div>'; }
 function $m(id){ return document.getElementById(id); }
 // focus a field after the sheet slides up, unless she already tapped into another field
@@ -5492,7 +5509,7 @@ function runAiEstimate(){
 
 // =================== LADDER-STYLE STRAIGHT SETS · PRESS PLAY · WEEKLY CHALLENGE ===================
 var APPNAME = "Strong";
-var APPVER = "7.1 · v7.1.6 demo clips for every move (no Instagram), real thumbnails, Left / Switch / Right per-side timers, sound cues on by default + silent-mode option, Ladder-style rest timer";
+var APPVER = "7.1 · v7.1.7 coach voice (toggle in ☰ and before the workout), demo sheet on every move, moving progress dot, no frozen timer after Journal jumps, stray-touch fix, new clips";
 // warm-up / cool-down moves that don't need a gym video (Ladder-style: everything is timed and auto-advances)
 var WU = {
   march:{name:"March in place", icon:"🚶‍♀️", cue:"Easy march, swing your arms, breathe and loosen up."},
@@ -5568,7 +5585,8 @@ var SWITCH_SECS = 4;
 function uniWordFor(s){ return s.wu ? (WU_UNI_WORD[s.wu] || "side") : (UNI_WORD[s.ex] || "leg"); }
 function isUniSeg(s){
   if(!s || s.burnExtra || s.drop || s.amrap || s.burn || s.chal || s.sprint || s.easy) return false;
-  if(s.k === "work") return !!(s.ex && !UNI_ALT[s.ex] && ((EX[s.ex] && EX[s.ex].uni) || UNI_EXTRA[s.ex]) && (s.p && (s.p.each || UNI_EXTRA[s.ex])));
+  /* v7.1.7: split every one-sided move, even when the plan didn't mark the item "each" (the Monday reverse lunge / single-leg hip thrust ran as one 40 s block) */
+  if(s.k === "work") return !!(s.ex && !UNI_ALT[s.ex] && ((EX[s.ex] && EX[s.ex].uni) || UNI_EXTRA[s.ex]));
   if(s.k === "warm" || s.k === "cool") return !!(s.half && s.wu && s.secs >= 20);
   return false;
 }
@@ -5909,6 +5927,7 @@ function pickVoice(){
   }catch(e){ return null; }
 }
 function say(t, force){
+  return;   /* v7.1.7: the browser speechSynthesis voice is retired; spoken cues come from the pre-rendered coach clips (coachSay) */
   if(!soundOn() || (!appVisible() && !force)) return;
   try{
     var ss = window.speechSynthesis; if(!ss || !window.SpeechSynthesisUtterance) return;
@@ -5917,6 +5936,82 @@ function say(t, force){
     var v = pickVoice(); if(v) u.voice = v;
     ss.speak(u);
   }catch(e){}
+}
+/* ---- v7.1.7 coach voice: pre-rendered clips (Kokoro TTS, voice "af_heart"), played through the same Web Audio context as the beeps, so the
+   ambient audio session mixes them with her music (never pauses it) and the "Cues in silent mode" setting applies too. One line at a time. ---- */
+var COACH_BASE = "coach/";
+var COACH_LEN = {"go": 0.67, "rest": 0.47, "ten": 0.77, "halfway": 0.77, "last_set": 1.34, "treadmill": 0.82, "complete": 1.63, "switch_leg": 0.77, "switch_side": 0.8, "switch_arm": 0.78, "switch_hand": 0.79, "left_leg": 0.99, "left_side": 1.08, "left_arm": 1.04, "left_hand": 1.06, "warmup": 1.43, "enc1": 0.8, "enc2": 1.45, "enc3": 1.13, "enc4": 1.09, "next-hipThrust": 1.17, "next-bss": 1.84, "next-rdl": 1.79, "next-kickback": 2.11, "next-lunge": 1.46, "next-bridge": 1.25, "next-goblet": 1.83, "next-deadlift": 1.1, "next-bench": 1.3, "next-row": 1.65, "next-ohp": 1.38, "next-pulldown": 1.23, "next-facepull": 1.28, "next-farmer": 1.24, "next-bandwalk": 1.88, "next-abduction": 1.66, "next-incline": 1.78, "next-sarow": 1.99, "next-lateral": 1.33, "next-pullup": 1.55, "next-plank": 0.96, "next-deadbug": 1.12, "next-pushup": 1.12, "next-walk": 1.28, "next-smithHipThrust": 1.86, "next-slGluteBridge": 1.99, "next-reverseLunge": 1.32, "next-curtsyLunge": 1.75, "next-slHipThrust": 1.79, "next-stepUp": 1.13, "next-splitSquat": 1.29, "next-slRdl": 1.87, "next-goodMorning": 1.13, "next-backExt": 2.47, "next-pullThrough": 1.43, "next-donkeyKick": 1.35, "next-legPress": 1.2, "next-legExt": 1.35, "next-legCurl": 1.48, "next-lyingLegCurl": 1.38, "next-ballCurl": 2.22, "next-kickMachine": 1.69, "next-machineRow": 2.4, "next-preacherCurl": 1.59, "next-dipMachine": 1.59, "next-tricepMachine": 2.02, "next-hammerCurl": 1.11, "next-dbCurl": 1.63, "next-cableCurl": 1.61, "next-benchDip": 1.26, "next-ropePushdown": 1.27, "next-dbOverheadExt": 2.58, "next-hackSquat": 1.2, "next-sumoSquat": 1.77, "next-trapBar": 1.7, "next-kbDeadlift": 1.68, "next-dbBench": 1.6, "next-machineChest": 1.55, "next-chestRow": 1.71, "next-saCableRow": 1.92, "next-dbShoulderPress": 2.04, "next-machineShoulder": 1.61, "next-saPulldown": 2.07, "next-reversePecDeck": 1.48, "next-bandPullApart": 1.48, "next-suitcaseCarry": 1.32, "next-trapCarry": 1.47, "next-cableAbduction": 1.72, "next-clamshell": 1.54, "next-cableLateral": 1.77, "next-machineLateral": 1.84, "next-sidePlank": 1.25, "next-bearHold": 1.42, "next-birdDog": 1.2, "next-toeTap": 1.52, "next-inclinePushup": 1.49, "next-dbHipThrust": 1.57, "next-bandQuadKick": 2.31, "next-bandDbHipThrust": 2.01, "next-standingHipThrust": 2.0, "next-deadliftMachine": 1.47, "next-splitSquatMachine": 1.62, "next-smithRdl": 2.36, "next-smithDeadlift": 1.77, "next-smithSplitSquat": 1.95, "next-smithSumo": 2.12, "next-frogPump": 1.28, "next-hipThrustMachine": 1.55, "next-inclineMachine": 2.08, "next-cableCrunch": 1.26, "next-beltSquat": 1.25, "next-adductor": 1.44, "next-hipExtMachine": 1.71, "next-crunchMachine": 1.59, "next-declineCrunch": 1.61, "next-sideBend45": 2.59, "next-plateRussianTwist": 1.71, "next-highRow": 1.45, "next-smithUprightRow": 1.96, "next-bicycle": 1.51, "next-hollowHold": 1.25, "next-russianTwist": 2.17, "next-pallof": 1.7, "next-crunch": 1.24, "next-dbRdl": 2.14, "next-declinePushup": 1.94, "next-dbOhp": 1.77, "next-spinBike": 1.19, "next-deficitSumo": 2.19, "next-machineSumo": 1.67, "next-cableFrontRaise": 1.58, "next-cableUprightRow": 1.66, "next-cableOhExt": 2.44, "next-dbFrontOh": 2.12, "next-dbBentRow": 1.75, "next-heelFrontSquat": 2.37, "next-bandSideKick": 1.93, "next-bandLateral": 1.79, "next-bandUprightRow": 1.66, "next-bandFrontRaise": 1.66, "next-wu-march": 1.41, "next-wu-squat": 1.53, "next-wu-hinge": 1.15, "next-wu-arms": 1.33, "next-wu-fig4": 1.91, "next-wu-child": 1.38, "next-wu-ham": 1.5, "next-wu-cat": 1.13, "next-wu-chest": 1.65, "next-wu-scap": 1.86};
+var COACH_CORE = ["go","rest","ten","halfway","last_set","treadmill","complete","warmup","switch_leg","switch_side","switch_arm","switch_hand","left_leg","left_side","left_arm","left_hand","enc1","enc2","enc3","enc4"];
+var COACH_BUF = {}, COACH_PEND = {}, _coachEnd = 0, _coachSrc = null, _coachEncAt = 0;
+function coachOn(){ return soundOn() && !!load("mw_coach", 1); }
+function setCoach(on){ save("mw_coach", on ? 1 : 0); if(on){ unlockAudio(); coachPreload(COACH_CORE); } else coachStop(); }
+function coachLoad(k){
+  if(!k || COACH_BUF[k] || COACH_PEND[k] || !COACH_LEN[k] || !actx) return;
+  COACH_PEND[k] = 1;
+  try{
+    fetch(COACH_BASE + k + ".m4a").then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(ab){
+      actx.decodeAudioData(ab, function(b){ COACH_BUF[k] = b; delete COACH_PEND[k]; }, function(){ delete COACH_PEND[k]; });
+    }).catch(function(){ delete COACH_PEND[k]; });
+  }catch(e){ delete COACH_PEND[k]; }
+}
+function coachPreload(list){ if(!coachOn() || !actx) return; (list || []).forEach(coachLoad); }
+function coachNextKey(x){ return !x ? "" : x.k === "treadmill" ? "" : x.ex ? "next-" + x.ex : x.wu ? "next-wu-" + x.wu : ""; }
+function coachStop(){ try{ if(_coachSrc) _coachSrc.stop(); }catch(e){} _coachSrc = null; _coachEnd = 0; }
+function coachBusy(){ return !!(actx && _coachEnd > actx.currentTime + 0.03); }
+/* plays keys back to back. prio: stops a line already playing (so two lines never overlap); otherwise the new line is dropped while one plays.
+   Clips not decoded yet are fetched and retried for up to 1.5 s, but only while the same segment is on screen (guard). Returns true if it will speak. */
+function coachSay(keys, prio, guard, _t0){
+  if(!coachOn() || !appVisible()) return false;
+  keys = [].concat(keys || []).filter(function(k){ return k && COACH_LEN[k]; });
+  if(!keys.length) return false;
+  if(!actx){ unlockAudio(); if(!actx) return false; }
+  var missing = keys.filter(function(k){ return !COACH_BUF[k]; });
+  if(missing.length){
+    missing.forEach(coachLoad);
+    var t0 = _t0 || Date.now();
+    if(Date.now() - t0 < 1500) setTimeout(function(){ if(guard == null || (PL && PL.i === guard && !PL.paused)) coachSay(keys, prio, guard, t0); }, 120);
+    return !!_t0 ? false : !!COACH_BUF[keys[0]] || Date.now() - t0 < 1500;
+  }
+  if(actx.state !== "running"){ try{ actx.resume(); }catch(e){} }
+  if(coachBusy()){ if(!prio) return false; coachStop(); }
+  var t = actx.currentTime + 0.03;
+  keys.forEach(function(k){
+    var b = COACH_BUF[k], src = actx.createBufferSource(), g = actx.createGain();
+    g.gain.value = 1; src.buffer = b; src.connect(g); g.connect(actx.destination); src.start(t); _coachSrc = src; t += b.duration + 0.15;
+  });
+  _coachEnd = t; window.__coachLog && window.__coachLog.push([keys.join("+"), PL ? PL.i : -1, PL ? Math.round(PL.left || 0) : 0]);
+  return true;
+}
+function coachSideKey(s, pre){ var w = (s && s.uniWord) || "side"; return pre + "_" + (w === "leg" || w === "arm" || w === "hand" ? w : "side"); }
+/* what the coach says when a segment starts (also tells plAdvance to skip the GO beep that would land on the same moment) */
+function coachKeysFor(s){
+  if(!s || !coachOn()) return [];
+  var prev = PL && PL.S ? PL.S[PL.S.indexOf(s) - 1] : null;
+  if(s.k === "work"){ var k = ["go"]; if(s.ph) k.push(coachSideKey(s, "left")); return k; }
+  if(s.k === "treadmill") return ["treadmill"];
+  if(s.k === "warm" || s.k === "cool"){
+    var first = !prev || prev.k !== s.k;
+    if(first && s.k === "warm") return s.ph ? ["warmup", coachSideKey(s, "left")] : ["warmup"];
+    return s.ph ? [coachSideKey(s, "left")] : [];
+  }
+  if(s.k === "rest" || s.k === "trans"){
+    var nx = s.nx != null ? PL.S[s.nx] : null;
+    if(s.setRest && !s.moveRest && nx && nx.round === nx.rounds && nx.rounds > 1) return ["rest", "last_set"];
+    return ["rest"];
+  }
+  return [];
+}
+function coachSegStart(s){
+  var i = PL ? PL.i : null, keys = coachKeysFor(s);
+  if(keys.length) coachSay(keys, true, i);
+  /* "Next up, <move>" shortly after a rest starts when the next thing is a different move */
+  var nx = s && s.nx != null ? PL.S[s.nx] : null;
+  if((s.k === "rest" || s.k === "trans") && nx && (s.moveRest || s.groupStart || s.warmRest || !s.setRest)){
+    var nk = coachNextKey(nx); coachLoad(nk);
+    setTimeout(function(){ if(PL && PL.i === i && !PL.paused) coachSay([nk], false, i); }, 1700);
+  }
+  /* warm the cache for the next rest's "Next up" line */
+  for(var j = (i || 0) + 1; PL && j < PL.S.length && j < (i || 0) + 6; j++){ var sj = PL.S[j]; if(sj.k === "rest" && sj.nx != null){ coachLoad(coachNextKey(PL.S[sj.nx])); break; } }
 }
 function secWords(s){ return s >= 120 && s % 60 === 0 ? (s/60) + " minutes" : s >= 60 && s % 60 === 0 ? "1 minute" : s + " seconds"; }
 
@@ -6009,10 +6104,12 @@ function plCatchUp(quiet){
 }
 /* v7.0: renderPlayer moved to the v7 block */
 function togglesHtml(){
-  return '<div class="ptoggles"><button class="ptog'+(soundOn() ? '' : ' off')+'" id="tgSound">'+(soundOn() ? '🔔 Sound cues on' : '🔇 Sound cues off')+'</button><button class="ptog'+(loudOn() ? '' : ' off')+'" id="tgLoud">'+(loudOn() ? '📢 Plays in silent mode' : '🔕 Follows silent switch')+'</button></div>' +
+  return '<div class="ptoggles"><button class="ptog'+(soundOn() ? '' : ' off')+'" id="tgSound">'+(soundOn() ? '🔔 Sound cues on' : '🔇 Sound cues off')+'</button><button class="ptog'+(load("mw_coach", 1) ? '' : ' off')+'" id="tgCoach">'+(load("mw_coach", 1) ? '🗣️ Coach voice on' : '🤐 Coach voice off')+'</button><button class="ptog'+(loudOn() ? '' : ' off')+'" id="tgLoud">'+(loudOn() ? '📢 Plays in silent mode' : '🔕 Follows silent switch')+'</button></div>' +
     (soundOn() ? '<p class="sub small" style="text-align:center;margin:0 0 8px">'+(loudOn() ? 'Cues play even with your iPhone on silent (may pause your music for a moment).' : 'Cues mix with your music. If your iPhone is on silent, flip it off or tap the second button.')+'</p>' : '');
 }
 function bindToggles(){
+  var bc = document.getElementById("tgCoach");
+  if(bc) bc.onclick = function(){ setCoach(!load("mw_coach", 1)); var on = !!load("mw_coach", 1); bc.className = "ptog" + (on ? "" : " off"); bc.textContent = on ? "🗣️ Coach voice on" : "🤐 Coach voice off"; if(on) setTimeout(function(){ coachSay(["go"], true); }, 350); };
   var bl = document.getElementById("tgLoud");
   if(bl) bl.onclick = function(){ setLoud(!loudOn()); bl.className = "ptog" + (loudOn() ? "" : " off"); bl.textContent = loudOn() ? "📢 Plays in silent mode" : "🔕 Follows silent switch"; if(soundOn()) beepTick(); };
   var b = document.getElementById("tgSound");
@@ -6057,7 +6154,7 @@ function plSetSeg(i, carry, quiet){
   var s = PL.S[i], now = Date.now();
   var prevGi = PL.S[PL.i] ? PL.S[PL.i].gi : null;
   PL.i = i; PL.seen = PL.seen || {}; PL.seen[i] = 1;
-  if(PL.intro && PL.S[i] && PL.S[i].gi !== prevGi){ clearTimeout(PL._introT); PL.intro = 0; PL.introHeld = 0; } PL.segTotal = s.secs; PL.extra = 0; PL.halfDone = false; PL.lastWhole = null; PL.lastPh = null;
+  if(PL.intro && PL.S[i] && PL.S[i].gi !== prevGi){ clearTimeout(PL._introT); PL.intro = 0; PL.introHeld = 0; } PL.segTotal = s.secs; PL.extra = 0; PL.halfDone = false; PL.halfSaid = 0; PL.lastWhole = null; PL.lastPh = null;
   if(carry && PL.endAt) PL.endAt = PL.endAt + s.secs * 1000;
   else PL.endAt = now + s.secs * 1000;
   PL.left = Math.max(0, (PL.endAt - now) / 1000);
@@ -6069,6 +6166,7 @@ function plSetSeg(i, carry, quiet){
   plPersist();
 }
 function plCue(s){
+  coachSegStart(s); return;   /* v7.1.7 coach voice; the old speechSynthesis lines below are kept for reference only */
   var nx = s.nx != null ? PL.S[s.nx] : null;
   if(s.k === "ready"){ return; }
   if(s.k === "work"){
@@ -6108,16 +6206,21 @@ function plTick(){
   var left = (PL.endAt - now) / 1000, whole = Math.ceil(left);
   if(whole !== PL.lastWhole){
     PL.lastWhole = whole;
-    if(whole === 10 && PL.segTotal >= 20 && s && (s.k === "work" || s.k === "warm" || s.k === "rest" || s.k === "cool" || s.k === "trans")) lpTenCue(s);
+    if(whole === 10 && PL.segTotal >= 20 && s && (s.k === "work" || s.k === "warm" || s.k === "rest" || s.k === "cool" || s.k === "trans")){ if(coachSay(["ten"], true, PL.i)){ try{ if(navigator.vibrate) navigator.vibrate(60); }catch(e){} } else lpTenCue(s); }
+    if(s && s.k === "work" && !s.ph && PL.segTotal >= 30 && !PL.halfSaid && left <= PL.segTotal / 2 && left > 12){
+      PL.halfSaid = 1;
+      if(s.round === 1) coachSay(["halfway"], false, PL.i);
+      else if(Date.now() - _coachEncAt > 150000 && Math.random() < 0.5){ _coachEncAt = Date.now(); coachSay(["enc" + (1 + Math.floor(Math.random() * 4))], false, PL.i); }
+    }
     if(s && s.ph){
       var phn = lpPhaseAt(s, left), pi = phn ? phn.i : 0;
       if(PL.lastPh != null && pi !== PL.lastPh){
-        if(pi === 1){ tone(660, 0.16, 0.4); tone(990, 0.2, 0.4, 0.18); say("Switch. " + s.ph[2].n + " next."); }
-        else if(pi === 2){ tone(880, 0.14, 0.4); tone(1320, 0.2, 0.4, 0.16); say(s.ph[2].n + ". Go."); }
+        if(pi === 1){ if(!coachSay([coachSideKey(s, "switch")], true, PL.i)){ tone(660, 0.16, 0.4); tone(990, 0.2, 0.4, 0.18); } }
+        else if(pi === 2){ tone(880, 0.14, 0.4); tone(1320, 0.2, 0.4, 0.16); }
       }
       PL.lastPh = pi;
     }
-    if(s.half && !PL.halfDone && left <= PL.segTotal / 2 && left > 3){ PL.halfDone = true; tone(660, 0.18, 0.35); tone(990, 0.22, 0.35, 0.2); say("Switch sides."); }
+    if(s.half && !PL.halfDone && left <= PL.segTotal / 2 && left > 3){ PL.halfDone = true; if(!coachSay(["switch_side"], true, PL.i)){ tone(660, 0.18, 0.35); tone(990, 0.22, 0.35, 0.2); } }
   }
   if(left <= 0){
     if(s && s.k === "treadmill" && PL.walkTimer){
@@ -6144,8 +6247,8 @@ function plMarkWarmPass(natural, jumped){
 }
 function plAdvance(natural, jumped){
   plMarkWork(natural); plMarkWarmPass(natural, jumped);
-  if(PL.i >= PL.S.length - 1){ beepGo(); return plFinish(false); }
-  if(natural) beepGo();
+  if(PL.i >= PL.S.length - 1){ if(!(coachOn() && COACH_BUF.complete)) beepGo(); return plFinish(false); }
+  if(natural){ var nseg = PL.S[PL.i + 1]; if(coachKeysFor(nseg).length && COACH_BUF[coachKeysFor(nseg)[0]]) pulseCue("go", "GO", "Go"); else beepGo(); }
   plSetSeg(PL.i + 1, natural);
   plSegRender(); plUpdate();
   lpMaybeIntro();
@@ -6186,10 +6289,29 @@ function lpJumpTo(i){
   var secJ = lpSecOf(PL.i); PL.introSeen = PL.introSeen || {}; if(secJ) PL.introSeen[secJ.gi] = 1;
   lpMaybeIntro();
   if(PL.S[PL.i].k !== "treadmill" && PL.paused && !PL.holdForWalk){ PL.paused = false; PL.endAt = Date.now() + (PL.left || PL.S[PL.i].secs) * 1000; plRun(); plSegRender(); plUpdate(true); }
+  /* v7.1.7: a jump made while paused or from a section intro cleared "paused" above without starting the clock, so the timer froze */
+  if(!PL.paused && !PL.iv && !PL.intro){ PL.endAt = Date.now() + (PL.S[PL.i].secs) * 1000; plRun(); plUpdate(true); }
 }
+/* v7.1.7 watchdog: if any path leaves the workout "running" with no clock, restart the clock where it was */
+setInterval(function(){ if(PL && PL.started && !PL.paused && !PL.iv && !PL.intro && !PL.finished && $id("pbody") && !(PL.S[PL.i] && PL.S[PL.i].k === "treadmill" && !PL.walkTimer)){ PL.endAt = Date.now() + Math.max(1, PL.left || 0) * 1000; plRun(); } }, 1000);
 // v7.01: Instagram never autoplays its embeds, so "Demo" brings the video to the front and points at Instagram's own ▶.
+/* v7.1.7: demo sheet: the move's own clip, big and looping, with its cue (replaces the old Instagram-era "tap the ▶" hint) */
+function lpDemoSheet(x){
+  var c = aiClipForSeg(x); if(!x) return;
+  var old = $id("lpDemoSheet"); if(old) lpDemoClose();
+  var d = document.createElement("div"); d.id = "lpDemoSheet"; d.className = "lp-demosheet";
+  d.innerHTML = '<div class="ds-v">' + (c ? '<video class="ds-video" muted playsinline webkit-playsinline loop autoplay preload="auto" disablepictureinpicture src="'+c.src+'"'+(c.poster ? ' poster="'+c.poster+'"' : '')+'></video>' : '') + '</div>' +
+    '<div class="ds-txt"><div class="ds-k">DEMO</div><div class="ds-n">'+esc(moveName(x))+'</div><div class="ds-c">'+esc(lpCue(x))+'</div></div>' +
+    '<button class="ds-x" id="lpDemoX" aria-label="Close demo">✕</button>';
+  document.body.appendChild(d);
+  var v = d.querySelector("video"); if(v){ v.muted = true; v.defaultMuted = true; try{ var pp = v.play(); if(pp && pp.catch) pp.catch(function(){}); }catch(e){} }
+  d.addEventListener("click", function(e){ e.stopPropagation(); lpDemoClose(); });
+}
+function lpDemoClose(){ var d = $id("lpDemoSheet"); if(!d) return; var v = d.querySelector("video"); if(v){ try{ v.pause(); v.removeAttribute("src"); v.load(); }catch(e){} } d.remove(); }
 function lpShowDemo(){
   if(!PL) return;
+  if(PL.paused && !(PL.S[PL.i] && PL.S[PL.i].k === "treadmill" && !PL.walkTimer)) plResume();
+  return lpDemoSheet(plDisplaySeg());
   if(PL.paused && !(PL.S[PL.i] && PL.S[PL.i].k === "treadmill" && !PL.walkTimer)) plResume();
   var f = $id("ighero"); if(f) loadIgHero();
   var pb = $id("pbody"); if(!pb) return;
@@ -6241,14 +6363,21 @@ function plFillSegs(){
     else groups[groups.length-1].end = i;
   }
   if(!groups.length) return;
-  var idx = PL.i, html = "";
+  var idx = PL.i, html = "", curG = null;
   for(var g=0;g<groups.length;g++){
     var G = groups[g], cls = "", pct = 0;
     if(idx > G.end){ cls = "on"; pct = 100; }
-    else if(idx >= G.start){ cls = "cur"; pct = Math.round((idx - G.start + 1) / (G.end - G.start + 1) * 100); }
-    html += '<span class="seg '+cls+'"><i style="width:'+pct+'%"></i></span>';
+    else if(idx >= G.start){ cls = "cur"; curG = G; }
+    html += '<span class="seg '+cls+'"><i style="width:'+(cls === "cur" ? 0 : pct)+'%"></i></span>';
   }
   if(wrap._h !== html){ wrap._h = html; wrap.innerHTML = html; }   /* v7.1.5: was rewritten 5x a second */
+  /* v7.1.7 (Ladder): the lime dot glides with time through the current section (elapsed seconds / section seconds), width only, no DOM rewrite */
+  if(curG){
+    var tot = 0, el = 0, segLeft = PL.paused ? PL.left : Math.max(0, (PL.endAt - Date.now()) / 1000);
+    for(var q = curG.start; q <= curG.end; q++){ var sq = PL.S[q].secs || 0; tot += sq; if(q < idx) el += sq; else if(q === idx) el += Math.max(0, Math.min(sq, (PL.segTotal || sq) - segLeft)); }
+    var w = tot > 0 ? Math.max(1.5, Math.min(100, el / tot * 100)) : 0, ci = wrap.querySelector(".seg.cur i");
+    if(ci){ var ws = w.toFixed(1) + "%"; if(ci.style.width !== ws) ci.style.width = ws; }
+  }
 }
 function plDemo(x){
   var top = plTopHtml();
@@ -6310,7 +6439,7 @@ function lpRepInfo(x){
   if(x.burn || x.amrap || x.chal) return {n: "MAX", l: "reps"};
   var r0 = setReps(p, x.round), m = /\d+/.exec(r0 == null ? "" : String(r0));
   if(!m) return null;
-  return {n: m[0], l: "reps" + (p.each ? " / " + p.each : "")};
+  return {n: m[0], l: "reps" + (p.each ? " / " + p.each : (x.ph ? " / " + (x.uniWord || "side") : ""))};
 }
 function lpCountTxt(x){
   if(!x) return "";
@@ -6695,14 +6824,17 @@ function isBreakSeg(s){ return !!s && (s.k === "rest" || s.k === "trans"); }
 function lpMenuOpen(){
   var pb = $id("pbody"); if(!pb || !PL) return;
   lpMenuClose();
-  if(!PL.paused && !(PL.S[PL.i] && PL.S[PL.i].k === "treadmill" && !PL.walkTimer)) plPause();
+  PL._menuPaused = 0;
+  if(!PL.paused && !(PL.S[PL.i] && PL.S[PL.i].k === "treadmill" && !PL.walkTimer)){ plPause(); PL._menuPaused = 1; }
   var x = plDisplaySeg(), ref = swapRefFromSeg(x);
   var m = document.createElement("div"); m.className = "lp-menu"; m.id = "lpMenu";
   m.innerHTML = '<div class="mrow3">' +
     '<button class="m3" data-m="swap"'+(ref ? '' : ' disabled style="opacity:.4"')+'><i>⇄</i>Swap move</button>' +
     '<button class="m3" data-m="sound"><i>'+(soundOn() ? '🔊' : '🔇')+'</i>Sound cues '+(soundOn() ? 'on' : 'off')+'</button>' +
     '<button class="m3" data-m="guide"><i>ⓘ</i>Gesture guide</button></div>' +
+    '<button class="mi" data-m="demo"><i>▶</i>Watch demo · '+esc(moveName(x))+'</button>' +
 
+    '<button class="mi" data-m="coach"><i>'+(coachOn() ? '🗣️' : '🤐')+'</i>Coach voice: '+(coachOn() ? 'on' : 'off')+'</button>' +
     '<button class="mi" data-m="loud"><i>'+(loudOn() ? '📢' : '🔕')+'</i>Cues in silent mode: '+(loudOn() ? 'on' : 'off')+'</button>' +
     '<button class="mi" data-m="journal"><i>▤</i>Journal · workout list</button>' +
     '<button class="mi" data-m="complete"><i>✔</i>Complete Workout</button>' +
@@ -6710,8 +6842,12 @@ function lpMenuOpen(){
   pb.appendChild(m);
   m.querySelectorAll("[data-m]").forEach(function(b){ b.onclick = function(e){
     e.stopPropagation(); var a = b.dataset.m; lpMenuClose();
-    if(a === "swap"){ if(ref) openSwap(PL.key, ref); }
+    /* v7.1.7: the menu pauses the workout; a quick setting change or a swap picks the timer back up, the Journal/guide/exit keep it paused */
+    var mp = PL._menuPaused; PL._menuPaused = 0;
+    if(mp && /^(sound|coach|loud)$/.test(a)) setTimeout(function(){ if(PL && PL.paused) plResume(); }, 0);
+    if(a === "swap"){ if(ref){ PL._resumeOnModalClose = mp; openSwap(PL.key, ref); } else if(mp) plResume(); }
     else if(a === "sound"){ setSound(!soundOn()); if(soundOn()){ primeAudio(); beepTick(); } }
+    else if(a === "coach"){ setCoach(!load("mw_coach", 1)); toast(load("mw_coach", 1) ? "🗣️ Coach voice on" : "🤐 Coach voice off · beeps only"); if(load("mw_coach", 1)) setTimeout(function(){ coachSay(["go"], true); }, 400); }
     else if(a === "loud"){ setLoud(!loudOn()); toast(loudOn() ? "📢 Cues play in silent mode" : "🔕 Cues follow the silent switch · music keeps playing"); if(soundOn()) beepTick(); }
     else if(a === "guide"){ lpHowToShow(null); }
     else if(a === "demo"){ lpShowDemo(); }
@@ -6721,7 +6857,7 @@ function lpMenuOpen(){
   }; });
   setTimeout(function(){ document.addEventListener("pointerdown", lpMenuOutside, true); }, 0);
 }
-function lpMenuOutside(e){ var m = $id("lpMenu"); if(m && !m.contains(e.target) && !(e.target.closest && e.target.closest("#pmore"))) lpMenuClose(); }
+function lpMenuOutside(e){ var m = $id("lpMenu"); if(m && !m.contains(e.target) && !(e.target.closest && e.target.closest("#pmore"))){ lpMenuClose(); if(PL && PL._menuPaused){ PL._menuPaused = 0; if(PL.paused){ plResume(); e.stopPropagation(); e.preventDefault && e.preventDefault(); window._lpSt = null; } } } }
 function lpMenuClose(){ var m = $id("lpMenu"); if(m) m.remove(); document.removeEventListener("pointerdown", lpMenuOutside, true); }
 function lpSaveDialog(){
   var pb = $id("pbody") || app; if(!PL) return;
@@ -6756,7 +6892,7 @@ function lpHowToShow(done){
 function clipForSeg(x){ return aiClipForSeg(x); }
 // v7.1: AI-generated demo clips (approved), built in from ai_demos/ai_demos.json by build.py: {key:{src,poster,ok,note}}.
 // Keys: exercise id (e.g. "hipThrustMachine"), "wu:<warm-up id>" or the move's display name. Only entries with ok !== false are used.
-var AI_DEMOS = {"wu:scap": {"src": "ai_demos/wu-scap.mp4", "poster": "ai_demos/wu-scap.jpg"}, "wu:arms": {"src": "ai_demos/wu-arms.mp4", "poster": "ai_demos/wu-arms.jpg"}, "inclinePushup": {"src": "ai_demos/inclinePushup.mp4", "poster": "ai_demos/inclinePushup.jpg"}, "machineShoulder": {"src": "ai_demos/machineShoulder.mp4", "poster": "ai_demos/machineShoulder.jpg"}, "machineRow": {"src": "ai_demos/machineRow.mp4", "poster": "ai_demos/machineRow.jpg"}, "smithUprightRow": {"src": "ai_demos/smithUprightRow.mp4", "poster": "ai_demos/smithUprightRow.jpg"}, "tricepMachine": {"src": "ai_demos/tricepMachine.mp4", "poster": "ai_demos/tricepMachine.jpg"}, "declineCrunch": {"src": "ai_demos/declineCrunch.mp4", "poster": "ai_demos/declineCrunch.jpg"}, "birdDog": {"src": "ai_demos/birdDog.mp4", "poster": "ai_demos/birdDog.jpg"}, "treadmill": {"src": "ai_demos/treadmill.mp4", "poster": "ai_demos/treadmill.jpg"}, "bridge": {"src": "ai_demos/bridge.mp4", "poster": "ai_demos/bridge.jpg"}, "wu:squat": {"src": "ai_demos/wu-squat.mp4", "poster": "ai_demos/wu-squat.jpg"}, "legPress": {"src": "ai_demos/legPress.mp4", "poster": "ai_demos/legPress.jpg"}, "deadliftMachine": {"src": "ai_demos/deadliftMachine.mp4", "poster": "ai_demos/deadliftMachine.jpg"}, "inclineMachine": {"src": "ai_demos/inclineMachine.mp4", "poster": "ai_demos/inclineMachine.jpg"}, "pullup": {"src": "ai_demos/pullup.mp4", "poster": "ai_demos/pullup.jpg"}, "legCurl": {"src": "ai_demos/legCurl.mp4", "poster": "ai_demos/legCurl.jpg"}, "curtsyLunge": {"src": "ai_demos/curtsyLunge.mp4", "poster": "ai_demos/curtsyLunge.jpg"}, "wu:hinge": {"src": "ai_demos/wu-hinge.mp4", "poster": "ai_demos/wu-hinge.jpg"}, "hipThrustMachine": {"src": "ai_demos/hipThrustMachine.mp4", "poster": "ai_demos/hipThrustMachine.jpg"}, "smithSplitSquat": {"src": "ai_demos/smithSplitSquat.mp4", "poster": "ai_demos/smithSplitSquat.jpg"}, "dbRdl": {"src": "ai_demos/dbRdl.mp4", "poster": "ai_demos/dbRdl.jpg"}, "backExt": {"src": "ai_demos/backExt.mp4", "poster": "ai_demos/backExt.jpg"}, "abduction": {"src": "ai_demos/abduction.mp4", "poster": "ai_demos/abduction.jpg"}, "pulldown": {"src": "ai_demos/pulldown.mp4", "poster": "ai_demos/pulldown.jpg"}, "machineChest": {"src": "ai_demos/machineChest.mp4", "poster": "ai_demos/machineChest.jpg"}, "highRow": {"src": "ai_demos/highRow.mp4", "poster": "ai_demos/highRow.jpg"}, "machineLateral": {"src": "ai_demos/machineLateral.mp4", "poster": "ai_demos/machineLateral.jpg"}, "preacherCurl": {"src": "ai_demos/preacherCurl.mp4", "poster": "ai_demos/preacherCurl.jpg"}, "dipMachine": {"src": "ai_demos/dipMachine.mp4", "poster": "ai_demos/dipMachine.jpg"}, "smithHipThrust": {"src": "ai_demos/smithHipThrust.mp4", "poster": "ai_demos/smithHipThrust.jpg"}, "beltSquat": {"src": "ai_demos/beltSquat.mp4", "poster": "ai_demos/beltSquat.jpg"}, "slHipThrust": {"src": "ai_demos/slHipThrust.mp4", "poster": "ai_demos/slHipThrust.jpg"}, "smithRdl": {"src": "ai_demos/smithRdl.mp4", "poster": "ai_demos/smithRdl.jpg"}, "hipExtMachine": {"src": "ai_demos/hipExtMachine.mp4", "poster": "ai_demos/hipExtMachine.jpg"}, "reverseLunge": {"src": "ai_demos/reverseLunge.mp4", "poster": "ai_demos/reverseLunge.jpg"}, "smithSumo": {"src": "ai_demos/smithSumo.mp4", "poster": "ai_demos/smithSumo.jpg"}, "lyingLegCurl": {"src": "ai_demos/lyingLegCurl.mp4", "poster": "ai_demos/lyingLegCurl.jpg"}, "hammerCurl": {"src": "ai_demos/hammerCurl.mp4", "poster": "ai_demos/hammerCurl.jpg"}, "machineSumo": {"src": "ai_demos/machineSumo.mp4", "poster": "ai_demos/machineSumo.jpg"}, "reversePecDeck": {"src": "ai_demos/reversePecDeck.mp4", "poster": "ai_demos/reversePecDeck.jpg"}, "plank": {"src": "ai_demos/plank.mp4", "poster": "ai_demos/plank.jpg"}, "adductor": {"src": "ai_demos/adductor.mp4", "poster": "ai_demos/adductor.jpg"}, "hackSquat": {"src": "ai_demos/hackSquat.mp4", "poster": "ai_demos/hackSquat.jpg"}, "standingHipThrust": {"src": "ai_demos/standingHipThrust.mp4", "poster": "ai_demos/standingHipThrust.jpg"}, "plateRussianTwist": {"src": "ai_demos/plateRussianTwist.mp4", "poster": "ai_demos/plateRussianTwist.jpg"}, "wu:chest": {"src": "ai_demos/wu-chest.mp4", "poster": "ai_demos/wu-chest.jpg"}, "wu:march": {"src": "ai_demos/wu-march.mp4", "poster": "ai_demos/wu-march.jpg"}, "pushup": {"src": "ai_demos/pushup.mp4", "poster": "ai_demos/pushup.jpg"}, "declinePushup": {"src": "ai_demos/declinePushup.mp4", "poster": "ai_demos/declinePushup.jpg"}, "dbShoulderPress": {"src": "ai_demos/dbShoulderPress.mp4", "poster": "ai_demos/dbShoulderPress.jpg"}, "ohp": {"src": "ai_demos/ohp.mp4", "poster": "ai_demos/ohp.jpg"}, "chestRow": {"src": "ai_demos/chestRow.mp4", "poster": "ai_demos/chestRow.jpg"}, "sarow": {"src": "ai_demos/sarow.mp4", "poster": "ai_demos/sarow.jpg"}, "lateral": {"src": "ai_demos/lateral.mp4", "poster": "ai_demos/lateral.jpg"}, "dbOverheadExt": {"src": "ai_demos/dbOverheadExt.mp4", "poster": "ai_demos/dbOverheadExt.jpg"}, "benchDip": {"src": "ai_demos/benchDip.mp4", "poster": "ai_demos/benchDip.jpg"}, "sideBend45": {"src": "ai_demos/sideBend45.mp4", "poster": "ai_demos/sideBend45.jpg"}, "crunch": {"src": "ai_demos/crunch.mp4", "poster": "ai_demos/crunch.jpg"}, "hollowHold": {"src": "ai_demos/hollowHold.mp4", "poster": "ai_demos/hollowHold.jpg"}, "deadbug": {"src": "ai_demos/deadbug.mp4", "poster": "ai_demos/deadbug.jpg"}, "toeTap": {"src": "ai_demos/toeTap.mp4", "poster": "ai_demos/toeTap.jpg"}, "bicycle": {"src": "ai_demos/bicycle.mp4", "poster": "ai_demos/bicycle.jpg"}, "slGluteBridge": {"src": "ai_demos/slGluteBridge.mp4", "poster": "ai_demos/slGluteBridge.jpg"}, "donkeyKick": {"src": "ai_demos/donkeyKick.mp4", "poster": "ai_demos/donkeyKick.jpg"}, "wu:cat": {"src": "ai_demos/wu-cat.mp4", "poster": "ai_demos/wu-cat.jpg"}, "goblet": {"src": "ai_demos/goblet.mp4", "poster": "ai_demos/goblet.jpg"}, "sumoSquat": {"src": "ai_demos/sumoSquat.mp4", "poster": "ai_demos/sumoSquat.jpg"}, "smithDeadlift": {"src": "ai_demos/smithDeadlift.mp4", "poster": "ai_demos/smithDeadlift.jpg"}, "deadlift": {"src": "ai_demos/deadlift.mp4", "poster": "ai_demos/deadlift.jpg"}, "incline": {"src": "ai_demos/incline.mp4", "poster": "ai_demos/incline.jpg"}, "dbBench": {"src": "ai_demos/dbBench.mp4", "poster": "ai_demos/dbBench.jpg"}, "slRdl": {"src": "ai_demos/slRdl.mp4", "poster": "ai_demos/slRdl.jpg"}, "splitSquat": {"src": "ai_demos/splitSquat.mp4", "poster": "ai_demos/splitSquat.jpg"}, "bss": {"src": "ai_demos/bss.mp4", "poster": "ai_demos/bss.jpg"}, "hipThrust": {"src": "ai_demos/hipThrust.mp4", "poster": "ai_demos/hipThrust.jpg"}, "splitSquatMachine": {"src": "ai_demos/splitSquatMachine.mp4", "poster": "ai_demos/splitSquatMachine.jpg"}, "rdl": {"src": "ai_demos/rdl.mp4", "poster": "ai_demos/rdl.jpg"}, "kickMachine": {"src": "ai_demos/kickMachine.mp4", "poster": "ai_demos/kickMachine.jpg"}, "bench": {"src": "ai_demos/bench.mp4", "poster": "ai_demos/bench.jpg"}, "dbCurl": {"src": "ai_demos/dbCurl.mp4", "poster": "ai_demos/dbCurl.jpg"}, "dbHipThrust": {"src": "ai_demos/dbHipThrust.mp4", "poster": "ai_demos/dbHipThrust.jpg"}, "lunge": {"src": "ai_demos/lunge.mp4", "poster": "ai_demos/lunge.jpg"}, "stepUp": {"src": "ai_demos/stepUp.mp4", "poster": "ai_demos/stepUp.jpg"}, "deficitSumo": {"src": "ai_demos/deficitSumo.mp4", "poster": "ai_demos/deficitSumo.jpg"}, "bearHold": {"src": "ai_demos/bearHold.mp4", "poster": "ai_demos/bearHold.jpg"}, "sidePlank": {"src": "ai_demos/sidePlank.mp4", "poster": "ai_demos/sidePlank.jpg"}, "legExt": {"src": "ai_demos/legExt.mp4", "poster": "ai_demos/legExt.jpg"}, "frogPump": {"src": "ai_demos/frogPump.mp4", "poster": "ai_demos/frogPump.jpg"}, "bandSideKick": {"src": "ai_demos/bandSideKick.mp4", "poster": "ai_demos/bandSideKick.jpg"}};
+var AI_DEMOS = {"wu:scap": {"src": "ai_demos/wu-scap.mp4", "poster": "ai_demos/wu-scap.jpg"}, "wu:arms": {"src": "ai_demos/wu-arms.mp4", "poster": "ai_demos/wu-arms.jpg"}, "inclinePushup": {"src": "ai_demos/inclinePushup.mp4", "poster": "ai_demos/inclinePushup.jpg"}, "machineShoulder": {"src": "ai_demos/machineShoulder.mp4", "poster": "ai_demos/machineShoulder.jpg"}, "machineRow": {"src": "ai_demos/machineRow.mp4", "poster": "ai_demos/machineRow.jpg"}, "smithUprightRow": {"src": "ai_demos/smithUprightRow.mp4", "poster": "ai_demos/smithUprightRow.jpg"}, "tricepMachine": {"src": "ai_demos/tricepMachine.mp4", "poster": "ai_demos/tricepMachine.jpg"}, "declineCrunch": {"src": "ai_demos/declineCrunch.mp4", "poster": "ai_demos/declineCrunch.jpg"}, "birdDog": {"src": "ai_demos/birdDog.mp4", "poster": "ai_demos/birdDog.jpg"}, "treadmill": {"src": "ai_demos/treadmill.mp4", "poster": "ai_demos/treadmill.jpg"}, "bridge": {"src": "ai_demos/bridge.mp4", "poster": "ai_demos/bridge.jpg"}, "wu:squat": {"src": "ai_demos/wu-squat.mp4", "poster": "ai_demos/wu-squat.jpg"}, "legPress": {"src": "ai_demos/legPress.mp4", "poster": "ai_demos/legPress.jpg"}, "deadliftMachine": {"src": "ai_demos/deadliftMachine.mp4", "poster": "ai_demos/deadliftMachine.jpg"}, "inclineMachine": {"src": "ai_demos/inclineMachine.mp4", "poster": "ai_demos/inclineMachine.jpg"}, "pullup": {"src": "ai_demos/pullup.mp4", "poster": "ai_demos/pullup.jpg"}, "legCurl": {"src": "ai_demos/legCurl.mp4", "poster": "ai_demos/legCurl.jpg"}, "curtsyLunge": {"src": "ai_demos/curtsyLunge.mp4", "poster": "ai_demos/curtsyLunge.jpg"}, "wu:hinge": {"src": "ai_demos/wu-hinge.mp4", "poster": "ai_demos/wu-hinge.jpg"}, "hipThrustMachine": {"src": "ai_demos/hipThrustMachine.mp4", "poster": "ai_demos/hipThrustMachine.jpg"}, "smithSplitSquat": {"src": "ai_demos/smithSplitSquat.mp4", "poster": "ai_demos/smithSplitSquat.jpg"}, "dbRdl": {"src": "ai_demos/dbRdl.mp4", "poster": "ai_demos/dbRdl.jpg"}, "backExt": {"src": "ai_demos/backExt.mp4", "poster": "ai_demos/backExt.jpg"}, "abduction": {"src": "ai_demos/abduction.mp4", "poster": "ai_demos/abduction.jpg"}, "pulldown": {"src": "ai_demos/pulldown.mp4", "poster": "ai_demos/pulldown.jpg"}, "machineChest": {"src": "ai_demos/machineChest.mp4", "poster": "ai_demos/machineChest.jpg"}, "highRow": {"src": "ai_demos/highRow.mp4", "poster": "ai_demos/highRow.jpg"}, "machineLateral": {"src": "ai_demos/machineLateral.mp4", "poster": "ai_demos/machineLateral.jpg"}, "preacherCurl": {"src": "ai_demos/preacherCurl.mp4", "poster": "ai_demos/preacherCurl.jpg"}, "dipMachine": {"src": "ai_demos/dipMachine.mp4", "poster": "ai_demos/dipMachine.jpg"}, "smithHipThrust": {"src": "ai_demos/smithHipThrust.mp4", "poster": "ai_demos/smithHipThrust.jpg"}, "beltSquat": {"src": "ai_demos/beltSquat.mp4", "poster": "ai_demos/beltSquat.jpg"}, "slHipThrust": {"src": "ai_demos/slHipThrust.mp4", "poster": "ai_demos/slHipThrust.jpg"}, "smithRdl": {"src": "ai_demos/smithRdl.mp4", "poster": "ai_demos/smithRdl.jpg"}, "hipExtMachine": {"src": "ai_demos/hipExtMachine.mp4", "poster": "ai_demos/hipExtMachine.jpg"}, "reverseLunge": {"src": "ai_demos/reverseLunge.mp4", "poster": "ai_demos/reverseLunge.jpg"}, "smithSumo": {"src": "ai_demos/smithSumo.mp4", "poster": "ai_demos/smithSumo.jpg"}, "lyingLegCurl": {"src": "ai_demos/lyingLegCurl.mp4", "poster": "ai_demos/lyingLegCurl.jpg"}, "hammerCurl": {"src": "ai_demos/hammerCurl.mp4", "poster": "ai_demos/hammerCurl.jpg"}, "machineSumo": {"src": "ai_demos/machineSumo.mp4", "poster": "ai_demos/machineSumo.jpg"}, "reversePecDeck": {"src": "ai_demos/reversePecDeck.mp4", "poster": "ai_demos/reversePecDeck.jpg"}, "plank": {"src": "ai_demos/plank.mp4", "poster": "ai_demos/plank.jpg"}, "adductor": {"src": "ai_demos/adductor.mp4", "poster": "ai_demos/adductor.jpg"}, "hackSquat": {"src": "ai_demos/hackSquat.mp4", "poster": "ai_demos/hackSquat.jpg"}, "standingHipThrust": {"src": "ai_demos/standingHipThrust.mp4", "poster": "ai_demos/standingHipThrust.jpg"}, "plateRussianTwist": {"src": "ai_demos/plateRussianTwist.mp4", "poster": "ai_demos/plateRussianTwist.jpg"}, "wu:chest": {"src": "ai_demos/wu-chest.mp4", "poster": "ai_demos/wu-chest.jpg"}, "wu:march": {"src": "ai_demos/wu-march.mp4", "poster": "ai_demos/wu-march.jpg"}, "pushup": {"src": "ai_demos/pushup.mp4", "poster": "ai_demos/pushup.jpg"}, "declinePushup": {"src": "ai_demos/declinePushup.mp4", "poster": "ai_demos/declinePushup.jpg"}, "dbShoulderPress": {"src": "ai_demos/dbShoulderPress.mp4", "poster": "ai_demos/dbShoulderPress.jpg"}, "ohp": {"src": "ai_demos/ohp.mp4", "poster": "ai_demos/ohp.jpg"}, "chestRow": {"src": "ai_demos/chestRow.mp4", "poster": "ai_demos/chestRow.jpg"}, "sarow": {"src": "ai_demos/sarow.mp4", "poster": "ai_demos/sarow.jpg"}, "lateral": {"src": "ai_demos/lateral.mp4", "poster": "ai_demos/lateral.jpg"}, "dbOverheadExt": {"src": "ai_demos/dbOverheadExt.mp4", "poster": "ai_demos/dbOverheadExt.jpg"}, "benchDip": {"src": "ai_demos/benchDip.mp4", "poster": "ai_demos/benchDip.jpg"}, "sideBend45": {"src": "ai_demos/sideBend45.mp4", "poster": "ai_demos/sideBend45.jpg"}, "crunch": {"src": "ai_demos/crunch.mp4", "poster": "ai_demos/crunch.jpg"}, "hollowHold": {"src": "ai_demos/hollowHold.mp4", "poster": "ai_demos/hollowHold.jpg"}, "deadbug": {"src": "ai_demos/deadbug.mp4", "poster": "ai_demos/deadbug.jpg"}, "toeTap": {"src": "ai_demos/toeTap.mp4", "poster": "ai_demos/toeTap.jpg"}, "bicycle": {"src": "ai_demos/bicycle.mp4", "poster": "ai_demos/bicycle.jpg"}, "slGluteBridge": {"src": "ai_demos/slGluteBridge.mp4", "poster": "ai_demos/slGluteBridge.jpg"}, "donkeyKick": {"src": "ai_demos/donkeyKick.mp4", "poster": "ai_demos/donkeyKick.jpg"}, "wu:cat": {"src": "ai_demos/wu-cat.mp4", "poster": "ai_demos/wu-cat.jpg"}, "goblet": {"src": "ai_demos/goblet.mp4", "poster": "ai_demos/goblet.jpg"}, "sumoSquat": {"src": "ai_demos/sumoSquat.mp4", "poster": "ai_demos/sumoSquat.jpg"}, "smithDeadlift": {"src": "ai_demos/smithDeadlift.mp4", "poster": "ai_demos/smithDeadlift.jpg"}, "deadlift": {"src": "ai_demos/deadlift.mp4", "poster": "ai_demos/deadlift.jpg"}, "incline": {"src": "ai_demos/incline.mp4", "poster": "ai_demos/incline.jpg"}, "dbBench": {"src": "ai_demos/dbBench.mp4", "poster": "ai_demos/dbBench.jpg"}, "slRdl": {"src": "ai_demos/slRdl.mp4", "poster": "ai_demos/slRdl.jpg"}, "splitSquat": {"src": "ai_demos/splitSquat.mp4", "poster": "ai_demos/splitSquat.jpg"}, "bss": {"src": "ai_demos/bss.mp4", "poster": "ai_demos/bss.jpg"}, "hipThrust": {"src": "ai_demos/hipThrust.mp4", "poster": "ai_demos/hipThrust.jpg"}, "splitSquatMachine": {"src": "ai_demos/splitSquatMachine.mp4", "poster": "ai_demos/splitSquatMachine.jpg"}, "rdl": {"src": "ai_demos/rdl.mp4", "poster": "ai_demos/rdl.jpg"}, "kickMachine": {"src": "ai_demos/kickMachine.mp4", "poster": "ai_demos/kickMachine.jpg"}, "bench": {"src": "ai_demos/bench.mp4", "poster": "ai_demos/bench.jpg"}, "dbCurl": {"src": "ai_demos/dbCurl.mp4", "poster": "ai_demos/dbCurl.jpg"}, "dbHipThrust": {"src": "ai_demos/dbHipThrust.mp4", "poster": "ai_demos/dbHipThrust.jpg"}, "lunge": {"src": "ai_demos/lunge.mp4", "poster": "ai_demos/lunge.jpg"}, "stepUp": {"src": "ai_demos/stepUp.mp4", "poster": "ai_demos/stepUp.jpg"}, "deficitSumo": {"src": "ai_demos/deficitSumo.mp4", "poster": "ai_demos/deficitSumo.jpg"}, "bearHold": {"src": "ai_demos/bearHold.mp4", "poster": "ai_demos/bearHold.jpg"}, "sidePlank": {"src": "ai_demos/sidePlank.mp4", "poster": "ai_demos/sidePlank.jpg"}, "legExt": {"src": "ai_demos/legExt.mp4", "poster": "ai_demos/legExt.jpg"}, "frogPump": {"src": "ai_demos/frogPump.mp4", "poster": "ai_demos/frogPump.jpg"}, "bandSideKick": {"src": "ai_demos/bandSideKick.mp4", "poster": "ai_demos/bandSideKick.jpg"}, "kbDeadlift": {"src": "ai_demos/kbDeadlift.mp4", "poster": "ai_demos/kbDeadlift.jpg"}, "suitcaseCarry": {"src": "ai_demos/suitcaseCarry.mp4", "poster": "ai_demos/suitcaseCarry.jpg"}, "trapCarry": {"src": "ai_demos/trapCarry.mp4", "poster": "ai_demos/trapCarry.jpg"}, "cableAbduction": {"src": "ai_demos/cableAbduction.mp4", "poster": "ai_demos/cableAbduction.jpg"}, "clamshell": {"src": "ai_demos/clamshell.mp4", "poster": "ai_demos/clamshell.jpg"}, "wu:fig4": {"src": "ai_demos/wu-fig4.mp4", "poster": "ai_demos/wu-fig4.jpg"}, "wu:child": {"src": "ai_demos/wu-child.mp4", "poster": "ai_demos/wu-child.jpg"}, "wu:ham": {"src": "ai_demos/wu-ham.mp4", "poster": "ai_demos/wu-ham.jpg"}};
 function clipKeyOf(x){ if(!x) return ""; if(x.ex) return x.ex; if(x.wu) return "wu:" + x.wu; return ""; }
 function aiClipForSeg(x){
   if(!x) return null;
@@ -6903,7 +7039,7 @@ function lpBack(){ if(!PL) return; primeAudio(); plBack(); }
 function lpTogglePause(){ if(!PL) return; if(PL.paused) plResume(); else plPause(); }
 function lpReplay(){
   if(!PL) return; var s = PL.S[PL.i]; if(!s || s.k === "treadmill") return;
-  PL.left = PL.segTotal; PL.endAt = Date.now() + PL.segTotal * 1000; PL.halfDone = false; PL.lastWhole = null; PL.lastPh = null;
+  PL.left = PL.segTotal; PL.endAt = Date.now() + PL.segTotal * 1000; PL.halfDone = false; PL.halfSaid = 0; PL.lastWhole = null; PL.lastPh = null;
   var f = $id("ighero"); if(f && f.getAttribute("src")){ f.classList.remove("on"); f.setAttribute("src", f.getAttribute("data-ig")); }
   toast("↺ Replaying this " + (s.k === "rest" ? "rest" : "move"));
   plPersist(true); plUpdate(true);
@@ -6942,8 +7078,15 @@ function lpBindGestures(root){
     if(getSt().hz){ getSt().dx = dx; lpDragSet(dx); }
   };
   var down = function(e){ setSt({x:e.clientX, y:e.clientY, t:Date.now()}); try{ e.target.setPointerCapture(e.pointerId); }catch(x){} };
+  if(!window._lpForeignDown){ window._lpForeignDown = 1;
+    /* v7.1.7: a new touch that starts outside the gesture layer cancels any half-finished gesture */
+    document.addEventListener("pointerdown", function(e){ var t = e.target; if(!(t && t.closest && t.closest(".lpg, #ppz, #pintro"))) window._lpSt = null; }, true);
+  }
   var up = function(e){
     if(!getSt()) return; var dx = e.clientX - getSt().x, dy = e.clientY - getSt().y, dt = Date.now() - getSt().t; setSt(null);
+    /* v7.1.7: a touch whose release never arrived (iOS home swipe, notification, alert) left a stale start point, so the NEXT tap anywhere
+       (the … button, a Journal row) was read as a long swipe and skipped a move or opened the Journal. Stale or foreign releases are ignored. */
+    if(dt > 2500 || (e.target && e.target.closest && e.target.closest("#pmore, .lp-menu, .lp-journal, #pjr, .jr-in, .lp-ncard button, #pbar, .sheet, .modal, button") && !(e.target.closest(".lpg, #ppz, #pintro")))){ lpDragEnd(0); return; }
     var flick = dt < 250 && Math.abs(dx) > 28;
     if((Math.abs(dx) > 45 || flick) && Math.abs(dx) > Math.abs(dy) * 1.3){ if(tapT){ clearTimeout(tapT); tapT = null; }
       if(PL && PL.intro && dx < 0){ lpDragEnd(0); return lpIntroEnd(); }
@@ -7047,7 +7190,7 @@ function plUpdate(full){
   }
   var total = tlSecs(PL.S) + PL.extra, el = before + (curMove && PL.done[PL.i] ? PL.segTotal : (PL.segTotal - left));
   var uph = s && s.ph && PL.segTotal === s.secs ? lpPhaseAt(s, left) : null;
-  var t = $id("ringT"); if(t){ var ft = fmt(uph ? uph.left : left); if(t.textContent !== ft) t.textContent = ft; }
+  var t = $id("ringT"); if(t){ var ft = fmt(uph ? uph.left : left); if(t.textContent !== ft){ t.textContent = ft; if(!PL.paused && !document.hidden){ t.classList.remove("tk"); void t.offsetWidth; t.classList.add("tk"); } } }
   if(uph){
     var sd = $id("lpSide"); if(sd){ lpTxt(sd, uph.p.n); var sk = uph.p.k; if(sd.dataset.k !== sk){ sd.dataset.k = sk; sd.className = "lp-sidetag k" + sk; } }
     var pnm = document.querySelector("#pbar .pname"); if(pnm) lpTxt(pnm, moveName(s) + " \u2022 " + (uph.i === 1 ? "Switch" : uph.p.n.split(" ")[0]));
@@ -7165,7 +7308,7 @@ function lpJournalRender(fromSeg){
     var st = isNow ? '<span class="jr-st now">Now</span>' : (doneAll ? '<span class="jr-st ok">✓ Done</span>' : (isSkip ? '<span class="jr-st sk">Skipped</span>' : '<span class="jr-st">Up next</span>'));
     var goTo = m.segs.filter(function(si){ return !PL.done[si]; })[0]; if(goTo == null) goTo = m.segs[0];
     h += '<div class="jr-row'+(m === cur ? ' sel' : '')+(isSkip ? ' skipped' : '')+'" data-jmove="'+esc(m.key)+'">'+lpThumb(m.x)+'<div class="jr-m"><div class="jr-n">'+esc(moveName(m.x))+(m.x.ph ? ' <span class="jr-lw jr-sides">Left · Right</span>' : '')+(lw ? ' <span class="jr-lw">'+lw.w+' lb</span>' : '')+'</div><div class="jr-st-l">'+st+'</div><div class="jr-cs">'+circles+'</div></div>' +
-      (swapRefFromSeg(m.x) ? '<button class="jr-sw jr-swchip" data-jswap="'+m.segs[0]+'" aria-label="Swap exercise">⇄ Swap</button>' : '') + '</div>';
+      ('<button class="jr-sw jr-swchip" data-jdemo="'+m.segs[0]+'" aria-label="Watch demo">▶ Demo</button>') + (swapRefFromSeg(m.x) ? '<button class="jr-sw jr-swchip" data-jswap="'+m.segs[0]+'" aria-label="Swap exercise">⇄ Swap</button>' : '') + '</div>';
     var lastSeg = m.segs[m.segs.length-1];
     (restAfter[lastSeg] || []).forEach(function(ri){ var rs = PL.S[ri]; h += '<div class="jr-restrow'+(ri === curIdx ? ' cur' : '')+'"><span class="jr-rx">Rest</span><span>'+rs.secs+' secs'+(rs.warmRest ? ' · then the first exercise' : '')+'</span></div>'; });
   });
@@ -7204,6 +7347,7 @@ function lpJournalRender(fromSeg){
     var go = m.segs.filter(function(si){ return !PL.done[si]; })[0]; if(go == null) go = m.segs[0];
     lpJumpTo(go);
   }; });
+  j.querySelectorAll("[data-jdemo]").forEach(function(b){ b.onclick = function(e){ e.stopPropagation(); lpDemoSheet(PL.S[+b.dataset.jdemo]); }; });
   j.querySelectorAll("[data-jswap]").forEach(function(b){ b.onclick = function(e){ e.stopPropagation(); var ref = swapRefFromSeg(PL.S[+b.dataset.jswap]); if(ref){ lpJournalClose(); openSwap(PL.key, ref); } }; });
   j.querySelectorAll("[data-jgo]").forEach(function(b){ b.onclick = function(e){ e.stopPropagation(); lpJumpTo(+b.dataset.jgo); }; });
   j.querySelectorAll("[data-secgo]").forEach(function(b){ b.onclick = function(e){ e.stopPropagation(); var t = +b.dataset.secgo; while(t < PL.S.length && isBreakSeg(PL.S[t])) t++; PL.introSeen = PL.introSeen || {}; var sec = lpSecOf(t); if(sec) delete PL.introSeen[sec.gi]; lpJumpTo(t); }; });
@@ -7361,7 +7505,7 @@ function plStart(d){
   PL.started = true; PL.paused = false; PL.startedAt = Date.now(); PL.day = ymd(); PL.seen = {}; PL.seen[PL.i] = 1;
   plSetSeg(0, false, true);
   var s0 = PL.S[0];
-  say("Let's go! " + d.title + ". " + (s0 && (s0.k === "warm" || s0.k === "cool") ? "Warm-up. " + moveName(s0) + ", " + secWords(s0.secs) + "." : ""));
+  coachPreload(COACH_CORE); coachSegStart(s0);
   window.onscroll = null; app.classList.remove("lpcov-on");
   PL.demoKey = null; app.innerHTML = '<div id="pdemo"></div><div id="pbody"></div><div id="pjr" class="jr"></div>'; window.scrollTo(0,0);
   plSegRender(); plUpdate(true); plRun();
@@ -7395,7 +7539,7 @@ function plFinish(partial){
   var sess = {date:ymd(), day:d.base, key:d.key, title:d.title, secs:Math.round(PL.active/1000), moves:PL.moves, of:works, sets:PL.moves, ex:Object.keys(PL.exDone).length, partial:!!partial, at:Date.now(), chal:PL.chal || null, vol:Math.round(vol), reps:reps, walk:todayWalkMins()};
   var l = load("mw_sessions", []); if(!Array.isArray(l)) l = []; l.push(sess); save("mw_sessions", l.slice(-150)); save("mw_last_session", sess);
   stopPlayer(); PL = null; plClearPlay(); stepClear();
-  say(partial ? "Nice work. That counts." : "You did it! What a workout.");
+  coachSay(["complete"], true);
   go("#day=" + d.key + "&done=1");
 }
 function lpBadgeSvg(n){
