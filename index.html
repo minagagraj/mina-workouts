@@ -3225,7 +3225,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 15, 2026 10:09 PM ET";
+var BUILD = "Dec 15, 2026 10:21 PM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
@@ -6007,6 +6007,14 @@ function coachKeysFor(s){
   }
   return [];
 }
+/* v7.1.8: the new, longer rest line can still be playing 1.7 s in, and a non-priority line would be dropped.
+   So "Next up" waits (up to ~4 s more) until the coach is free, only while the same rest is still on screen. */
+function coachNextWhenFree(nk, i, n){
+  if(!PL || PL.i !== i || PL.paused) return;
+  if(coachBusy() && n < 27){ setTimeout(function(){ coachNextWhenFree(nk, i, n + 1); }, 150); return; }
+  if(PL.left != null && PL.left < (COACH_LEN[nk] || 3) + 1) return;   /* not enough rest left: skip rather than run into the next move */
+  coachSay([nk], false, i);
+}
 function coachSegStart(s){
   var i = PL ? PL.i : null, keys = coachKeysFor(s);
   if(keys.length) coachSay(keys, true, i);
@@ -6014,7 +6022,7 @@ function coachSegStart(s){
   var nx = s && s.nx != null ? PL.S[s.nx] : null;
   if((s.k === "rest" || s.k === "trans") && nx && (s.moveRest || s.groupStart || s.warmRest || !s.setRest)){
     var nk = coachNextKey(nx); coachLoad(nk);
-    setTimeout(function(){ if(PL && PL.i === i && !PL.paused) coachSay([nk], false, i); }, 1700);
+    setTimeout(function(){ coachNextWhenFree(nk, i, 0); }, 1700);
   }
   /* warm the cache for the next rest's "Next up" line */
   for(var j = (i || 0) + 1; PL && j < PL.S.length && j < (i || 0) + 6; j++){ var sj = PL.S[j]; if(sj.k === "rest" && sj.nx != null){ coachLoad(coachNextKey(PL.S[sj.nx])); break; } }
