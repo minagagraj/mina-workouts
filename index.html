@@ -3162,7 +3162,8 @@ var DAY_MEAL_OVERRIDES = {
     s2: {t:"2 boiled eggs + apple", cal:235, p:12, n:""}
   },
   "2026-12-18": {
-    l: {t:"Costco beef chili (1¼ cups)", cal:370, p:29}
+    l: {t:"Costco beef chili (1¼ cups)", cal:370, p:29},
+    s2: {t:"Apple", cal:95, p:0, n:""}
   }
 };
 function mealTotals(meals){
@@ -3228,7 +3229,7 @@ function weekRange(start){
   return md(a) + " – " + md(b);
 }
 function workoutTag(d){ var start = viewMonday(); var label = isQ(d.ver) ? "15-min" : d.bonus ? "Bonus" : "Week " + d.ver; var when = d.bonus ? "Sat " + md(dayDate("sat", start)) + " or Sun " + md(dayDate("sun", start)) : dayDateLabel(d.gymBase || d.base, start); return label + (d.home ? " · Afternoon · Home" : "") + " · " + when; }
-var BUILD = "Dec 18, 2026 12:22 PM ET";
+var BUILD = "Dec 18, 2026 12:24 PM ET";
 function weekStart(d){ d = new Date(d || new Date()); d.setHours(0,0,0,0); var w = (d.getDay()+6)%7; d.setDate(d.getDate()-w); return d; }
 var browseOff = 0;
 var BROWSE_MIN = -52, BROWSE_MAX = 12;
